@@ -16,13 +16,13 @@ function initializeButtons() {
 
     if (loginBtn) {
         loginBtn.addEventListener('click', function() {
-            window.location.href = '/login';
+            window.location.href = 'Pages/Login.aspx';
         });
     }
 
     if (signupBtn) {
         signupBtn.addEventListener('click', function() {
-            window.location.href = '/register';
+            window.location.href = 'Pages/Register.aspx';
         });
     }
 

@@ -27,8 +27,8 @@
                         <li><a href="#contact">Contact</a></li>
                     </ul>
                     <div class="auth-buttons">
-                        <button class="btn-login">Login</button>
-                        <button class="btn-signup">Sign up</button>
+                        <button type="button" class="btn-login" onclick="location.href='<%= ResolveUrl("~/Pages/Login.aspx") %>';">Login</button>
+                        <button type="button" class="btn-signup" onclick="location.href='<%= ResolveUrl("~/Pages/Register.aspx") %>';">Sign up</button>
                     </div>
                 </div>
             </nav>
