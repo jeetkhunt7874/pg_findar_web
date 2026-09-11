@@ -17,7 +17,7 @@
         <link rel="stylesheet"
             href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
         <!-- Login Specific Stylesheet -->
-        <link rel="stylesheet" href="../css/login.css?v=6" />
+        <link rel="stylesheet" href="../css/login.css?v=11" />
     </head>
 
     <body>
@@ -26,11 +26,15 @@
                 <!-- Left Banner with Image & Tint Overlay -->
                 <div class="login-banner">
                     <div class="login-banner-overlay"></div>
+                    
+                    <!-- Back Button -->
                     <div class="banner-top">
                         <a href="../Default.aspx" class="back-btn" title="Back to Home">
                             <i class="bi bi-arrow-left"></i>
                         </a>
                     </div>
+
+                    <!-- Banner Center (Original Text) -->
                     <div class="banner-center">
                         <span class="banner-brand">PG Finder</span>
                         <h2 class="banner-headline">Welcome Back!</h2>
@@ -71,12 +75,17 @@
                     <!-- Links Row -->
                     <div class="form-links-row">
                         <a href="#" class="admin-link">Continue as admin!!</a>
-                        <a href="#" class="forgot-link">Forgot Password ?</a>
+                        <a href="ForgotPassword.aspx" class="forgot-link">Forgot Password ?</a>
                     </div>
 
                     <!-- Submit Button -->
                     <asp:Button ID="btnLogin" runat="server" Text="Login" CssClass="btn-login-submit"
                         OnClick="btnLogin_Click" />
+
+                    <!-- Redirect to Sign up -->
+                    <div style="text-align: center; margin-top: 14px; font-size: 13px; color: #64748b;">
+                        Don't have an account? <a href="Register.aspx" style="color: #3b664d; font-weight: 700; text-decoration: none;">Sign up</a>
+                    </div>
 
                     <!-- Feedback Message -->
                     <asp:Label ID="lblMessage" runat="server" CssClass="message-alert" Visible="false"></asp:Label>

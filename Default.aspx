@@ -2,143 +2,6 @@
     CodeBehind="Default.aspx.cs" Inherits="pg_findar.Default" %>
 
     <asp:Content ID="headContent" ContentPlaceHolderID="HeadContent" runat="server">
-        <style>
-            .search-box {
-                display: flex !important;
-                align-items: center !important;
-                width: 100% !important;
-                max-width: 680px !important;
-                height: 78px !important;
-                background: #FFFFFF !important;
-                border-radius: 18px !important;
-                padding: 10px 14px 10px 24px !important;
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08) !important;
-                box-sizing: border-box !important;
-            }
-
-            .search-col {
-                flex: 1 1 0 !important;
-                min-width: 0 !important;
-                display: flex !important;
-                flex-direction: column !important;
-                justify-content: center !important;
-                padding: 0 16px !important;
-                cursor: pointer !important;
-            }
-
-            .search-col:first-of-type {
-                padding-left: 0 !important;
-            }
-
-            .search-label {
-                font-size: 12px !important;
-                font-weight: 500 !important;
-                color: #8c97a7 !important;
-                margin-bottom: 4px !important;
-                line-height: 1 !important;
-                letter-spacing: 0.1px !important;
-                display: block !important;
-            }
-
-            .search-value-wrap {
-                display: flex !important;
-                align-items: center !important;
-                width: 100% !important;
-                position: relative !important;
-            }
-
-            .search-pin-icon {
-                font-size: 15px !important;
-                color: #1e293b !important;
-                margin-right: 6px !important;
-                flex-shrink: 0 !important;
-            }
-
-            .search-select {
-                width: 100% !important;
-                border: none !important;
-                outline: none !important;
-                box-shadow: none !important;
-                background: transparent !important;
-                font-family: inherit !important;
-                font-size: 15px !important;
-                font-weight: 700 !important;
-                color: #1e293b !important;
-                cursor: pointer !important;
-                padding: 0 !important;
-                margin: 0 !important;
-                appearance: none !important;
-                -webkit-appearance: none !important;
-                -moz-appearance: none !important;
-                white-space: nowrap !important;
-                overflow: hidden !important;
-                text-overflow: ellipsis !important;
-            }
-
-            .search-select option {
-                font-weight: 500 !important;
-                color: #333 !important;
-                padding: 8px 12px !important;
-                background: #fff !important;
-            }
-
-            .search-divider {
-                width: 1px !important;
-                height: 42px !important;
-                background-color: #e2e8f0 !important;
-                flex-shrink: 0 !important;
-            }
-
-            .search-btn {
-                width: 54px !important;
-                height: 54px !important;
-                background-color: #15382b !important;
-                color: #ffffff !important;
-                border: none !important;
-                border-radius: 14px !important;
-                cursor: pointer !important;
-                font-size: 19px !important;
-                display: flex !important;
-                align-items: center !important;
-                justify-content: center !important;
-                flex-shrink: 0 !important;
-                margin-left: 12px !important;
-                transition: background-color 0.2s ease, transform 0.2s ease !important;
-                box-sizing: border-box !important;
-            }
-
-            .search-btn:hover {
-                background-color: #0d271e !important;
-                transform: scale(1.03) !important;
-            }
-
-            @media (max-width: 768px) {
-                .search-box {
-                    flex-direction: column !important;
-                    width: 100% !important;
-                    height: auto !important;
-                    padding: 16px 20px !important;
-                    gap: 12px !important;
-                }
-
-                .search-col {
-                    width: 100% !important;
-                    padding: 0 !important;
-                }
-
-                .search-divider {
-                    width: 100% !important;
-                    height: 1px !important;
-                    margin: 2px 0 !important;
-                }
-
-                .search-btn {
-                    width: 100% !important;
-                    height: 48px !important;
-                    margin-left: 0 !important;
-                }
-            }
-        </style>
     </asp:Content>
 
     <asp:Content ID="mainContent" ContentPlaceHolderID="MainContent" runat="server">
@@ -303,25 +166,48 @@
         <section class="features">
             <div class="section-container">
                 <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="feature-icon"><i class="bi bi-patch-check-fill"></i></div>
-                        <h3>Verified PGs</h3>
-                        <p>All our listings are verified</p>
+                    <!-- Feature 1: Verified PGs -->
+                    <div class="feature-item">
+                        <div class="feature-icon-box icon-verified">
+                            <i class="bi bi-patch-check"></i>
+                        </div>
+                        <div class="feature-info">
+                            <h4>Verified PGs</h4>
+                            <p>All PGs are verified for your safety</p>
+                        </div>
                     </div>
-                    <div class="feature-card">
-                        <div class="feature-icon"><i class="bi bi-tag-fill"></i></div>
-                        <h3>Affordable Prices</h3>
-                        <p>Best prices in the market</p>
+
+                    <!-- Feature 2: Affordable Prices -->
+                    <div class="feature-item">
+                        <div class="feature-icon-box icon-affordable">
+                            <i class="bi bi-coin"></i>
+                        </div>
+                        <div class="feature-info">
+                            <h4>Affordable Prices</h4>
+                            <p>Best prices for comfortable living</p>
+                        </div>
                     </div>
-                    <div class="feature-card">
-                        <div class="feature-icon"><i class="bi bi-cup-hot-fill"></i></div>
-                        <h3>Food Available</h3>
-                        <p>Meals included in rent</p>
+
+                    <!-- Feature 3: Food Available -->
+                    <div class="feature-item">
+                        <div class="feature-icon-box icon-food">
+                            <i class="bi bi-book"></i>
+                        </div>
+                        <div class="feature-info">
+                            <h4>Food Available</h4>
+                            <p>Tasty &amp; hygienic food options</p>
+                        </div>
                     </div>
-                    <div class="feature-card">
-                        <div class="feature-icon"><i class="bi bi-shield-check"></i></div>
-                        <h3>Safe & Secure</h3>
-                        <p>24/7 security features</p>
+
+                    <!-- Feature 4: Safe & Secure -->
+                    <div class="feature-item">
+                        <div class="feature-icon-box icon-secure">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <div class="feature-info">
+                            <h4>Safe &amp; Secure</h4>
+                            <p>24/7 security and CCTV</p>
+                        </div>
                     </div>
                 </div>
             </div>
