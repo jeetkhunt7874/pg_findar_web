@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PG Finder - Find Your Perfect PG</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-    <link rel="stylesheet" href="~/css/style.css?v=7" />
+    <link rel="stylesheet" href="~/css/style.css?v=10" />
     <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
 </head>
 <body>
@@ -21,11 +21,11 @@
                         <span class="logo-text">PG Finder</span>
                     </div>
                     <ul class="nav-links">
-                        <li><a href="~/Default.aspx">Home</a></li>
-                        <li><a href="~/Pages/About.aspx">About Us</a></li>
-                        <li><a href="~/Pages/Contact.aspx">Contact</a></li>
+                        <li><a href="<%= ResolveUrl("~/Default.aspx") %>">Home</a></li>
+                        <li><a href="<%= ResolveUrl("~/Pages/PGs.aspx") %>">PGs</a></li>
+                        <li><a href="<%= ResolveUrl("~/Pages/About.aspx") %>">About Us</a></li>
+                        <li><a href="<%= ResolveUrl("~/Pages/Contact.aspx") %>">Contact</a></li>
                         <li><a href="#">Blog</a></li>
-                        <li><a href="#">PGs</a></li>
                     </ul>
                     <div class="auth-buttons">
                         <button type="button" class="btn-login" onclick="location.href='<%= ResolveUrl("~/Pages/Login.aspx") %>';">Login</button>
@@ -72,7 +72,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 PG Finder. All rights reserved.</p>
+                <p>&copy; 2026 PG Finder. All rights reserved.</p>
                 <div class="social-icons">
                     <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
                     <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
