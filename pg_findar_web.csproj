@@ -67,18 +67,29 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="css\booking.css" />
     <Content Include="css\forgot-password.css" />
     <Content Include="css\login.css" />
+    <Content Include="css\pg-details.css" />
+    <Content Include="css\pgs.css" />
     <Content Include="css\register.css" />
     <Content Include="css\style.css" />
     <Content Include="Default.aspx" />
     <Content Include="Global.asax" />
+    <Content Include="images\pg-bathroom.jpg" />
+    <Content Include="images\pg-dining.jpg" />
     <Content Include="images\signup-banner.jpg" />
+    <Content Include="images\user-avatar.jpg" />
     <Content Include="js\main.js" />
     <Content Include="Pages\About.aspx" />
+    <Content Include="Pages\Booking.aspx" />
+    <Content Include="Pages\Confirmation.aspx" />
     <Content Include="Pages\Contact.aspx" />
     <Content Include="Pages\ForgotPassword.aspx" />
     <Content Include="Pages\Login.aspx" />
+    <Content Include="Pages\Payment.aspx" />
+    <Content Include="Pages\PGDetails.aspx" />
+    <Content Include="Pages\PGs.aspx" />
     <Content Include="Pages\Register.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
@@ -98,6 +109,20 @@
       <DependentUpon>About.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="Pages\Booking.aspx.cs">
+      <DependentUpon>Booking.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Booking.aspx.designer.cs">
+      <DependentUpon>Booking.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Confirmation.aspx.cs">
+      <DependentUpon>Confirmation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Confirmation.aspx.designer.cs">
+      <DependentUpon>Confirmation.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Pages\Contact.aspx.cs">
       <DependentUpon>Contact.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -116,6 +141,27 @@
     <Compile Include="Pages\Login.aspx.designer.cs">
       <DependentUpon>Login.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Pages\Payment.aspx.cs">
+      <DependentUpon>Payment.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Payment.aspx.designer.cs">
+      <DependentUpon>Payment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PGDetails.aspx.cs">
+      <DependentUpon>PGDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PGDetails.aspx.designer.cs">
+      <DependentUpon>PGDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PGs.aspx.cs">
+      <DependentUpon>PGs.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PGs.aspx.designer.cs">
+      <DependentUpon>PGs.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Pages\Register.aspx.cs">
       <DependentUpon>Register.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -124,15 +170,10 @@
       <DependentUpon>Register.aspx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Site.master.cs">
-      <DependentUpon>Site.master</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
   </ItemGroup>
   <ItemGroup>
     <Content Include="MasterPages\Site.Master" />
     <None Include="packages.config" />
-    <Content Include="Site.master" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

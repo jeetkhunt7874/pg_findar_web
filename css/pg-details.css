@@ -1,0 +1,437 @@
+/* ===== PG DETAILS PAGE STYLES ===== */
+
+.details-page-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 30px 20px 60px;
+}
+
+/* Two-column layout */
+.details-layout {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 30px;
+    align-items: start;
+}
+
+.details-left-col {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.details-right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    position: sticky;
+    top: 90px;
+}
+
+/* ===== PHOTO GALLERY ===== */
+.gallery-container {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr;
+    gap: 14px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+}
+
+.gallery-main {
+    position: relative;
+    height: 380px;
+    overflow: hidden;
+}
+
+.gallery-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.gallery-main:hover img {
+    transform: scale(1.03);
+}
+
+.gallery-side {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: 380px;
+}
+
+.gallery-side-item {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.gallery-side-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.gallery-side-item:hover img {
+    transform: scale(1.04);
+}
+
+.gallery-more-badge {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+.gallery-side-item:hover .gallery-more-badge {
+    background: rgba(0, 0, 0, 0.55);
+}
+
+/* ===== CARD BASE STYLES ===== */
+.details-card {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1.5px solid #dceee2;
+    padding: 24px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08), 0 3px 10px rgba(21, 56, 43, 0.05);
+}
+
+.details-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 14px 0;
+    letter-spacing: -0.2px;
+}
+
+/* ===== ABOUT PG CARD ===== */
+.about-card p {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: #4b5563;
+    margin: 0;
+}
+
+/* ===== AMENITIES CARD ===== */
+.amenities-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    row-gap: 18px;
+    column-gap: 16px;
+}
+
+.amenity-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.amenity-cell i {
+    font-size: 18px;
+    color: #15382b;
+}
+
+/* ===== REVIEWS CARD ===== */
+.reviews-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.reviews-card-header h3 {
+    margin: 0;
+}
+
+.view-all-reviews {
+    font-size: 13px;
+    font-weight: 600;
+    color: #15803d;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.view-all-reviews:hover {
+    color: #0d5427;
+    text-decoration: underline;
+}
+
+.reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.review-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+}
+
+.review-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.review-avatar.avatar-rm {
+    background: #1e3a34;
+}
+
+.review-avatar.avatar-ap {
+    background: #ea580c;
+}
+
+.review-body {
+    flex: 1;
+}
+
+.review-top-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2px;
+}
+
+.reviewer-name {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+}
+
+.review-date {
+    font-size: 12.5px;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+.review-stars {
+    color: #f59e0b;
+    font-size: 12px;
+    margin-bottom: 6px;
+    display: flex;
+    gap: 2px;
+}
+
+.review-comment {
+    font-size: 13.5px;
+    color: #4b5563;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* ===== RIGHT COLUMN: BOOKING CARD ===== */
+.booking-card {
+    padding: 28px 24px;
+}
+
+.booking-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #111827;
+    margin: 0 0 6px 0;
+    letter-spacing: -0.3px;
+}
+
+.booking-rating {
+    font-size: 13px;
+    color: #4b5563;
+    margin: 0 0 4px 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 500;
+}
+
+.booking-rating i {
+    color: #f59e0b;
+}
+
+.booking-rating strong {
+    color: #111827;
+}
+
+.booking-location {
+    font-size: 13.5px;
+    color: #6b7280;
+    margin: 0 0 16px 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.booking-location i {
+    color: #15803d;
+}
+
+.booking-price {
+    font-size: 24px;
+    font-weight: 800;
+    color: #15382b;
+    margin: 0 0 20px 0;
+    display: flex;
+    align-items: baseline;
+}
+
+.booking-price .price-period {
+    font-size: 14px;
+    font-weight: 500;
+    color: #6b7280;
+    margin-left: 4px;
+}
+
+.booking-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.btn-book-now {
+    width: 100%;
+    padding: 13px;
+    background: #0e3d30;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-book-now:hover {
+    background: #07251d;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(14, 61, 48, 0.3);
+}
+
+.btn-contact-owner {
+    width: 100%;
+    padding: 12px;
+    background: #ffffff;
+    color: #0e3d30;
+    border: 1.5px solid #0e3d30;
+    border-radius: 8px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-contact-owner:hover {
+    background: #f0fdf4;
+    border-color: #0e3d30;
+}
+
+.booking-phone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+    padding-top: 14px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.booking-phone i {
+    color: #15382b;
+    font-size: 15px;
+}
+
+/* ===== PG RULES CARD ===== */
+.rules-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.rule-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13.5px;
+    color: #374151;
+    font-weight: 500;
+}
+
+.rule-item i {
+    font-size: 16px;
+    width: 20px;
+    text-align: center;
+}
+
+.rule-item i.rule-ban {
+    color: #ef4444;
+}
+
+.rule-item i.rule-check {
+    color: #10b981;
+}
+
+.rule-item i.rule-lock {
+    color: #3b82f6;
+}
+
+/* ===== RESPONSIVE BREAKPOINTS ===== */
+@media (max-width: 992px) {
+    .details-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .details-right-col {
+        position: static;
+    }
+
+    .amenities-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .gallery-container {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-main {
+        height: 260px;
+    }
+
+    .gallery-side {
+        height: 160px;
+        flex-direction: row;
+    }
+
+    .amenities-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

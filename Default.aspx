@@ -83,12 +83,13 @@
                         <h2>Popular PGs</h2>
                         <p>You need raving great accommodations in Rajkot</p>
                     </div>
-                    <a href="#" class="view-all">View All <i class="bi bi-arrow-right"></i></a>
+                    <a href="Pages/PGs.aspx" class="view-all">View All <i class="bi bi-arrow-right"></i></a>
                 </div>
 
                 <div class="pgs-grid">
                     <!-- PG Card 1 -->
                     <div class="pg-card">
+                        <span class="pg-badge"><i class="bi bi-patch-check-fill"></i> Verified</span>
                         <img src="images/Green Nest PG.png" alt="Green Nest PG">
                         <div class="pg-card-body">
                             <h3>Green Nest PG</h3>
@@ -102,11 +103,12 @@
                                 <i class="bi bi-star-fill"></i> 4.8
                             </div>
                         </div>
-                        <button class="btn-view">View</button>
+                        <button type="button" class="btn-view" onclick="location.href='Pages/PGs.aspx';">View</button>
                     </div>
 
                     <!-- PG Card 2 -->
                     <div class="pg-card">
+                        <span class="pg-badge featured"><i class="bi bi-lightning-fill"></i> Trending</span>
                         <img src="images/Comfort Living PG.png" alt="Comfort Living PG">
                         <div class="pg-card-body">
                             <h3>Comfort Living PG</h3>
@@ -120,11 +122,12 @@
                                 <i class="bi bi-star-fill"></i> 4.9
                             </div>
                         </div>
-                        <button class="btn-view">View</button>
+                        <button type="button" class="btn-view" onclick="location.href='Pages/PGs.aspx';">View</button>
                     </div>
 
                     <!-- PG Card 3 -->
                     <div class="pg-card">
+                        <span class="pg-badge"><i class="bi bi-patch-check-fill"></i> Verified</span>
                         <img src="images/Shree Ganesh PG.png" alt="Shree Ganesh PG">
                         <div class="pg-card-body">
                             <h3>Shree Ganesh PG</h3>
@@ -138,11 +141,12 @@
                                 <i class="bi bi-star-half"></i> 4.6
                             </div>
                         </div>
-                        <button class="btn-view">View</button>
+                        <button type="button" class="btn-view" onclick="location.href='Pages/PGs.aspx';">View</button>
                     </div>
 
                     <!-- PG Card 4 -->
                     <div class="pg-card">
+                        <span class="pg-badge popular"><i class="bi bi-star-fill"></i> Top Rated</span>
                         <img src="images/Sai Krupa PG.png" alt="Sai Krupa PG">
                         <div class="pg-card-body">
                             <h3>Sai Krupa PG</h3>
@@ -156,7 +160,7 @@
                                 <i class="bi bi-star-half"></i> 4.7
                             </div>
                         </div>
-                        <button class="btn-view">View</button>
+                        <button type="button" class="btn-view" onclick="location.href='Pages/PGs.aspx';">View</button>
                     </div>
                 </div>
             </div>
