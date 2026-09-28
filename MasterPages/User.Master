@@ -1,0 +1,172 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="User.Master.cs" Inherits="pg_findar.MasterPages.User" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PG Finder - User Panel</title>
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <!-- User Panel CSS -->
+    <link rel="stylesheet" href="<%= ResolveUrl("~/css/user-panel.css?v=19") %>" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="user-panel-wrapper">
+            <!-- LEFT SIDEBAR -->
+            <aside class="user-sidebar">
+                <!-- Sidebar Top Logo -->
+                <a href="<%= ResolveUrl("~/Default.aspx") %>" class="sidebar-brand">
+                    <div class="brand-icon">
+                        <i class="bi bi-house-door-fill"></i>
+                    </div>
+                    <div class="brand-text">
+                        <span class="brand-title">PG Finder</span>
+                        <span class="brand-subtitle">USER PANEL</span>
+                    </div>
+                </a>
+
+                <!-- Navigation Links -->
+                <ul class="sidebar-menu">
+                    <li>
+                        <a href="<%= ResolveUrl("~/Pages/Profile.aspx") %>" class="menu-item <%= Request.Url.AbsolutePath.ToLower().Contains("profile") ? "active" : "" %>">
+                            <i class="bi bi-person-fill"></i>
+                            <span>My Profile</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="<%= ResolveUrl("~/Pages/MyBookings.aspx") %>" class="menu-item <%= Request.Url.AbsolutePath.ToLower().Contains("mybookings") ? "active" : "" %>">
+                            <i class="bi bi-phone"></i>
+                            <span>My Bookings</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="<%= ResolveUrl("~/Pages/SavedPGs.aspx") %>" class="menu-item <%= Request.Url.AbsolutePath.ToLower().Contains("savedpgs") ? "active" : "" %>">
+                            <i class="bi bi-suit-heart"></i>
+                            <span>Saved PGs</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="<%= ResolveUrl("~/Pages/Settings.aspx") %>" class="menu-item <%= Request.Url.AbsolutePath.ToLower().Contains("settings") ? "active" : "" %>">
+                            <i class="bi bi-gear"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="<%= ResolveUrl("~/Pages/Reviews.aspx") %>" class="menu-item <%= Request.Url.AbsolutePath.ToLower().Contains("reviews") ? "active" : "" %>">
+                            <i class="bi bi-chat-square-text"></i>
+                            <span>Reviews</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Sidebar Bottom Logout -->
+                <div class="sidebar-footer">
+                    <a href="javascript:void(0);" class="menu-item logout-item" onclick="openLogoutModal();">
+                        <i class="bi bi-box-arrow-left"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- RIGHT MAIN CONTENT -->
+            <main class="user-main-content">
+                <div class="user-content-inner">
+                    <asp:ContentPlaceHolder ID="UserContent" runat="server" />
+                </div>
+
+                <!-- CENTRALIZED FOOTER (SAME AS SITE.MASTER) -->
+                <footer class="footer user-master-footer" style="background: #0f3331 !important; color: #b2d1cf !important; border-top: 1px solid #164e4b !important;">
+                    <div class="footer-container">
+                        <div class="footer-section">
+                            <h4>PG Finder</h4>
+                            <p>Find the perfect PG tailored to your needs. trustworthy, calming, and efficient-living solutions for students and professionals.</p>
+                        </div>
+                        <div class="footer-section">
+                            <h4>Company</h4>
+                            <ul>
+                                <li><a href="<%= ResolveUrl("~/Pages/About.aspx") %>">About Us</a></li>
+                                <li><a href="#">Blog</a></li>
+                                <li><a href="#">Careers</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-section">
+                            <h4>Support</h4>
+                            <ul>
+                                <li><a href="<%= ResolveUrl("~/Pages/Contact.aspx") %>">Help Center</a></li>
+                                <li><a href="<%= ResolveUrl("~/Pages/Contact.aspx") %>">Contact Us</a></li>
+                                <li><a href="#">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-section">
+                            <h4>Terms</h4>
+                            <ul>
+                                <li><a href="#">Terms of Service</a></li>
+                                <li><a href="#">Refund Policy</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="footer-bottom">
+                        <p>&copy; <%= DateTime.Now.Year %> PG Finder. All rights reserved.</p>
+                        <div class="social-icons">
+                            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                            <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                        </div>
+                    </div>
+                </footer>
+            </main>
+        </div>
+
+        <!-- LOGOUT CONFIRMATION POPUP MODAL (WITH BLURRED BACKGROUND) -->
+        <div id="logoutModalOverlay" class="logout-modal-backdrop" onclick="closeLogoutModalOnOutsideClick(event);">
+            <div class="logout-modal-card" onclick="event.stopPropagation();">
+                <div class="logout-modal-icon-circle">
+                    <i class="bi bi-box-arrow-right"></i>
+                </div>
+                <h2 class="logout-modal-title">Logout?</h2>
+                <p class="logout-modal-text">
+                    Are you sure you want to<br />logout from your account?
+                </p>
+                <div class="logout-modal-actions">
+                    <button type="button" class="btn-logout-cancel" onclick="closeLogoutModal();">Cancle</button>
+                    <asp:LinkButton ID="lnkLogout" runat="server" CssClass="btn-logout-confirm" OnClick="lnkLogout_Click">Logout</asp:LinkButton>
+                </div>
+            </div>
+        </div>
+
+        <script type="text/javascript">
+            function openLogoutModal() {
+                var modal = document.getElementById("logoutModalOverlay");
+                if (modal) {
+                    modal.classList.add("show");
+                    document.body.style.overflow = "hidden";
+                }
+            }
+
+            function closeLogoutModal() {
+                var modal = document.getElementById("logoutModalOverlay");
+                if (modal) {
+                    modal.classList.remove("show");
+                    document.body.style.overflow = "";
+                }
+            }
+
+            function closeLogoutModalOnOutsideClick(e) {
+                if (e.target && e.target.id === "logoutModalOverlay") {
+                    closeLogoutModal();
+                }
+            }
+
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape") {
+                    closeLogoutModal();
+                }
+            });
+        </script>
+    </form>
+</body>
+</html>

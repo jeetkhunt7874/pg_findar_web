@@ -58,8 +58,13 @@
                     <label class="form-label" for="txtName">Full Name</label>
                     <div class="input-box">
                         <i class="bi bi-person field-icon"></i>
-                        <asp:TextBox ID="txtName" runat="server" CssClass="form-control" placeholder="John Doe" required="required"></asp:TextBox>
+                        <asp:TextBox ID="txtName" runat="server" CssClass="form-control" placeholder="John Doe"></asp:TextBox>
                     </div>
+                    <asp:RequiredFieldValidator ID="rfvName" runat="server" ControlToValidate="txtName"
+                        ErrorMessage="Full Name is required" ForeColor="Red" Display="Dynamic" Font-Size="12px"></asp:RequiredFieldValidator>
+                    <asp:RegularExpressionValidator ID="revName" runat="server" ControlToValidate="txtName"
+                        ErrorMessage="Name must contain letters only" ForeColor="Red" Display="Dynamic" Font-Size="12px"
+                        ValidationExpression="^[a-zA-Z\s]+$"></asp:RegularExpressionValidator>
                 </div>
 
                 <!-- Email Address Field -->
@@ -67,8 +72,13 @@
                     <label class="form-label" for="txtEmail">Email Address</label>
                     <div class="input-box">
                         <i class="bi bi-envelope field-icon"></i>
-                        <asp:TextBox ID="txtEmail" runat="server" CssClass="form-control" TextMode="Email" placeholder="john@example.com" required="required"></asp:TextBox>
+                        <asp:TextBox ID="txtEmail" runat="server" CssClass="form-control" TextMode="Email" placeholder="john@example.com"></asp:TextBox>
                     </div>
+                    <asp:RequiredFieldValidator ID="rfvEmail" runat="server" ControlToValidate="txtEmail"
+                        ErrorMessage="Email is required" ForeColor="Red" Display="Dynamic" Font-Size="12px"></asp:RequiredFieldValidator>
+                    <asp:RegularExpressionValidator ID="revEmail" runat="server" ControlToValidate="txtEmail"
+                        ErrorMessage="Invalid email address" ForeColor="Red" Display="Dynamic" Font-Size="12px"
+                        ValidationExpression="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*"></asp:RegularExpressionValidator>
                 </div>
 
                 <!-- Phone Number Field -->
@@ -76,8 +86,13 @@
                     <label class="form-label" for="txtPhone">Phone Number</label>
                     <div class="input-box">
                         <i class="bi bi-telephone field-icon"></i>
-                        <asp:TextBox ID="txtPhone" runat="server" CssClass="form-control" placeholder="+1 (555) 000-0000" required="required"></asp:TextBox>
+                        <asp:TextBox ID="txtPhone" runat="server" CssClass="form-control" placeholder="+1 (555) 000-0000"></asp:TextBox>
                     </div>
+                    <asp:RequiredFieldValidator ID="rfvPhone" runat="server" ControlToValidate="txtPhone"
+                        ErrorMessage="Phone number is required" ForeColor="Red" Display="Dynamic" Font-Size="12px"></asp:RequiredFieldValidator>
+                    <asp:RegularExpressionValidator ID="revPhone" runat="server" ControlToValidate="txtPhone"
+                        ErrorMessage="Enter a valid 10-digit mobile number" ForeColor="Red" Display="Dynamic" Font-Size="12px"
+                        ValidationExpression="^[0-9]{10}$"></asp:RegularExpressionValidator>
                 </div>
 
                 <!-- Password Field -->
@@ -85,11 +100,29 @@
                     <label class="form-label" for="txtPassword">Password</label>
                     <div class="input-box">
                         <i class="bi bi-lock field-icon"></i>
-                        <asp:TextBox ID="txtPassword" runat="server" CssClass="form-control" TextMode="Password" placeholder="••••••••" required="required"></asp:TextBox>
+                        <asp:TextBox ID="txtPassword" runat="server" CssClass="form-control" TextMode="Password" placeholder="••••••••"></asp:TextBox>
                         <button type="button" class="btn-eye-toggle" id="btnTogglePass" onclick="togglePasswordVisibility()" aria-label="Toggle password visibility">
                             <i class="bi bi-eye" id="eyeIcon"></i>
                         </button>
                     </div>
+                    <asp:RequiredFieldValidator ID="rfvPassword" runat="server" ControlToValidate="txtPassword"
+                        ErrorMessage="Password is required" ForeColor="Red" Display="Dynamic" Font-Size="12px"></asp:RequiredFieldValidator>
+                    <asp:RegularExpressionValidator ID="revPassword" runat="server" ControlToValidate="txtPassword"
+                        ErrorMessage="Password must be at least 6 characters" ForeColor="Red" Display="Dynamic" Font-Size="12px"
+                        ValidationExpression="^.{6,}$"></asp:RegularExpressionValidator>
+                </div>
+
+                <!-- Confirm Password Field -->
+                <div class="form-group">
+                    <label class="form-label" for="txtConfirmPassword">Confirm Password</label>
+                    <div class="input-box">
+                        <i class="bi bi-shield-lock field-icon"></i>
+                        <asp:TextBox ID="txtConfirmPassword" runat="server" CssClass="form-control" TextMode="Password" placeholder="••••••••"></asp:TextBox>
+                    </div>
+                    <asp:RequiredFieldValidator ID="rfvConfirmPassword" runat="server" ControlToValidate="txtConfirmPassword"
+                        ErrorMessage="Please confirm your password" ForeColor="Red" Display="Dynamic" Font-Size="12px"></asp:RequiredFieldValidator>
+                    <asp:CompareValidator ID="cmpPassword" runat="server" ControlToValidate="txtConfirmPassword"
+                        ControlToCompare="txtPassword" ErrorMessage="Passwords do not match" ForeColor="Red" Display="Dynamic" Font-Size="12px"></asp:CompareValidator>
                 </div>
 
                 <!-- Terms & Privacy Agreement -->

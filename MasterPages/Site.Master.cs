@@ -1,9 +1,6 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Web;
 using System.Web.UI;
-using System.Web.UI.WebControls;
 
 namespace pg_findar.MasterPages
 {
@@ -11,6 +8,23 @@ namespace pg_findar.MasterPages
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            CheckLoginStatus();
+        }
+
+        private void CheckLoginStatus()
+        {
+            bool isLoggedIn = Session["IsLoggedIn"] != null && (bool)Session["IsLoggedIn"];
+
+            if (isLoggedIn)
+            {
+                phAnonymous.Visible = false;
+                phLoggedIn.Visible = true;
+            }
+            else
+            {
+                phAnonymous.Visible = true;
+                phLoggedIn.Visible = false;
+            }
         }
     }
 }

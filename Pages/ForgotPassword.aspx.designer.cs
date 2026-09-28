@@ -17,6 +17,8 @@ namespace pg_findar.Pages
         /// txtEmail control.
         /// </summary>
         protected global::System.Web.UI.WebControls.TextBox txtEmail;
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvEmail;
+        protected global::System.Web.UI.WebControls.RegularExpressionValidator revEmail;
 
         /// <summary>
         /// btnSendLink control.

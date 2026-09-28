@@ -19,34 +19,51 @@
                 <!-- CONTACT FORM -->
                 <div class="contact-form-section">
                     <h2>Send us a Message</h2>
-                    <form runat="server">
-                        <div class="form-group">
-                            <label for="txtName">Name</label>
-                            <input type="text" id="txtName" name="name" required>
-                        </div>
+                    <asp:Label ID="lblContactMessage" runat="server" Visible="false" style="margin-bottom: 16px; display: block; padding: 12px; border-radius: 8px; font-weight: 500;"></asp:Label>
 
-                        <div class="form-group">
-                            <label for="txtEmail">Email</label>
-                            <input type="email" id="txtEmail" name="email" required>
-                        </div>
+                    <div class="form-group">
+                        <label for="txtName">Name</label>
+                        <asp:TextBox ID="txtName" runat="server" CssClass="form-input" />
+                        <asp:RequiredFieldValidator ID="rfvName" runat="server" ControlToValidate="txtName"
+                            ErrorMessage="Name is required" ForeColor="Red" Display="Dynamic" Font-Size="12px"></asp:RequiredFieldValidator>
+                        <asp:RegularExpressionValidator ID="revName" runat="server" ControlToValidate="txtName"
+                            ErrorMessage="Name must contain letters only" ForeColor="Red" Display="Dynamic" Font-Size="12px"
+                            ValidationExpression="^[a-zA-Z\s]+$"></asp:RegularExpressionValidator>
+                    </div>
 
-                        <div class="form-group">
-                            <label for="txtPhone">Phone</label>
-                            <input type="tel" id="txtPhone" name="phone">
-                        </div>
+                    <div class="form-group">
+                        <label for="txtEmail">Email</label>
+                        <asp:TextBox ID="txtEmail" runat="server" TextMode="Email" CssClass="form-input" />
+                        <asp:RequiredFieldValidator ID="rfvEmail" runat="server" ControlToValidate="txtEmail"
+                            ErrorMessage="Email is required" ForeColor="Red" Display="Dynamic" Font-Size="12px"></asp:RequiredFieldValidator>
+                        <asp:RegularExpressionValidator ID="revEmail" runat="server" ControlToValidate="txtEmail"
+                            ErrorMessage="Invalid email address" ForeColor="Red" Display="Dynamic" Font-Size="12px"
+                            ValidationExpression="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*"></asp:RegularExpressionValidator>
+                    </div>
 
-                        <div class="form-group">
-                            <label for="txtSubject">Subject</label>
-                            <input type="text" id="txtSubject" name="subject" required>
-                        </div>
+                    <div class="form-group">
+                        <label for="txtPhone">Phone</label>
+                        <asp:TextBox ID="txtPhone" runat="server" CssClass="form-input" />
+                        <asp:RequiredFieldValidator ID="rfvPhone" runat="server" ControlToValidate="txtPhone"
+                            ErrorMessage="Phone number is required" ForeColor="Red" Display="Dynamic" Font-Size="12px"></asp:RequiredFieldValidator>
+                        <asp:RegularExpressionValidator ID="revPhone" runat="server" ControlToValidate="txtPhone"
+                            ErrorMessage="Enter a valid 10-digit mobile number" ForeColor="Red" Display="Dynamic" Font-Size="12px"
+                            ValidationExpression="^[0-9]{10}$"></asp:RegularExpressionValidator>
+                    </div>
 
-                        <div class="form-group">
-                            <label for="txtMessage">Message</label>
-                            <textarea id="txtMessage" name="message" rows="5" required></textarea>
-                        </div>
+                    <div class="form-group">
+                        <label for="txtSubject">Subject</label>
+                        <asp:TextBox ID="txtSubject" runat="server" CssClass="form-input" />
+                    </div>
 
-                        <button type="submit" class="btn-submit">Send Message</button>
-                    </form>
+                    <div class="form-group">
+                        <label for="txtMessage">Message</label>
+                        <asp:TextBox ID="txtMessage" runat="server" TextMode="MultiLine" Rows="5" CssClass="form-input" />
+                        <asp:RequiredFieldValidator ID="rfvMessage" runat="server" ControlToValidate="txtMessage"
+                            ErrorMessage="Message is required" ForeColor="Red" Display="Dynamic" Font-Size="12px"></asp:RequiredFieldValidator>
+                    </div>
+
+                    <asp:Button ID="btnSubmitContact" runat="server" Text="Send Message" CssClass="btn-submit" OnClick="btnSubmitContact_Click" />
                 </div>
 
                 <!-- CONTACT INFO -->

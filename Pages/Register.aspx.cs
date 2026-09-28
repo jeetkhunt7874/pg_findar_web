@@ -36,11 +36,12 @@ namespace pg_findar.Pages
                 return;
             }
 
-            // Demo registration response
-            lblMessage.Text = "Account created successfully! Redirecting to login...";
-            lblMessage.CssClass = "message-alert success";
-            lblMessage.Visible = true;
-            Response.Redirect("~/Pages/Login.aspx");
+            // Set login session variables
+            Session["IsLoggedIn"] = true;
+            Session["UserEmail"] = email;
+            Session["UserName"] = fullName;
+
+            Response.Redirect("~/Default.aspx");
         }
     }
 }

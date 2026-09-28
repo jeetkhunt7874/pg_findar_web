@@ -54,8 +54,13 @@
                         <div class="input-box">
                             <i class="bi bi-envelope-fill field-icon icon-email"></i>
                             <asp:TextBox ID="txtEmail" runat="server" CssClass="form-control" TextMode="Email"
-                                placeholder="Enter your email" required="required"></asp:TextBox>
+                                placeholder="Enter your email"></asp:TextBox>
                         </div>
+                        <asp:RequiredFieldValidator ID="rfvEmail" runat="server" ControlToValidate="txtEmail"
+                            ErrorMessage="Email is required" ForeColor="Red" Display="Dynamic" Font-Size="12px"></asp:RequiredFieldValidator>
+                        <asp:RegularExpressionValidator ID="revEmail" runat="server" ControlToValidate="txtEmail"
+                            ErrorMessage="Invalid email address" ForeColor="Red" Display="Dynamic" Font-Size="12px"
+                            ValidationExpression="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*"></asp:RegularExpressionValidator>
                     </div>
 
                     <!-- Password Input -->
@@ -64,12 +69,14 @@
                         <div class="input-box">
                             <i class="bi bi-lock-fill field-icon icon-lock"></i>
                             <asp:TextBox ID="txtPassword" runat="server" CssClass="form-control" TextMode="Password"
-                                placeholder="Enter your password" required="required"></asp:TextBox>
+                                placeholder="Enter your password"></asp:TextBox>
                             <button type="button" class="btn-eye-toggle" id="btnTogglePass"
                                 onclick="togglePasswordVisibility()" aria-label="Toggle password visibility">
                                 <i class="bi bi-eye" id="eyeIcon"></i>
                             </button>
                         </div>
+                        <asp:RequiredFieldValidator ID="rfvPassword" runat="server" ControlToValidate="txtPassword"
+                            ErrorMessage="Password is required" ForeColor="Red" Display="Dynamic" Font-Size="12px"></asp:RequiredFieldValidator>
                     </div>
 
                     <!-- Links Row -->

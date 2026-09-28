@@ -23,6 +23,8 @@ namespace pg_findar.Pages
         /// Auto-generated field.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtEmail;
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvEmail;
+        protected global::System.Web.UI.WebControls.RegularExpressionValidator revEmail;
 
         /// <summary>
         /// txtPassword control.
@@ -31,6 +33,7 @@ namespace pg_findar.Pages
         /// Auto-generated field.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtPassword;
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvPassword;
 
         /// <summary>
         /// btnLogin control.
