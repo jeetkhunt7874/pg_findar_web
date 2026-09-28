@@ -1,7 +1,6 @@
 <%@ Page Title="Booking" Language="C#" MasterPageFile="~/MasterPages/Site.Master" AutoEventWireup="true" CodeBehind="Booking.aspx.cs" Inherits="pg_findar.Pages.Booking" %>
 
 <asp:Content ID="headContent" ContentPlaceHolderID="HeadContent" runat="server">
-    <link rel="stylesheet" href="../css/booking.css?v=2" />
     <link rel="stylesheet" href="<%= ResolveUrl("~/css/booking.css?v=2") %>" />
 </asp:Content>
 
@@ -71,7 +70,7 @@
                         <div class="form-field">
                             <label for="txtMoveInDate">Move-in Date</label>
                             <div class="input-with-icon">
-                                <input type="date" id="txtMoveInDate" class="form-input date-input" value="2024-05-20" onclick="if(this.showPicker) this.showPicker();" />
+                                <asp:TextBox ID="txtMoveInDate" runat="server" TextMode="Date" CssClass="form-input date-input" />
                                 <i class="bi bi-calendar3"></i>
                             </div>
                         </div>
@@ -80,11 +79,11 @@
                         <div class="form-field">
                             <label for="ddlRoomType">Room Type</label>
                             <div class="input-with-icon">
-                                <select id="ddlRoomType" class="form-select">
-                                    <option value="Single Occupancy" selected>Single Occupancy</option>
-                                    <option value="Double Sharing">Double Sharing</option>
-                                    <option value="Triple Sharing">Triple Sharing</option>
-                                </select>
+                                <asp:DropDownList ID="ddlRoomType" runat="server" CssClass="form-select">
+                                    <asp:ListItem Value="Single Occupancy" Selected="True">Single Occupancy</asp:ListItem>
+                                    <asp:ListItem Value="Double Sharing">Double Sharing</asp:ListItem>
+                                    <asp:ListItem Value="Triple Sharing">Triple Sharing</asp:ListItem>
+                                </asp:DropDownList>
                                 <i class="bi bi-chevron-down"></i>
                             </div>
                         </div>
@@ -93,12 +92,12 @@
                         <div class="form-field">
                             <label for="ddlDuration">Duration</label>
                             <div class="input-with-icon">
-                                <select id="ddlDuration" class="form-select" onchange="updateRentEstimate();">
-                                    <option value="1" selected>1 Month</option>
-                                    <option value="3">3 Months</option>
-                                    <option value="6">6 Months</option>
-                                    <option value="12">12 Months</option>
-                                </select>
+                                <asp:DropDownList ID="ddlDuration" runat="server" CssClass="form-select" onchange="updateRentEstimate();">
+                                    <asp:ListItem Value="1" Selected="True">1 Month</asp:ListItem>
+                                    <asp:ListItem Value="3">3 Months</asp:ListItem>
+                                    <asp:ListItem Value="6">6 Months</asp:ListItem>
+                                    <asp:ListItem Value="12">12 Months</asp:ListItem>
+                                </asp:DropDownList>
                                 <i class="bi bi-chevron-down"></i>
                             </div>
                         </div>
@@ -118,29 +117,31 @@
                     <h3 class="section-heading"><i class="bi bi-person-bounding-box"></i> Tenant Information</h3>
 
                     <div class="tenant-form-fields">
+                        <asp:Label ID="lblBookingError" runat="server" Visible="false" CssClass="message-alert error" style="margin-bottom: 12px; display: block;"></asp:Label>
+
                         <div class="form-field">
                             <label for="txtFullName">Full Name <span class="required-star">*</span></label>
-                            <input type="text" id="txtFullName" class="form-input" placeholder="e.g. Rahul Sharma" value="Rahul Sharma" />
+                            <asp:TextBox ID="txtFullName" runat="server" CssClass="form-input" placeholder="e.g. Rahul Sharma" Text="Rahul Sharma" />
                         </div>
 
                         <div class="form-field">
                             <label for="txtPhone">Phone Number <span class="required-star">*</span></label>
-                            <input type="tel" id="txtPhone" class="form-input" placeholder="e.g. +91 9876543210" value="+91 98765 43210" />
+                            <asp:TextBox ID="txtPhone" runat="server" CssClass="form-input" placeholder="e.g. +91 9876543210" Text="+91 98765 43210" />
                         </div>
 
                         <div class="form-field">
                             <label for="txtEmail">Email Address <span class="required-star">*</span></label>
-                            <input type="email" id="txtEmail" class="form-input" placeholder="e.g. rahul@example.com" value="rahul.sharma@example.com" />
+                            <asp:TextBox ID="txtEmail" runat="server" TextMode="Email" CssClass="form-input" placeholder="e.g. rahul@example.com" Text="rahul.sharma@example.com" />
                         </div>
 
                         <div class="form-field">
                             <label for="ddlGender">Gender</label>
                             <div class="input-with-icon">
-                                <select id="ddlGender" class="form-select">
-                                    <option value="Male" selected>Male</option>
-                                    <option value="Female">Female</option>
-                                    <option value="Other">Other</option>
-                                </select>
+                                <asp:DropDownList ID="ddlGender" runat="server" CssClass="form-select">
+                                    <asp:ListItem Value="Male" Selected="True">Male</asp:ListItem>
+                                    <asp:ListItem Value="Female">Female</asp:ListItem>
+                                    <asp:ListItem Value="Other">Other</asp:ListItem>
+                                </asp:DropDownList>
                                 <i class="bi bi-chevron-down"></i>
                             </div>
                         </div>
@@ -151,10 +152,10 @@
                         <span>Payment method & itemized summary are available on the next step.</span>
                     </div>
 
-                    <button type="button" class="btn-proceed-pay" onclick="goToPaymentPage();">
+                    <asp:LinkButton ID="btnProceedPay" runat="server" CssClass="btn-proceed-pay" OnClick="btnProceedPay_Click">
                         <span>Proceed to Payment</span>
                         <i class="bi bi-arrow-right"></i>
-                    </button>
+                    </asp:LinkButton>
 
                     <p class="secure-note">
                         <i class="bi bi-shield-check"></i>
@@ -169,30 +170,13 @@
         var MONTHLY_RENT = 6500;
 
         function updateRentEstimate() {
-            var durationSelect = document.getElementById('ddlDuration');
-            var months = parseInt(durationSelect.value) || 1;
+            var durationSelect = document.getElementById('<%= ddlDuration.ClientID %>');
+            var months = durationSelect ? parseInt(durationSelect.value) || 1 : 1;
             var rentTotal = months * MONTHLY_RENT;
-            document.getElementById('totalRentDisplay').innerHTML = '&#8377;' + rentTotal.toLocaleString('en-IN');
-        }
-
-        function goToPaymentPage() {
-            var duration = document.getElementById('ddlDuration').value;
-            var moveInDate = document.getElementById('txtMoveInDate').value;
-            var roomType = document.getElementById('ddlRoomType').value;
-            var fullName = document.getElementById('txtFullName').value;
-            var phone = document.getElementById('txtPhone').value;
-
-            // Store in sessionStorage for smooth handoff
-            if (window.sessionStorage) {
-                sessionStorage.setItem('pg_booking_duration', duration);
-                sessionStorage.setItem('pg_booking_date', moveInDate);
-                sessionStorage.setItem('pg_booking_room', roomType);
-                sessionStorage.setItem('pg_booking_name', fullName);
-                sessionStorage.setItem('pg_booking_phone', phone);
+            var display = document.getElementById('totalRentDisplay');
+            if (display) {
+                display.innerHTML = '&#8377;' + rentTotal.toLocaleString('en-IN');
             }
-
-            // Redirect to Payment.aspx
-            location.href = 'Payment.aspx?duration=' + encodeURIComponent(duration);
         }
     </script>
 </asp:Content>

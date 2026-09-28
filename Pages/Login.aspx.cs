@@ -26,10 +26,18 @@ namespace pg_findar.Pages
                 return;
             }
 
-            // Demo authentication response
-            lblMessage.Text = "Login successful! Redirecting...";
-            lblMessage.CssClass = "message-alert success";
-            lblMessage.Visible = true;
+            // Derive display name from email (e.g. rahul from rahul@example.com -> Rahul)
+            string displayName = email.Contains("@") ? email.Substring(0, email.IndexOf('@')) : email;
+            if (!string.IsNullOrEmpty(displayName))
+            {
+                displayName = char.ToUpper(displayName[0]) + displayName.Substring(1);
+            }
+
+            // Set login session variables
+            Session["IsLoggedIn"] = true;
+            Session["UserEmail"] = email;
+            Session["UserName"] = displayName;
+
             Response.Redirect("~/Default.aspx");
         }
     }

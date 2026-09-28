@@ -16,17 +16,17 @@
 
                 <!-- Location -->
                 <div class="filter-group">
-                    <label class="filter-label" for="ddlLocation">Location</label>
+                    <label class="filter-label" for="ddlFilterLocation">Location</label>
                     <div class="location-select-wrap">
-                        <select id="ddlLocation" class="location-select">
-                            <option value="Rajkot" selected>Rajkot</option>
-                            <option value="Ahmedabad">Ahmedabad</option>
-                            <option value="Surat">Surat</option>
-                            <option value="Vadodara">Vadodara</option>
-                            <option value="Gandhinagar">Gandhinagar</option>
-                            <option value="Mumbai">Mumbai</option>
-                            <option value="Pune">Pune</option>
-                        </select>
+                        <asp:DropDownList ID="ddlFilterLocation" runat="server" CssClass="location-select">
+                            <asp:ListItem Value="Rajkot" Selected="True">Rajkot</asp:ListItem>
+                            <asp:ListItem Value="Ahmedabad">Ahmedabad</asp:ListItem>
+                            <asp:ListItem Value="Surat">Surat</asp:ListItem>
+                            <asp:ListItem Value="Vadodara">Vadodara</asp:ListItem>
+                            <asp:ListItem Value="Gandhinagar">Gandhinagar</asp:ListItem>
+                            <asp:ListItem Value="Mumbai">Mumbai</asp:ListItem>
+                            <asp:ListItem Value="Pune">Pune</asp:ListItem>
+                        </asp:DropDownList>
                         <i class="bi bi-chevron-down"></i>
                     </div>
                 </div>
@@ -244,7 +244,8 @@
         }
 
         function resetFilters() {
-            document.getElementById('ddlLocation').selectedIndex = 0;
+            var locDdl = document.getElementById('<%= ddlFilterLocation.ClientID %>');
+            if (locDdl) locDdl.selectedIndex = 0;
             var slider = document.getElementById('priceRange');
             if (slider) {
                 slider.value = 7000;

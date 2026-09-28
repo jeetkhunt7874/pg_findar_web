@@ -17,16 +17,16 @@
                             <span class="search-label">Location</span>
                             <div class="search-value-wrap">
                                 <i class="bi bi-geo-alt search-pin-icon"></i>
-                                <select class="search-select" title="Location">
-                                    <option value="Rajkot, Gujarat" selected>Rajkot, Gujarat</option>
-                                    <option value="Ahmedabad, Gujarat">Ahmedabad, Gujarat</option>
-                                    <option value="Surat, Gujarat">Surat, Gujarat</option>
-                                    <option value="Vadodara, Gujarat">Vadodara, Gujarat</option>
-                                    <option value="Mumbai, Maharashtra">Mumbai, Maharashtra</option>
-                                    <option value="Pune, Maharashtra">Pune, Maharashtra</option>
-                                    <option value="Delhi, NCR">Delhi, NCR</option>
-                                    <option value="Bangalore, Karnataka">Bangalore, Karnataka</option>
-                                </select>
+                                <asp:DropDownList ID="ddlLocation" runat="server" CssClass="search-select" ToolTip="Location">
+                                    <asp:ListItem Value="Rajkot" Selected="True">Rajkot, Gujarat</asp:ListItem>
+                                    <asp:ListItem Value="Ahmedabad">Ahmedabad, Gujarat</asp:ListItem>
+                                    <asp:ListItem Value="Surat">Surat, Gujarat</asp:ListItem>
+                                    <asp:ListItem Value="Vadodara">Vadodara, Gujarat</asp:ListItem>
+                                    <asp:ListItem Value="Mumbai">Mumbai, Maharashtra</asp:ListItem>
+                                    <asp:ListItem Value="Pune">Pune, Maharashtra</asp:ListItem>
+                                    <asp:ListItem Value="Delhi">Delhi, NCR</asp:ListItem>
+                                    <asp:ListItem Value="Bangalore">Bangalore, Karnataka</asp:ListItem>
+                                </asp:DropDownList>
                             </div>
                         </div>
 
@@ -36,15 +36,15 @@
                         <div class="search-col">
                             <span class="search-label">Move-in Date</span>
                             <div class="search-value-wrap">
-                                <select class="search-select" title="Move-in Date">
-                                    <option value="" selected>Select Date</option>
-                                    <option value="immediate">Immediate</option>
-                                    <option value="today">Today</option>
-                                    <option value="tomorrow">Tomorrow</option>
-                                    <option value="this-week">This Week</option>
-                                    <option value="next-week">Next Week</option>
-                                    <option value="this-month">This Month</option>
-                                </select>
+                                <asp:DropDownList ID="ddlMoveInDate" runat="server" CssClass="search-select" ToolTip="Move-in Date">
+                                    <asp:ListItem Value="" Selected="True">Select Date</asp:ListItem>
+                                    <asp:ListItem Value="immediate">Immediate</asp:ListItem>
+                                    <asp:ListItem Value="today">Today</asp:ListItem>
+                                    <asp:ListItem Value="tomorrow">Tomorrow</asp:ListItem>
+                                    <asp:ListItem Value="this-week">This Week</asp:ListItem>
+                                    <asp:ListItem Value="next-week">Next Week</asp:ListItem>
+                                    <asp:ListItem Value="this-month">This Month</asp:ListItem>
+                                </asp:DropDownList>
                             </div>
                         </div>
 
@@ -54,19 +54,19 @@
                         <div class="search-col">
                             <span class="search-label">Gender</span>
                             <div class="search-value-wrap">
-                                <select class="search-select" title="Gender">
-                                    <option value="Any" selected>Any</option>
-                                    <option value="Boys">Male / Boys</option>
-                                    <option value="Girls">Female / Girls</option>
-                                    <option value="Unisex">Unisex / Co-ed</option>
-                                </select>
+                                <asp:DropDownList ID="ddlGender" runat="server" CssClass="search-select" ToolTip="Gender">
+                                    <asp:ListItem Value="all" Selected="True">Any</asp:ListItem>
+                                    <asp:ListItem Value="boys">Male / Boys</asp:ListItem>
+                                    <asp:ListItem Value="girls">Female / Girls</asp:ListItem>
+                                    <asp:ListItem Value="all">Unisex / Co-ed</asp:ListItem>
+                                </asp:DropDownList>
                             </div>
                         </div>
 
                         <!-- Search Button -->
-                        <button class="search-btn" aria-label="Search">
+                        <asp:LinkButton ID="btnSearch" runat="server" CssClass="search-btn" OnClick="btnSearch_Click" aria-label="Search">
                             <i class="bi bi-search"></i>
-                        </button>
+                        </asp:LinkButton>
                     </div>
                 </div>
                 <div class="hero-right">
@@ -103,7 +103,7 @@
                                 <i class="bi bi-star-fill"></i> 4.8
                             </div>
                         </div>
-                        <button type="button" class="btn-view" onclick="location.href='Pages/PGs.aspx';">View</button>
+                        <button type="button" class="btn-view" onclick="location.href='Pages/PGDetails.aspx';">View</button>
                     </div>
 
                     <!-- PG Card 2 -->
