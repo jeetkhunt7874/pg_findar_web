@@ -18,7 +18,10 @@
     {
         // Code that runs when an unhandled error occurs
         Exception ex = Server.GetLastError();
-        System.Diagnostics.Debug.WriteLine("Application Error: " + ex?.Message);
+        if (ex != null)
+        {
+            System.Diagnostics.Debug.WriteLine("Application Error: " + ex.Message);
+        }
     }
 
     void Session_Start(object sender, EventArgs e)
