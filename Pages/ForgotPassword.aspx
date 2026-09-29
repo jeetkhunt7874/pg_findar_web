@@ -37,8 +37,13 @@
                         <label class="form-label" for="txtEmail">Email Address</label>
                         <div class="input-box">
                             <i class="bi bi-envelope-fill field-icon"></i>
-                            <asp:TextBox ID="txtEmail" runat="server" CssClass="form-control" TextMode="Email" placeholder="Enter your email" required="required"></asp:TextBox>
+                            <asp:TextBox ID="txtEmail" runat="server" CssClass="form-control" TextMode="Email" placeholder="Enter your email"></asp:TextBox>
                         </div>
+                        <asp:RequiredFieldValidator ID="rfvEmail" runat="server" ControlToValidate="txtEmail"
+                            ErrorMessage="Email is required" ForeColor="Red" Display="Dynamic" Font-Size="12px"></asp:RequiredFieldValidator>
+                        <asp:RegularExpressionValidator ID="revEmail" runat="server" ControlToValidate="txtEmail"
+                            ErrorMessage="Invalid email address" ForeColor="Red" Display="Dynamic" Font-Size="12px"
+                            ValidationExpression="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*"></asp:RegularExpressionValidator>
                     </div>
 
                     <!-- Action Buttons -->

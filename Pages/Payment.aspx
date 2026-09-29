@@ -2,7 +2,6 @@
     CodeBehind="Payment.aspx.cs" Inherits="pg_findar.Pages.Payment" %>
 
 <asp:Content ID="headContent" ContentPlaceHolderID="HeadContent" runat="server">
-    <link rel="stylesheet" href="../css/booking.css?v=2" />
     <link rel="stylesheet" href="<%= ResolveUrl("~/css/booking.css?v=2") %>" />
 </asp:Content>
 
@@ -89,16 +88,16 @@
 
                         <div class="summary-list">
                             <div class="summary-row">
-                                <span id="summaryRentLabel">Rent (1 Month)</span>
-                                <span id="summaryRentAmount">&#8377;6,500</span>
+                                <asp:Label ID="lblRentLabel" runat="server" Text="Rent (1 Month)" />
+                                <asp:Label ID="lblRentAmount" runat="server" Text="&#8377;6,500" />
                             </div>
                             <div class="summary-row">
                                 <span>Security Deposit</span>
-                                <span>&#8377;5,000</span>
+                                <asp:Label ID="lblDepositAmount" runat="server" Text="&#8377;5,000" />
                             </div>
                             <div class="summary-row">
                                 <span>Documentation Fee</span>
-                                <span>&#8377;500</span>
+                                <asp:Label ID="lblDocFee" runat="server" Text="&#8377;500" />
                             </div>
                         </div>
 
@@ -106,7 +105,7 @@
 
                         <div class="summary-total-row">
                             <span>Total Amount</span>
-                            <span id="summaryTotalAmount" class="total-amount">&#8377;12,000</span>
+                            <asp:Label ID="lblTotalAmount" runat="server" CssClass="total-amount" Text="&#8377;12,000" />
                         </div>
 
                         <div class="deposit-alert-box">
@@ -114,10 +113,10 @@
                             <p>Security deposit is 100% refundable at the end of the stay duration.</p>
                         </div>
 
-                        <button type="button" class="btn-proceed-pay" onclick="confirmPayment();">
+                        <asp:LinkButton ID="btnConfirmPayment" runat="server" CssClass="btn-proceed-pay" OnClick="btnConfirmPayment_Click">
                             <i class="bi bi-shield-check"></i>
-                            <span>Proceed to Payment</span>
-                        </button>
+                            <span>Confirm &amp; Place Booking</span>
+                        </asp:LinkButton>
 
                         <p class="secure-note">
                             <i class="bi bi-lock-fill"></i>
@@ -127,46 +126,4 @@
                 </div>
             </div>
         </div>
-
-        <script>
-            var MONTHLY_RENT = 6500;
-            var DEPOSIT = 5000;
-            var DOC_FEE = 500;
-
-            function initPaymentSummary() {
-                var urlParams = new URLSearchParams(window.location.search);
-                var duration = parseInt(urlParams.get('duration'));
-
-                if (!duration && window.sessionStorage) {
-                    duration = parseInt(sessionStorage.getItem('pg_booking_duration'));
-                }
-
-                if (!duration || isNaN(duration)) {
-                    duration = 1;
-                }
-
-                var rentTotal = duration * MONTHLY_RENT;
-                var grandTotal = rentTotal + DEPOSIT + DOC_FEE;
-
-                var rentLabelText = 'Rent (' + duration + (duration === 1 ? ' Month)' : ' Months)');
-                document.getElementById('summaryRentLabel').innerText = rentLabelText;
-                document.getElementById('summaryRentAmount').innerHTML = '&#8377;' + rentTotal.toLocaleString('en-IN');
-                document.getElementById('summaryTotalAmount').innerHTML = '&#8377;' + grandTotal.toLocaleString('en-IN');
-            }
-
-            function confirmPayment() {
-                var btn = document.querySelector('.btn-proceed-pay');
-                if (btn) {
-                    btn.innerHTML = '<i class="bi bi-hourglass-split"></i> Processing...';
-                    btn.style.opacity = '0.85';
-                    setTimeout(function () {
-                        var urlParams = new URLSearchParams(window.location.search);
-                        var duration = urlParams.get('duration') || '1';
-                        location.href = 'Confirmation.aspx?duration=' + encodeURIComponent(duration);
-                    }, 400);
-                }
-            }
-
-            window.addEventListener('DOMContentLoaded', initPaymentSummary);
-        </script>
     </asp:Content>

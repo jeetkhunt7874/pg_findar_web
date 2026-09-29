@@ -1,9 +1,5 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
 
 namespace pg_findar
 {
@@ -11,6 +7,20 @@ namespace pg_findar
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+        }
+
+        protected void btnSearch_Click(object sender, EventArgs e)
+        {
+            string location = ddlLocation.SelectedValue;
+            string date = ddlMoveInDate.SelectedValue;
+            string gender = ddlGender.SelectedValue;
+
+            string targetUrl = string.Format("~/Pages/PGs.aspx?location={0}&date={1}&gender={2}",
+                HttpUtility.UrlEncode(location),
+                HttpUtility.UrlEncode(date),
+                HttpUtility.UrlEncode(gender));
+
+            Response.Redirect(targetUrl);
         }
     }
 }

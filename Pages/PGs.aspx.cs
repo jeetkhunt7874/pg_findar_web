@@ -1,9 +1,5 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.UI;
-using System.Web.UI.WebControls;
 
 namespace pg_findar.Pages
 {
@@ -11,6 +7,19 @@ namespace pg_findar.Pages
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (!IsPostBack)
+            {
+                string searchLocation = Request.QueryString["location"];
+                if (!string.IsNullOrEmpty(searchLocation))
+                {
+                    var item = ddlFilterLocation.Items.FindByValue(searchLocation);
+                    if (item != null)
+                    {
+                        ddlFilterLocation.ClearSelection();
+                        item.Selected = true;
+                    }
+                }
+            }
         }
     }
 }
