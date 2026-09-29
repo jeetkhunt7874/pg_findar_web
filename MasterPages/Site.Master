@@ -25,7 +25,7 @@
                         <li><a href="<%= ResolveUrl("~/Pages/PGs.aspx") %>">PGs</a></li>
                         <li><a href="<%= ResolveUrl("~/Pages/About.aspx") %>">About Us</a></li>
                         <li><a href="<%= ResolveUrl("~/Pages/Contact.aspx") %>">Contact</a></li>
-                        <li><a href="#">Blog</a></li>
+                        <li><a href="<%= ResolveUrl("~/Pages/Blog.aspx") %>">Blog</a></li>
                     </ul>
                     <div class="auth-buttons">
                         <button type="button" class="btn-login" onclick="location.href='<%= ResolveUrl("~/Pages/Login.aspx") %>';">Login</button>
@@ -50,8 +50,8 @@
                 <div class="footer-section">
                     <h4>Company</h4>
                     <ul>
-                        <li><a href="#">About Us</a></li>
-                        <li><a href="#">Blog</a></li>
+                        <li><a href="<%= ResolveUrl("~/Pages/About.aspx") %>">About Us</a></li>
+                        <li><a href="<%= ResolveUrl("~/Pages/Blog.aspx") %>">Blog</a></li>
                         <li><a href="#">Careers</a></li>
                     </ul>
                 </div>
@@ -59,7 +59,7 @@
                     <h4>Support</h4>
                     <ul>
                         <li><a href="#">Help Center</a></li>
-                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="<%= ResolveUrl("~/Pages/Contact.aspx") %>">Contact Us</a></li>
                         <li><a href="#">Privacy Policy</a></li>
                     </ul>
                 </div>
