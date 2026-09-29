@@ -67,7 +67,10 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="css\about.css" />
+    <Content Include="css\blog.css" />
     <Content Include="css\booking.css" />
+    <Content Include="css\contact.css" />
     <Content Include="css\forgot-password.css" />
     <Content Include="css\login.css" />
     <Content Include="css\pg-details.css" />
@@ -77,11 +80,14 @@
     <Content Include="css\user-panel.css" />
     <Content Include="Default.aspx" />
     <Content Include="Global.asax" />
+    <Content Include="images\about.jpg" />
+    <Content Include="images\blog-featured.jpg" />
     <Content Include="images\pg-bathroom.jpg" />
     <Content Include="images\pg-dining.jpg" />
     <Content Include="images\signup-banner.jpg" />
     <Content Include="images\user-avatar.jpg" />
     <Content Include="Pages\About.aspx" />
+    <Content Include="Pages\Blog.aspx" />
     <Content Include="Pages\Booking.aspx" />
     <Content Include="Pages\Confirmation.aspx" />
     <Content Include="Pages\Contact.aspx" />
@@ -120,6 +126,13 @@
     <Compile Include="Pages\About.aspx.cs">
       <DependentUpon>About.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Blog.aspx.cs">
+      <DependentUpon>Blog.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Blog.aspx.designer.cs">
+      <DependentUpon>Blog.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Booking.aspx.cs">
       <DependentUpon>Booking.aspx</DependentUpon>
