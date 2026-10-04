@@ -17,7 +17,7 @@
         <link rel="stylesheet"
             href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
         <!-- Login Specific Stylesheet -->
-        <link rel="stylesheet" href="../css/login.css?v=11" />
+        <link rel="stylesheet" href="../css/login.css?v=15" />
     </head>
 
     <body>
@@ -91,7 +91,7 @@
 
                     <!-- Redirect to Sign up -->
                     <div style="text-align: center; margin-top: 14px; font-size: 13px; color: #64748b;">
-                        Don't have an account? <a href="Register.aspx" style="color: #3b664d; font-weight: 700; text-decoration: none;">Sign up</a>
+                        Don't have an account? <a href='<%= "Register.aspx" + (!string.IsNullOrEmpty(Request.QueryString["ReturnUrl"]) ? "?ReturnUrl=" + HttpUtility.UrlEncode(Request.QueryString["ReturnUrl"]) : "") %>' style="color: #3b664d; font-weight: 700; text-decoration: none;">Sign up</a>
                     </div>
 
                     <!-- Feedback Message -->

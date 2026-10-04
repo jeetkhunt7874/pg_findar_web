@@ -20,11 +20,11 @@ body {
     color: #1e293b;
 }
 
-/* MAIN CARD - EXACT SAME SIZE AS REGISTER CARD */
+/* MAIN CARD */
 .login-card {
     width: 100%;
-    max-width: 890px;
-    height: 570px;
+    max-width: 1180px;
+    height: 580px;
     background: #f7f9f8;
     border-radius: 24px;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
@@ -37,7 +37,7 @@ body {
    LEFT SIDE BANNER
    ========================================================================== */
 .login-banner {
-    flex: 0 0 43%;
+    flex: 0 0 40%;
     position: relative;
     background-image: url('../images/signup-banner.jpg');
     background-size: cover;
@@ -320,6 +320,13 @@ body {
     background: #f0fdf4;
     color: #16a34a;
     border: 1px solid #bbf7d0;
+}
+
+.message-alert.info {
+    background: #ecfdf5;
+    color: #114232;
+    border: 1.5px solid #a7f3d0;
+    font-weight: 600;
 }
 
 /* ==========================================================================

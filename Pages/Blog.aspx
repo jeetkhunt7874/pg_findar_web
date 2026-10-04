@@ -1,25 +1,16 @@
 <%@ Page Title="Blog & Stories" Language="C#" MasterPageFile="~/MasterPages/Site.Master" AutoEventWireup="true" CodeBehind="Blog.aspx.cs" Inherits="pg_findar.Pages.Blog" %>
 
 <asp:Content ID="headContent" ContentPlaceHolderID="HeadContent" runat="server">
-    <link rel="stylesheet" href="<%= ResolveUrl("~/css/blog.css?v=1") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/css/blog.css?v=3") %>" />
 </asp:Content>
 
 <asp:Content ID="mainContent" ContentPlaceHolderID="MainContent" runat="server">
     <!-- BLOG HERO -->
     <section class="blog-hero">
         <div class="section-container">
-            <span class="blog-hero-badge"><i class="bi bi-journal-richtext"></i> Community Stories & Insights</span>
-            <h1>PG Finder Blog & Stories</h1>
+            <span class="blog-hero-badge"><i class="bi bi-journal-richtext"></i> Community Stories &amp; Insights</span>
+            <h1>PG Finder Blog &amp; Stories</h1>
             <p>Helpful guides, budgeting tips, and real-life experiences from students, working professionals, and PG owners across India.</p>
-
-            <!-- CATEGORY FILTER PILLS -->
-            <div class="blog-categories">
-                <button type="button" class="category-pill active" onclick="filterBlogCategory('all', this)">All Stories</button>
-                <button type="button" class="category-pill" onclick="filterBlogCategory('guide', this)">PG Guides</button>
-                <button type="button" class="category-pill" onclick="filterBlogCategory('student', this)">Student Life</button>
-                <button type="button" class="category-pill" onclick="filterBlogCategory('city', this)">City Guides</button>
-                <button type="button" class="category-pill" onclick="filterBlogCategory('safety', this)">Safety & Health</button>
-            </div>
         </div>
     </section>
 
@@ -56,7 +47,7 @@
 
             <!-- LATEST STORIES HEADER -->
             <div class="blog-section-header">
-                <h2>Latest Articles & Stories</h2>
+                <h2>Latest Articles &amp; Stories</h2>
             </div>
 
             <!-- BLOG POSTS GRID -->
@@ -64,7 +55,7 @@
                 <!-- Post 1 -->
                 <article class="blog-card" data-category="safety">
                     <div class="blog-card-media">
-                        <span class="blog-card-tag">Food & Health</span>
+                        <span class="blog-card-tag">Food &amp; Health</span>
                         <img src="<%= ResolveUrl("~/images/pg-dining.jpg") %>" alt="PG Dining Area" />
                     </div>
                     <div class="blog-card-body">
@@ -156,7 +147,7 @@
                 <!-- Post 5 -->
                 <article class="blog-card" data-category="safety">
                     <div class="blog-card-media">
-                        <span class="blog-card-tag">Safety & Security</span>
+                        <span class="blog-card-tag">Safety &amp; Security</span>
                         <img src="<%= ResolveUrl("~/images/Sai Krupa PG.png") %>" alt="Secure PG Entrance" />
                     </div>
                     <div class="blog-card-body">
@@ -215,33 +206,6 @@
     </section>
 
     <script>
-        // Category filtering
-        function filterBlogCategory(cat, btn) {
-            var pills = document.querySelectorAll('.category-pill');
-            pills.forEach(function (p) { p.classList.remove('active'); });
-            btn.classList.add('active');
-
-            var cards = document.querySelectorAll('#blogGrid .blog-card');
-            cards.forEach(function (card) {
-                var cardCat = card.getAttribute('data-category');
-                if (cat === 'all' || cardCat === cat) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-
-            var featCard = document.querySelector('.featured-post-card');
-            if (featCard) {
-                var featCat = featCard.getAttribute('data-category');
-                if (cat === 'all' || featCat === cat) {
-                    featCard.style.display = 'grid';
-                } else {
-                    featCard.style.display = 'none';
-                }
-            }
-        }
-
         function showArticleNotice(title) {
             alert('Opening article: "' + title + '"\nFull reading mode is coming soon!');
         }

@@ -6,7 +6,7 @@
 
 namespace pg_findar.Pages
 {
-    public partial class Blog
+    partial class Blog
     {
     }
 }

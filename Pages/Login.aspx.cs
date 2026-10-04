@@ -11,6 +11,16 @@ namespace pg_findar.Pages
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (!IsPostBack)
+            {
+                string returnUrl = Request.QueryString["ReturnUrl"] ?? Request.QueryString["returnUrl"];
+                if (!string.IsNullOrEmpty(returnUrl))
+                {
+                    lblMessage.Text = "<i class=\"bi bi-shield-lock-fill\"></i> Please login first to view PG details.";
+                    lblMessage.CssClass = "message-alert info";
+                    lblMessage.Visible = true;
+                }
+            }
         }
 
         protected void btnLogin_Click(object sender, EventArgs e)
@@ -38,7 +48,15 @@ namespace pg_findar.Pages
             Session["UserEmail"] = email;
             Session["UserName"] = displayName;
 
-            Response.Redirect("~/Default.aspx");
+            string returnUrl = Request.QueryString["ReturnUrl"] ?? Request.QueryString["returnUrl"];
+            if (!string.IsNullOrEmpty(returnUrl))
+            {
+                Response.Redirect(returnUrl);
+            }
+            else
+            {
+                Response.Redirect("~/Default.aspx");
+            }
         }
     }
 }
