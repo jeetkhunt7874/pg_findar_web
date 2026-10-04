@@ -41,7 +41,15 @@ namespace pg_findar.Pages
             Session["UserEmail"] = email;
             Session["UserName"] = fullName;
 
-            Response.Redirect("~/Default.aspx");
+            string returnUrl = Request.QueryString["ReturnUrl"] ?? Request.QueryString["returnUrl"];
+            if (!string.IsNullOrEmpty(returnUrl))
+            {
+                Response.Redirect(returnUrl);
+            }
+            else
+            {
+                Response.Redirect("~/Default.aspx");
+            }
         }
     }
 }

@@ -88,14 +88,14 @@
                             <h4>Company</h4>
                             <ul>
                                 <li><a href="<%= ResolveUrl("~/Pages/About.aspx") %>">About Us</a></li>
-                                <li><a href="#">Blog</a></li>
+                                <li><a href="<%= ResolveUrl("~/Pages/Blog.aspx") %>">Blog</a></li>
                                 <li><a href="#">Careers</a></li>
                             </ul>
                         </div>
                         <div class="footer-section">
                             <h4>Support</h4>
                             <ul>
-                                <li><a href="<%= ResolveUrl("~/Pages/Contact.aspx") %>">Help Center</a></li>
+                                <li><a href="<%= ResolveUrl("~/Pages/FAQ.aspx") %>">FAQ &amp; Help</a></li>
                                 <li><a href="<%= ResolveUrl("~/Pages/Contact.aspx") %>">Contact Us</a></li>
                                 <li><a href="#">Privacy Policy</a></li>
                             </ul>

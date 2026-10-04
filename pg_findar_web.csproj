@@ -71,6 +71,7 @@
     <Content Include="css\blog.css" />
     <Content Include="css\booking.css" />
     <Content Include="css\contact.css" />
+    <Content Include="css\faq.css" />
     <Content Include="css\forgot-password.css" />
     <Content Include="css\login.css" />
     <Content Include="css\pg-details.css" />
@@ -91,6 +92,7 @@
     <Content Include="Pages\Booking.aspx" />
     <Content Include="Pages\Confirmation.aspx" />
     <Content Include="Pages\Contact.aspx" />
+    <Content Include="Pages\FAQ.aspx" />
     <Content Include="Pages\ForgotPassword.aspx" />
     <Content Include="Pages\Login.aspx" />
     <Content Include="Pages\MyBookings.aspx" />
@@ -154,6 +156,13 @@
     </Compile>
     <Compile Include="Pages\Contact.aspx.designer.cs">
       <DependentUpon>Contact.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\FAQ.aspx.cs">
+      <DependentUpon>FAQ.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\FAQ.aspx.designer.cs">
+      <DependentUpon>FAQ.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\ForgotPassword.aspx.cs">
       <DependentUpon>ForgotPassword.aspx</DependentUpon>

@@ -17,7 +17,8 @@
                             <span class="search-label">Location</span>
                             <div class="search-value-wrap">
                                 <i class="bi bi-geo-alt search-pin-icon"></i>
-                                <asp:DropDownList ID="ddlLocation" runat="server" CssClass="search-select" ToolTip="Location">
+                                <asp:DropDownList ID="ddlLocation" runat="server" CssClass="search-select"
+                                    ToolTip="Location">
                                     <asp:ListItem Value="Rajkot" Selected="True">Rajkot, Gujarat</asp:ListItem>
                                     <asp:ListItem Value="Ahmedabad">Ahmedabad, Gujarat</asp:ListItem>
                                     <asp:ListItem Value="Surat">Surat, Gujarat</asp:ListItem>
@@ -36,7 +37,8 @@
                         <div class="search-col">
                             <span class="search-label">Move-in Date</span>
                             <div class="search-value-wrap">
-                                <asp:DropDownList ID="ddlMoveInDate" runat="server" CssClass="search-select" ToolTip="Move-in Date">
+                                <asp:DropDownList ID="ddlMoveInDate" runat="server" CssClass="search-select"
+                                    ToolTip="Move-in Date">
                                     <asp:ListItem Value="" Selected="True">Select Date</asp:ListItem>
                                     <asp:ListItem Value="immediate">Immediate</asp:ListItem>
                                     <asp:ListItem Value="today">Today</asp:ListItem>
@@ -54,7 +56,8 @@
                         <div class="search-col">
                             <span class="search-label">Gender</span>
                             <div class="search-value-wrap">
-                                <asp:DropDownList ID="ddlGender" runat="server" CssClass="search-select" ToolTip="Gender">
+                                <asp:DropDownList ID="ddlGender" runat="server" CssClass="search-select"
+                                    ToolTip="Gender">
                                     <asp:ListItem Value="all" Selected="True">Any</asp:ListItem>
                                     <asp:ListItem Value="boys">Male / Boys</asp:ListItem>
                                     <asp:ListItem Value="girls">Female / Girls</asp:ListItem>
@@ -64,7 +67,8 @@
                         </div>
 
                         <!-- Search Button -->
-                        <asp:LinkButton ID="btnSearch" runat="server" CssClass="search-btn" OnClick="btnSearch_Click" aria-label="Search">
+                        <asp:LinkButton ID="btnSearch" runat="server" CssClass="search-btn" OnClick="btnSearch_Click"
+                            aria-label="Search">
                             <i class="bi bi-search"></i>
                         </asp:LinkButton>
                     </div>
@@ -103,7 +107,8 @@
                                 <i class="bi bi-star-fill"></i> 4.8
                             </div>
                         </div>
-                        <button type="button" class="btn-view" onclick="location.href='Pages/PGDetails.aspx';">View</button>
+                        <button type="button" class="btn-view"
+                            onclick="location.href='Pages/PGDetails.aspx';">View</button>
                     </div>
 
                     <!-- PG Card 2 -->
@@ -122,7 +127,8 @@
                                 <i class="bi bi-star-fill"></i> 4.9
                             </div>
                         </div>
-                        <button type="button" class="btn-view" onclick="location.href='Pages/PGs.aspx';">View</button>
+                        <button type="button" class="btn-view"
+                            onclick="location.href='Pages/PGDetails.aspx';">View</button>
                     </div>
 
                     <!-- PG Card 3 -->
@@ -141,7 +147,8 @@
                                 <i class="bi bi-star-half"></i> 4.6
                             </div>
                         </div>
-                        <button type="button" class="btn-view" onclick="location.href='Pages/PGs.aspx';">View</button>
+                        <button type="button" class="btn-view"
+                            onclick="location.href='Pages/PGDetails.aspx';">View</button>
                     </div>
 
                     <!-- PG Card 4 -->
@@ -160,7 +167,8 @@
                                 <i class="bi bi-star-half"></i> 4.7
                             </div>
                         </div>
-                        <button type="button" class="btn-view" onclick="location.href='Pages/PGs.aspx';">View</button>
+                        <button type="button" class="btn-view"
+                            onclick="location.href='Pages/PGDetails.aspx';">View</button>
                     </div>
                 </div>
             </div>

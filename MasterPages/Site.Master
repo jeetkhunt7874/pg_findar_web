@@ -24,8 +24,9 @@
                         <li><a href="<%= ResolveUrl("~/Default.aspx") %>">Home</a></li>
                         <li><a href="<%= ResolveUrl("~/Pages/PGs.aspx") %>">PGs</a></li>
                         <li><a href="<%= ResolveUrl("~/Pages/About.aspx") %>">About Us</a></li>
-                        <li><a href="<%= ResolveUrl("~/Pages/Contact.aspx") %>">Contact</a></li>
+                        <li><a href="<%= ResolveUrl("~/Pages/Contact.aspx") %>">Contact Us</a></li>
                         <li><a href="<%= ResolveUrl("~/Pages/Blog.aspx") %>">Blog</a></li>
+                        <li><a href="<%= ResolveUrl("~/Pages/FAQ.aspx") %>">FAQ</a></li>
                     </ul>
                     <asp:PlaceHolder ID="phAnonymous" runat="server">
                         <div class="auth-buttons">
@@ -66,7 +67,7 @@
                 <div class="footer-section">
                     <h4>Support</h4>
                     <ul>
-                        <li><a href="#">Help Center</a></li>
+                        <li><a href="<%= ResolveUrl("~/Pages/FAQ.aspx") %>">FAQ &amp; Help</a></li>
                         <li><a href="<%= ResolveUrl("~/Pages/Contact.aspx") %>">Contact Us</a></li>
                         <li><a href="#">Privacy Policy</a></li>
                     </ul>
@@ -89,6 +90,43 @@
                 </div>
             </div>
         </footer>
+        <!-- ACTIVE NAVIGATION LINK AUTO-HIGHLIGHT SCRIPT -->
+        <script>
+            (function () {
+                function highlightActiveNav() {
+                    var currentPath = window.location.pathname.toLowerCase();
+                    var links = document.querySelectorAll('.nav-links a');
+                    if (!links || links.length === 0) return;
+
+                    var matched = false;
+                    links.forEach(function (link) {
+                        link.classList.remove('active-link');
+                        var href = (link.getAttribute('href') || '').toLowerCase();
+                        var pageName = href.split('/').pop().split('?')[0];
+
+                        if (pageName && currentPath.indexOf(pageName) !== -1) {
+                            link.classList.add('active-link');
+                            matched = true;
+                        } else if (pageName === 'pgs.aspx' && currentPath.indexOf('pgdetails.aspx') !== -1) {
+                            link.classList.add('active-link');
+                            matched = true;
+                        }
+                    });
+
+                    // Default to Home if on root or Default.aspx
+                    if (!matched && (currentPath.endsWith('/') || currentPath.indexOf('default.aspx') !== -1)) {
+                        var homeLink = document.querySelector('.nav-links a[href*="Default.aspx"]');
+                        if (homeLink) homeLink.classList.add('active-link');
+                    }
+                }
+
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', highlightActiveNav);
+                } else {
+                    highlightActiveNav();
+                }
+            })();
+        </script>
     </form>
 </body>
 </html>

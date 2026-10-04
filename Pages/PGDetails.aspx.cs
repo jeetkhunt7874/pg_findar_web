@@ -11,6 +11,12 @@ namespace pg_findar.Pages
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session["IsLoggedIn"] == null || !(bool)Session["IsLoggedIn"])
+            {
+                string targetUrl = Request.RawUrl;
+                Response.Redirect("~/Pages/Login.aspx?ReturnUrl=" + HttpUtility.UrlEncode(targetUrl));
+                return;
+            }
         }
     }
 }

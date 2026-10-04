@@ -1,8 +1,8 @@
 <%@ Page Title="Contact Us" Language="C#" MasterPageFile="~/MasterPages/Site.Master" AutoEventWireup="true"
     CodeBehind="Contact.aspx.cs" Inherits="pg_findar.Pages.Contact" %>
 
-    <asp:Content ID="headContent" ContentPlaceHolderID="HeadContent" runat="server">
-        <link rel="stylesheet" href="<%= ResolveUrl(" ~/css/contact.css?v=1") %>" />
+        <asp:Content ID="headContent" ContentPlaceHolderID="HeadContent" runat="server">
+        <link rel="stylesheet" href="<%= ResolveUrl("~/css/contact.css?v=2") %>" />
     </asp:Content>
 
     <asp:Content ID="mainContent" ContentPlaceHolderID="MainContent" runat="server">
@@ -123,35 +123,7 @@
             </div>
         </section>
 
-        <!-- FAQ SECTION -->
-        <section class="faq-section">
-            <div class="section-container">
-                <h2>Frequently Asked Questions</h2>
-                <p class="section-subtitle">Quick answers to common questions about our platform</p>
-                <div class="faq-grid">
-                    <div class="faq-card">
-                        <h3><i class="bi bi-patch-question-fill"></i> How do I list my PG?</h3>
-                        <p>Fill out the listing form with your PG details, amenities, and photos. It will be verified by
-                            our team before going live.</p>
-                    </div>
-                    <div class="faq-card">
-                        <h3><i class="bi bi-patch-check-fill"></i> Are all listings verified?</h3>
-                        <p>Yes, all our PG listings are manually verified to ensure high authenticity, security, and
-                            transparent amenities.</p>
-                    </div>
-                    <div class="faq-card">
-                        <h3><i class="bi bi-stopwatch-fill"></i> What is the response time?</h3>
-                        <p>We respond to all user inquiries and verification requests within 24 hours during working
-                            days.</p>
-                    </div>
-                    <div class="faq-card">
-                        <h3><i class="bi bi-cash-coin"></i> Is there a service fee?</h3>
-                        <p>Searching and connecting with PG owners is completely free for seekers with no hidden
-                            brokerage fees.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+
 
         <script>
             // Form submission feedback
