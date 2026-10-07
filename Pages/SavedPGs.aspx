@@ -2,7 +2,7 @@
     CodeBehind="SavedPGs.aspx.cs" Inherits="pg_findar.Pages.SavedPGs" %>
 
     <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
-        <!-- Extra styling / scripts if needed -->
+        <link rel="stylesheet" href="<%= ResolveUrl("~/css/saved-pgs.css?v=1") %>" />
     </asp:Content>
 
     <asp:Content ID="Content2" ContentPlaceHolderID="UserContent" runat="server">
@@ -18,7 +18,7 @@
             <!-- CARD 1: GREEN NEST PG -->
             <div class="favorite-card">
                 <div class="fav-media-wrap">
-                    <img src="<%= ResolveUrl(" ~/images/Green Nest PG.png") %>" alt="Green Nest PG" />
+                    <img src="<%= ResolveUrl("~/images/Green Nest PG.png") %>" alt="Green Nest PG" />
                     <button type="button" class="btn-heart-badge" title="Remove from favorites"
                         onclick="alert('Removed from favorites');">
                         <i class="bi bi-suit-heart-fill"></i>
@@ -40,7 +40,7 @@
                             <span class="price-sub">Starting from</span>
                             <div class="price-val">&#8377;6,500<span class="price-unit">/month</span></div>
                         </div>
-                        <button type="button" class="btn-fav-book" onclick="location.href='~/Pages/Booking.aspx';">
+                        <button type="button" class="btn-fav-book" onclick="location.href='Booking.aspx';">
                             Book Now
                         </button>
                     </div>
@@ -50,7 +50,7 @@
             <!-- CARD 2: COMFORT LIVING PG -->
             <div class="favorite-card">
                 <div class="fav-media-wrap">
-                    <img src="<%= ResolveUrl(" ~/images/Comfort Living PG.png") %>" alt="Comfort Living PG" />
+                    <img src="<%= ResolveUrl("~/images/Comfort Living PG.png") %>" alt="Comfort Living PG" />
                     <button type="button" class="btn-heart-badge" title="Remove from favorites"
                         onclick="alert('Removed from favorites');">
                         <i class="bi bi-suit-heart-fill"></i>
@@ -71,7 +71,7 @@
                             <span class="price-sub">Starting from</span>
                             <div class="price-val">&#8377;8,000<span class="price-unit">/month</span></div>
                         </div>
-                        <button type="button" class="btn-fav-book" onclick="location.href='~/Pages/Booking.aspx';">
+                        <button type="button" class="btn-fav-book" onclick="location.href='Booking.aspx';">
                             Book Now
                         </button>
                     </div>
@@ -81,7 +81,7 @@
             <!-- CARD 3: SHREE GANESH PG -->
             <div class="favorite-card">
                 <div class="fav-media-wrap">
-                    <img src="<%= ResolveUrl(" ~/images/Shree Ganesh PG.png") %>" alt="Shree Ganesh PG" />
+                    <img src="<%= ResolveUrl("~/images/Shree Ganesh PG.png") %>" alt="Shree Ganesh PG" />
                     <button type="button" class="btn-heart-badge" title="Remove from favorites"
                         onclick="alert('Removed from favorites');">
                         <i class="bi bi-suit-heart-fill"></i>
@@ -102,7 +102,7 @@
                             <span class="price-sub">Starting from</span>
                             <div class="price-val">&#8377;5,500<span class="price-unit">/month</span></div>
                         </div>
-                        <button type="button" class="btn-fav-book" onclick="location.href='~/Pages/Booking.aspx';">
+                        <button type="button" class="btn-fav-book" onclick="location.href='Booking.aspx';">
                             Book Now
                         </button>
                     </div>
@@ -112,7 +112,7 @@
             <!-- CARD 4: SAI KRUPA PG -->
             <div class="favorite-card">
                 <div class="fav-media-wrap">
-                    <img src="<%= ResolveUrl(" ~/images/Sai Krupa PG.png") %>" alt="Sai Krupa PG" />
+                    <img src="<%= ResolveUrl("~/images/Sai Krupa PG.png") %>" alt="Sai Krupa PG" />
                     <button type="button" class="btn-heart-badge" title="Remove from favorites"
                         onclick="alert('Removed from favorites');">
                         <i class="bi bi-suit-heart-fill"></i>
@@ -133,7 +133,7 @@
                             <span class="price-sub">Starting from</span>
                             <div class="price-val">&#8377;7,200<span class="price-unit">/month</span></div>
                         </div>
-                        <button type="button" class="btn-fav-book" onclick="location.href='~/Pages/Booking.aspx';">
+                        <button type="button" class="btn-fav-book" onclick="location.href='Booking.aspx';">
                             Book Now
                         </button>
                     </div>
@@ -149,7 +149,7 @@
                 <p class="placeholder-text">
                     Continue exploring our premium properties and save your favorites to compare later.
                 </p>
-                <a href="<%= ResolveUrl(" ~/Pages/PGs.aspx") %>" class="btn-placeholder-explore">
+                <a href="PGs.aspx" class="btn-placeholder-explore">
                     <i class="bi bi-compass"></i> Explore New PGs
                 </a>
             </div>

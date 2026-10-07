@@ -1,0 +1,412 @@
+/* ============================================================
+   MY PROFILE PAGE STYLESHEET (Pages/Profile.aspx)
+   ============================================================ */
+
+/* Top Header */
+.profile-top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.profile-top-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.4px;
+    margin-bottom: 4px;
+}
+
+.profile-top-header p {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.btn-notification {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #0f172a;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 50%;
+    transition: background 0.2s ease;
+}
+
+.btn-notification:hover {
+    background-color: #f1f5f9;
+}
+
+/* ------------------------------------------------------------
+   PROFILE HERO CARD (TOP)
+   ------------------------------------------------------------ */
+.profile-hero-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 24px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.hero-left {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.avatar-wrapper {
+    position: relative;
+    width: 88px;
+    height: 88px;
+}
+
+.hero-avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    border: 1px solid #e2e8f0;
+}
+
+.avatar-edit-badge {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 26px;
+    height: 26px;
+    background-color: #123d3b;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    color: #ffffff;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.hero-info h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 6px;
+}
+
+.hero-meta {
+    font-size: 13.5px;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 3px;
+}
+
+.hero-meta i {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.hero-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.btn-outline-teal {
+    background: transparent;
+    border: 1.5px solid #123d3b;
+    color: #123d3b;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-outline-teal:hover {
+    background-color: #f0fdf4;
+}
+
+.btn-solid-teal {
+    background-color: #0e3735;
+    border: 1.5px solid #0e3735;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-solid-teal:hover {
+    background-color: #164e4b;
+}
+
+/* ------------------------------------------------------------
+   TWO COLUMNS CARDS GRID
+   ------------------------------------------------------------ */
+.profile-cards-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.dashboard-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 26px 28px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.card-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #123d3b;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.edit-all-link {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #92400e;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.edit-all-link:hover {
+    text-decoration: underline;
+}
+
+.card-divider {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 16px 0 20px 0;
+}
+
+/* Form Groups & Grid Rows */
+.form-row-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 7px;
+}
+
+/* Input Wrapper with left icon & right edit / eye toggle */
+.input-wrap {
+    display: flex;
+    align-items: center;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 0 14px;
+    height: 46px;
+    background-color: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-wrap:focus-within {
+    border-color: #123d3b;
+    box-shadow: 0 0 0 3px rgba(18, 61, 59, 0.1);
+}
+
+.input-wrap .field-icon {
+    font-size: 16px;
+    color: #475569;
+    margin-right: 12px;
+}
+
+.input-wrap .form-input {
+    border: none;
+    outline: none;
+    flex: 1;
+    font-size: 14px;
+    color: #1e293b;
+    background: transparent;
+    font-family: inherit;
+    width: 100%;
+}
+
+.input-wrap .form-input::placeholder {
+    color: #94a3b8;
+}
+
+.input-wrap .form-select {
+    border: none;
+    outline: none;
+    flex: 1;
+    font-size: 14px;
+    color: #1e293b;
+    background: transparent;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.btn-inline-edit {
+    background: none;
+    border: none;
+    color: #123d3b;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 6px;
+    transition: color 0.2s ease;
+}
+
+.btn-inline-edit:hover {
+    color: #047857;
+    text-decoration: underline;
+}
+
+.btn-inline-eye {
+    background: none;
+    border: none;
+    color: #64748b;
+    font-size: 15px;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.btn-inline-eye:hover {
+    color: #1e293b;
+}
+
+/* Card Button Center */
+.card-btn-center {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.btn-submit {
+    min-width: 200px;
+    padding: 12px 30px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ------------------------------------------------------------
+   PASSWORD CARD & RULES BOX
+   ------------------------------------------------------------ */
+.password-card .form-group {
+    margin-bottom: 16px;
+}
+
+.password-rules-box {
+    background-color: #f1f5f9;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 16px 0 22px 0;
+}
+
+.rules-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 8px;
+}
+
+.rule-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #475569;
+    margin-bottom: 5px;
+}
+
+.rule-item:last-child {
+    margin-bottom: 0;
+}
+
+.rule-item.checked i {
+    color: #16a34a;
+    font-size: 14px;
+}
+
+.rule-item i {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* Alert Messages */
+.alert-box {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 16px;
+    display: block;
+}
+
+.alert-success {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.alert-danger {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+/* ------------------------------------------------------------
+   RESPONSIVE DESIGN FOR PROFILE
+   ------------------------------------------------------------ */
+@media (max-width: 1024px) {
+    .profile-cards-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .profile-hero-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .hero-right {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .form-row-2col {
+        grid-template-columns: 1fr;
+    }
+}

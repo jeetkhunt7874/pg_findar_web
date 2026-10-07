@@ -1,0 +1,333 @@
+/* ============================================================
+   MY REVIEWS PAGE STYLESHEET (Pages/Reviews.aspx)
+   ============================================================ */
+
+/* Top Header */
+.reviews-top-header {
+    margin-bottom: 24px;
+}
+
+.reviews-top-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #123d3b;
+    margin-bottom: 4px;
+}
+
+.reviews-top-header p {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 45px;
+}
+
+/* Single Review Card */
+.review-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    display: flex;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    transition: box-shadow 0.2s ease;
+}
+
+.review-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.review-card-media {
+    width: 290px;
+    min-width: 290px;
+    height: 185px;
+    overflow: hidden;
+}
+
+.review-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.review-card-body {
+    flex: 1;
+    padding: 22px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.review-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.review-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.review-pg-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.review-rating-badge {
+    background-color: #fef9c3;
+    color: #854d0e;
+    border: 1px solid #fef08a;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.review-date {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.review-comment {
+    font-size: 14px;
+    color: #475569;
+    line-height: 1.55;
+    margin-bottom: 14px;
+}
+
+.review-card-bottom {
+    margin-top: auto;
+}
+
+.review-divider {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 12px 0 10px 0;
+}
+
+.review-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 16px;
+}
+
+.btn-review-edit {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #123d3b;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.btn-review-edit:hover {
+    color: #0f766e;
+    text-decoration: underline;
+}
+
+.btn-review-delete {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #dc2626;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.btn-review-delete:hover {
+    color: #991b1b;
+    text-decoration: underline;
+}
+
+/* ------------------------------------------------------------
+   WRITE A REVIEW MODAL POPUP (WITH BLURRED BACKGROUND)
+   ------------------------------------------------------------ */
+.review-modal-backdrop {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.review-modal-backdrop.show {
+    display: flex;
+    opacity: 1;
+}
+
+.review-modal-card {
+    background: #ffffff;
+    width: 90%;
+    max-width: 480px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.28);
+    transform: scale(0.92);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.review-modal-backdrop.show .review-modal-card {
+    transform: scale(1);
+}
+
+.review-modal-header {
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.review-modal-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: #123d3b;
+    margin: 0;
+}
+
+.btn-modal-close {
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    color: #475569;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.btn-modal-close:hover {
+    color: #0f172a;
+    background-color: #f1f5f9;
+}
+
+.review-modal-body {
+    padding: 22px 24px;
+}
+
+.review-field-label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.star-rating-select {
+    display: flex;
+    gap: 8px;
+    font-size: 24px;
+    color: #ea580c;
+    cursor: pointer;
+    user-select: none;
+}
+
+.star-rating-select i {
+    transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.star-rating-select i:hover {
+    transform: scale(1.15);
+}
+
+.review-textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #0f172a;
+    outline: none;
+    resize: vertical;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.review-textarea:focus {
+    border-color: #123d3b;
+    box-shadow: 0 0 0 3px rgba(18, 61, 59, 0.12);
+}
+
+.review-modal-footer {
+    background-color: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 16px;
+}
+
+.btn-review-cancel {
+    background: transparent;
+    border: none;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #123d3b;
+    cursor: pointer;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: background 0.2s ease;
+}
+
+.btn-review-cancel:hover {
+    background-color: #e2e8f0;
+}
+
+.btn-review-submit {
+    background-color: #052e2b;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-review-submit:hover {
+    background-color: #0a4440;
+}
+
+/* ------------------------------------------------------------
+   RESPONSIVE DESIGN FOR MY REVIEWS
+   ------------------------------------------------------------ */
+@media (max-width: 900px) {
+    .review-card {
+        flex-direction: column;
+    }
+
+    .review-card-media {
+        width: 100%;
+        min-width: 100%;
+        height: 200px;
+    }
+}

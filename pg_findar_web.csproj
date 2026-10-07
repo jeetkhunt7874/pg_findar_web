@@ -73,10 +73,16 @@
     <Content Include="css\contact.css" />
     <Content Include="css\faq.css" />
     <Content Include="css\forgot-password.css" />
+    <Content Include="css\home.css" />
     <Content Include="css\login.css" />
+    <Content Include="css\my-bookings.css" />
     <Content Include="css\pg-details.css" />
     <Content Include="css\pgs.css" />
+    <Content Include="css\profile.css" />
     <Content Include="css\register.css" />
+    <Content Include="css\reviews.css" />
+    <Content Include="css\saved-pgs.css" />
+    <Content Include="css\settings.css" />
     <Content Include="css\style.css" />
     <Content Include="css\user-panel.css" />
     <Content Include="Default.aspx" />

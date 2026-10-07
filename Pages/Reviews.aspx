@@ -1,7 +1,7 @@
 <%@ Page Title="My Reviews - PG Finder" Language="C#" MasterPageFile="~/MasterPages/User.Master" AutoEventWireup="true" CodeBehind="Reviews.aspx.cs" Inherits="pg_findar.Pages.Reviews" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
-    <!-- Extra styling / scripts if needed -->
+    <link rel="stylesheet" href="<%= ResolveUrl("~/css/reviews.css?v=1") %>" />
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="UserContent" runat="server">

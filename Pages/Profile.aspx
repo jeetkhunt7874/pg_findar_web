@@ -1,7 +1,7 @@
 <%@ Page Title="My Profile - PG Finder" Language="C#" MasterPageFile="~/MasterPages/User.Master" AutoEventWireup="true" CodeBehind="Profile.aspx.cs" Inherits="pg_findar.Pages.Profile" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
-    <!-- Extra styling / scripts if needed -->
+    <link rel="stylesheet" href="<%= ResolveUrl("~/css/profile.css?v=1") %>" />
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="UserContent" runat="server">

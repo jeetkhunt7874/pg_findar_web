@@ -1,0 +1,283 @@
+/* ============================================================
+   MY FAVORITE / SAVED PGS STYLESHEET (Pages/SavedPGs.aspx)
+   ============================================================ */
+
+/* Top Header */
+.favorites-top-header {
+    margin-bottom: 24px;
+}
+
+.favorites-top-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #123d3b;
+    margin-bottom: 4px;
+}
+
+.favorites-top-header p {
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* 3-Columns Grid */
+.favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 45px;
+}
+
+/* Single Favorite PG Card */
+.favorite-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.favorite-card:hover {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    transform: translateY(-2px);
+}
+
+.fav-media-wrap {
+    position: relative;
+    width: 100%;
+    height: 185px;
+    overflow: hidden;
+}
+
+.fav-media-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Heart Badge (top right of photo) */
+.btn-heart-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    background: #ffffff;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #dc2626;
+    font-size: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    transition: transform 0.15s ease;
+}
+
+.btn-heart-badge:hover {
+    transform: scale(1.1);
+}
+
+/* Card Body */
+.fav-card-body {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-between;
+}
+
+.fav-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.fav-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.rating-badge {
+    background-color: #f59e0b;
+    color: #ffffff;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.fav-location {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.fav-location i {
+    color: #94a3b8;
+}
+
+/* Amenities list */
+.fav-amenities {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.amenity-tag {
+    background-color: #f1f5f9;
+    color: #475569;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 12px;
+}
+
+/* Card Footer: Price + Book Now */
+.fav-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 14px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.fav-price-box .price-sub {
+    font-size: 11px;
+    color: #94a3b8;
+    display: block;
+    margin-bottom: 1px;
+}
+
+.fav-price-box .price-val {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.fav-price-box .price-unit {
+    font-size: 12px;
+    font-weight: normal;
+    color: #64748b;
+}
+
+.btn-fav-book {
+    background-color: #0e3735;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 20px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-fav-book:hover {
+    background-color: #134e4a;
+}
+
+/* ------------------------------------------------------------
+   STATIC DASHED PLACEHOLDER CARD (SPANS 2 COLUMNS)
+   ------------------------------------------------------------ */
+.fav-placeholder-card {
+    grid-column: span 2;
+    border: 1.5px dashed #94a3b8;
+    border-radius: 14px;
+    background-color: #fafbfc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 30px;
+    min-height: 340px;
+    transition: all 0.25s ease;
+}
+
+.fav-placeholder-card:hover {
+    border-color: #15803d;
+    background-color: #f0fdf4;
+}
+
+.placeholder-icon-circle {
+    width: 52px;
+    height: 52px;
+    background-color: #e2e8f0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #475569;
+    margin-bottom: 16px;
+}
+
+.placeholder-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.placeholder-text {
+    font-size: 13.5px;
+    color: #64748b;
+    max-width: 400px;
+    margin-bottom: 22px;
+    line-height: 1.5;
+}
+
+.btn-placeholder-explore {
+    border: 1.5px solid #123d3b;
+    color: #123d3b;
+    background: transparent;
+    padding: 9px 24px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.btn-placeholder-explore:hover {
+    background-color: #123d3b;
+    color: #ffffff;
+}
+
+/* ------------------------------------------------------------
+   RESPONSIVE DESIGN FOR SAVED PGS
+   ------------------------------------------------------------ */
+@media (max-width: 1024px) {
+    .favorites-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .fav-placeholder-card {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 768px) {
+    .favorites-grid {
+        grid-template-columns: 1fr;
+    }
+    .fav-placeholder-card {
+        grid-column: span 1;
+    }
+}

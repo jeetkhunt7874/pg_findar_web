@@ -1,6 +1,7 @@
 <%@ Page Title="Settings - PG Finder" Language="C#" MasterPageFile="~/MasterPages/User.Master" AutoEventWireup="true" CodeBehind="Settings.aspx.cs" Inherits="pg_findar.Pages.Settings" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
+    <link rel="stylesheet" href="<%= ResolveUrl("~/css/settings.css?v=1") %>" />
     <script type="text/javascript">
         // Dark Mode Toggle Logic
         function toggleDarkMode(checkbox) {
