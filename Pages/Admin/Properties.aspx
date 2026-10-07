@@ -1,6 +1,4 @@
 <%@ Page Title="Properties - Admin Panel" Language="C#" MasterPageFile="~/MasterPages/Admin.Master" AutoEventWireup="true" CodeBehind="Properties.aspx.cs" Inherits="pg_findar.AdminPages.AdminProperties" %>
-<%@ Import Namespace="pg_findar.Helpers" %>
-<%@ Register Src="~/Controls/Pager.ascx" TagPrefix="pg" TagName="Pager" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
 </asp:Content>
@@ -13,20 +11,20 @@
             <div class="breadcrumb">Admin &rsaquo; <b>Properties</b></div>
         </div>
         <div class="head-actions">
-            <asp:Panel ID="pnlSearch" runat="server" DefaultButton="btnSearch" CssClass="search-box pill-search" style="min-width:260px;">
-                <asp:LinkButton ID="btnSearch" runat="server" CssClass="search-ic" OnClick="btnSearch_Click" CausesValidation="false"><i class="bi bi-search"></i></asp:LinkButton>
-                <asp:TextBox ID="txtSearch" runat="server" placeholder="Search properties..." />
-            </asp:Panel>
-            <asp:LinkButton ID="btnAdd" runat="server" CssClass="btn btn-primary" OnClick="btnAdd_Click" CausesValidation="false"><i class="bi bi-plus-lg"></i> Add Property</asp:LinkButton>
+            <div class="search-box pill-search" style="min-width:260px;">
+                <button type="button" class="search-ic"><i class="bi bi-search"></i></button>
+                <input type="text" placeholder="Search properties..." />
+            </div>
+            <button type="button" class="btn btn-primary" onclick="document.getElementById('<%= pnlModal.ClientID %>').classList.remove('hidden');"><i class="bi bi-plus-lg"></i> Add Property</button>
         </div>
     </div>
 
     <!-- STAT CARDS -->
     <div class="stat-grid cols-4">
-        <div class="stat-card"><div style="flex:1"><div class="stat-label">Total Properties</div><div class="stat-value"><asp:Literal ID="litTotal" runat="server" /></div></div><span class="stat-icon ic-grey"><i class="bi bi-buildings"></i></span></div>
-        <div class="stat-card"><div style="flex:1"><div class="stat-label">Active</div><div class="stat-value" style="color:#8a5300"><asp:Literal ID="litActive" runat="server" /></div></div><span class="stat-icon ic-warm"><i class="bi bi-check-circle"></i></span></div>
-        <div class="stat-card"><div style="flex:1"><div class="stat-label">Occupied</div><div class="stat-value"><asp:Literal ID="litOccupied" runat="server" /></div></div><span class="stat-icon ic-grey"><i class="bi bi-door-closed"></i></span></div>
-        <div class="stat-card"><div style="flex:1"><div class="stat-label">Under Maintenance</div><div class="stat-value"><asp:Literal ID="litMaintenance" runat="server" /></div></div><span class="stat-icon ic-grey"><i class="bi bi-tools"></i></span></div>
+        <div class="stat-card"><div style="flex:1"><div class="stat-label">Total Properties</div><div class="stat-value">48</div></div><span class="stat-icon ic-grey"><i class="bi bi-buildings"></i></span></div>
+        <div class="stat-card"><div style="flex:1"><div class="stat-label">Active</div><div class="stat-value" style="color:#8a5300">42</div></div><span class="stat-icon ic-warm"><i class="bi bi-check-circle"></i></span></div>
+        <div class="stat-card"><div style="flex:1"><div class="stat-label">Occupied</div><div class="stat-value">36</div></div><span class="stat-icon ic-grey"><i class="bi bi-door-closed"></i></span></div>
+        <div class="stat-card"><div style="flex:1"><div class="stat-label">Under Maintenance</div><div class="stat-value">6</div></div><span class="stat-icon ic-grey"><i class="bi bi-tools"></i></span></div>
     </div>
 
     <section class="panel">
@@ -34,75 +32,138 @@
             <h2>Properties List</h2>
             <div class="toolbar-right">
                 <button type="button" class="btn btn-outline btn-sm" onclick="toggleFilters('propFilters');"><i class="bi bi-funnel"></i> Filter</button>
-                <asp:LinkButton ID="btnExport" runat="server" CssClass="btn btn-outline btn-sm" OnClick="btnExport_Click" CausesValidation="false"><i class="bi bi-download"></i> Export</asp:LinkButton>
             </div>
         </div>
 
-        <div id="propFilters" class="filter-bar <%= ddlStatusFilter.SelectedIndex > 0 ? "" : "hidden" %>">
+        <div id="propFilters" class="filter-bar hidden">
             <label>Status:</label>
-            <asp:DropDownList ID="ddlStatusFilter" runat="server" CssClass="select-sm" AutoPostBack="true" OnSelectedIndexChanged="Filter_Changed" />
-            <asp:LinkButton ID="btnReset" runat="server" CssClass="link-btn" OnClick="btnReset_Click" CausesValidation="false">Reset Filters</asp:LinkButton>
+            <select class="select-sm">
+                <option>All Statuses</option>
+                <option>Active</option>
+                <option>Occupied</option>
+                <option>Maintenance</option>
+            </select>
+            <a href="javascript:void(0);" class="link-btn">Reset Filters</a>
         </div>
 
         <div class="table-scroll">
-            <asp:Repeater ID="rptProperties" runat="server" OnItemCommand="rptProperties_ItemCommand">
-                <HeaderTemplate>
-                    <table class="data-table">
-                        <thead><tr><th>PROPERTY NAME</th><th>LOCATION</th><th>RENT (&#8377;)</th><th>ROOMS</th><th>STATUS</th><th>ACTION</th></tr></thead>
-                        <tbody>
-                </HeaderTemplate>
-                <ItemTemplate>
+            <table class="data-table">
+                <thead><tr><th>PROPERTY NAME</th><th>LOCATION</th><th>RENT (&#8377;)</th><th>ROOMS</th><th>STATUS</th><th>ACTION</th></tr></thead>
+                <tbody>
                     <tr>
                         <td>
                             <div class="cell-user">
-                                <%# (bool)Eval("HasImage")
-                                    ? "<img class=\"thumb\" src=\"" + ResolveUrl(Convert.ToString(Eval("ImageUrl"))) + "\" alt=\"\" />"
-                                    : "<span class=\"thumb-ph\"><i class=\"bi bi-house-door\"></i></span>" %>
-                                <div><strong><%#: Eval("Name") %></strong><small>ID: <%#: Eval("Code") %></small></div>
+                                <span class="thumb-ph"><i class="bi bi-house-door"></i></span>
+                                <div><strong>Green Park Luxury PG</strong><small>ID: PG-1001</small></div>
                             </div>
                         </td>
-                        <td><%#: Eval("Location") %></td>
-                        <td class="num"><%# UiHelper.Money(Eval("Rent")) %></td>
-                        <td><%#: Eval("Rooms") %></td>
-                        <td><span class="<%# Eval("StatusCssClass") %>"><%#: Eval("StatusText") %></span></td>
+                        <td>Koramangala, Bangalore</td>
+                        <td class="num">&#8377;12,500</td>
+                        <td>24</td>
+                        <td><span class="badge badge-green">Active</span></td>
                         <td class="actions">
-                            <asp:LinkButton runat="server" CommandName="EditRow" CommandArgument='<%# Eval("Id") %>' CssClass="icon-btn" ToolTip="Edit" CausesValidation="false"><i class="bi bi-pencil"></i></asp:LinkButton>
-                            <asp:LinkButton runat="server" CommandName="DeleteRow" CommandArgument='<%# Eval("Id") %>' CssClass="icon-btn danger" ToolTip="Delete" CausesValidation="false" OnClientClick="return confirm('Delete this property together with its bookings and reviews?');"><i class="bi bi-trash"></i></asp:LinkButton>
+                            <button type="button" class="icon-btn" title="Edit"><i class="bi bi-pencil"></i></button>
+                            <button type="button" class="icon-btn danger" title="Delete"><i class="bi bi-trash"></i></button>
                         </td>
                     </tr>
-                </ItemTemplate>
-                <FooterTemplate>
-                        </tbody>
-                    </table>
-                </FooterTemplate>
-            </asp:Repeater>
+                    <tr>
+                        <td>
+                            <div class="cell-user">
+                                <span class="thumb-ph"><i class="bi bi-house-door"></i></span>
+                                <div><strong>Sunshine Haven PG</strong><small>ID: PG-1002</small></div>
+                            </div>
+                        </td>
+                        <td>Indiranagar, Bangalore</td>
+                        <td class="num">&#8377;15,000</td>
+                        <td>18</td>
+                        <td><span class="badge badge-green">Active</span></td>
+                        <td class="actions">
+                            <button type="button" class="icon-btn" title="Edit"><i class="bi bi-pencil"></i></button>
+                            <button type="button" class="icon-btn danger" title="Delete"><i class="bi bi-trash"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="cell-user">
+                                <span class="thumb-ph"><i class="bi bi-house-door"></i></span>
+                                <div><strong>Comfort Stays Boys PG</strong><small>ID: PG-1003</small></div>
+                            </div>
+                        </td>
+                        <td>HSR Layout, Bangalore</td>
+                        <td class="num">&#8377;9,800</td>
+                        <td>30</td>
+                        <td><span class="badge badge-green">Active</span></td>
+                        <td class="actions">
+                            <button type="button" class="icon-btn" title="Edit"><i class="bi bi-pencil"></i></button>
+                            <button type="button" class="icon-btn danger" title="Delete"><i class="bi bi-trash"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="cell-user">
+                                <span class="thumb-ph"><i class="bi bi-house-door"></i></span>
+                                <div><strong>Urban Living Girls Hostel</strong><small>ID: PG-1004</small></div>
+                            </div>
+                        </td>
+                        <td>Whitefield, Bangalore</td>
+                        <td class="num">&#8377;14,200</td>
+                        <td>20</td>
+                        <td><span class="badge badge-green">Active</span></td>
+                        <td class="actions">
+                            <button type="button" class="icon-btn" title="Edit"><i class="bi bi-pencil"></i></button>
+                            <button type="button" class="icon-btn danger" title="Delete"><i class="bi bi-trash"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="cell-user">
+                                <span class="thumb-ph"><i class="bi bi-house-door"></i></span>
+                                <div><strong>Royal Residency PG</strong><small>ID: PG-1005</small></div>
+                            </div>
+                        </td>
+                        <td>Electronic City, Bangalore</td>
+                        <td class="num">&#8377;11,000</td>
+                        <td>16</td>
+                        <td><span class="badge badge-amber">Maintenance</span></td>
+                        <td class="actions">
+                            <button type="button" class="icon-btn" title="Edit"><i class="bi bi-pencil"></i></button>
+                            <button type="button" class="icon-btn danger" title="Delete"><i class="bi bi-trash"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
-        <asp:Panel ID="pnlEmpty" runat="server" Visible="false" CssClass="empty-state">
-            <i class="bi bi-building-x"></i>No properties match your search.
-        </asp:Panel>
 
-        <pg:Pager ID="pager" runat="server" OnPageChanged="pager_PageChanged" />
+        <div class="pager-bar">
+            <span class="pager-summary">Showing 1 to 5 of 48 properties</span>
+            <div class="pager-links">
+                <span class="pg-btn current">1</span>
+                <a href="#" class="pg-btn">2</a>
+                <a href="#" class="pg-btn">3</a>
+                <span class="pg-gap">...</span>
+                <a href="#" class="pg-btn">10</a>
+            </div>
+        </div>
     </section>
 
     <!-- ADD / EDIT MODAL -->
-    <asp:Panel ID="pnlModal" runat="server" Visible="false" CssClass="modal-backdrop">
+    <asp:Panel ID="pnlModal" runat="server" CssClass="modal-backdrop hidden">
         <div class="modal-card">
             <div class="modal-head">
-                <h2><asp:Literal ID="litModalTitle" runat="server" /></h2>
-                <asp:LinkButton ID="btnClose" runat="server" CssClass="icon-btn" OnClick="btnCancel_Click" CausesValidation="false"><i class="bi bi-x-lg"></i></asp:LinkButton>
+                <h2>Add Property</h2>
+                <button type="button" class="icon-btn" onclick="document.getElementById('<%= pnlModal.ClientID %>').classList.add('hidden');"><i class="bi bi-x-lg"></i></button>
             </div>
-            <asp:Label ID="lblModalError" runat="server" CssClass="form-alert" Visible="false" />
             <div class="form-grid">
-                <div class="form-field full"><label>Property name</label><asp:TextBox ID="txtName" runat="server" MaxLength="120" /></div>
-                <div class="form-field full"><label>Location</label><asp:TextBox ID="txtLocation" runat="server" MaxLength="150" /></div>
-                <div class="form-field"><label>Monthly rent (&#8377;)</label><asp:TextBox ID="txtRent" runat="server" TextMode="Number" /></div>
-                <div class="form-field"><label>Rooms</label><asp:TextBox ID="txtRooms" runat="server" TextMode="Number" /></div>
-                <div class="form-field"><label>Status</label><asp:DropDownList ID="ddlStatus" runat="server" /></div>
-                <div class="form-field"><label>Photo</label><asp:DropDownList ID="ddlImage" runat="server" /></div>
+                <div class="form-field full"><label>Property name</label><input type="text" placeholder="e.g. Green Park PG" /></div>
+                <div class="form-field full"><label>Location</label><input type="text" placeholder="e.g. Koramangala, Bangalore" /></div>
+                <div class="form-field"><label>Monthly rent (&#8377;)</label><input type="number" placeholder="12500" /></div>
+                <div class="form-field"><label>Rooms</label><input type="number" placeholder="24" /></div>
+                <div class="form-field"><label>Status</label><select><option>Active</option><option>Occupied</option><option>Maintenance</option></select></div>
+                <div class="form-field"><label>Photo</label><select><option>(no photo)</option></select></div>
             </div>
             <div class="modal-actions">
-                <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="btn btn-ghost" OnClick="btnCancel_Click" CausesValidation="false" />
-                <asp:Button ID="btnSave" runat="server" Text="Save Property" CssClass="btn btn-primary" OnClick="btnSave_Click" />
+                <button type="button" class="btn btn-ghost" onclick="document.getElementById('<%= pnlModal.ClientID %>').classList.add('hidden');">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="document.getElementById('<%= pnlModal.ClientID %>').classList.add('hidden');">Save Property</button>
             </div>
         </div>
     </asp:Panel>

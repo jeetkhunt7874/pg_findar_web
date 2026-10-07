@@ -16,39 +16,37 @@
         <section class="panel settings-card">
             <h2>Admin profile</h2>
             <p class="sub">Your name and phone are shown across the admin panel.</p>
-            <asp:Label ID="lblProfileError" runat="server" CssClass="form-alert" Visible="false" />
             <div class="form-grid">
-                <div class="form-field full"><label>Full name</label><asp:TextBox ID="txtName" runat="server" MaxLength="100" /></div>
-                <div class="form-field"><label>Email (sign-in)</label><asp:TextBox ID="txtEmail" runat="server" ReadOnly="true" /></div>
-                <div class="form-field"><label>Phone</label><asp:TextBox ID="txtPhone" runat="server" MaxLength="20" /></div>
+                <div class="form-field full"><label>Full name</label><input type="text" value="Admin User" /></div>
+                <div class="form-field"><label>Email (sign-in)</label><input type="text" value="admin@pgfinder.com" readonly="readonly" /></div>
+                <div class="form-field"><label>Phone</label><input type="text" value="+91 98765 00000" /></div>
             </div>
             <div class="modal-actions">
-                <asp:Button ID="btnSaveProfile" runat="server" Text="Save Profile" CssClass="btn btn-primary" OnClick="btnSaveProfile_Click" />
+                <button type="button" class="btn btn-primary">Save Profile</button>
             </div>
         </section>
 
         <section class="panel settings-card">
             <h2>Change password</h2>
             <p class="sub">Use at least 6 characters.</p>
-            <asp:Label ID="lblPasswordError" runat="server" CssClass="form-alert" Visible="false" />
             <div class="form-grid">
-                <div class="form-field full"><label>Current password</label><asp:TextBox ID="txtCurrent" runat="server" TextMode="Password" /></div>
-                <div class="form-field"><label>New password</label><asp:TextBox ID="txtNew" runat="server" TextMode="Password" /></div>
-                <div class="form-field"><label>Confirm new password</label><asp:TextBox ID="txtConfirm" runat="server" TextMode="Password" /></div>
+                <div class="form-field full"><label>Current password</label><input type="password" /></div>
+                <div class="form-field"><label>New password</label><input type="password" /></div>
+                <div class="form-field"><label>Confirm new password</label><input type="password" /></div>
             </div>
             <div class="modal-actions">
-                <asp:Button ID="btnChangePassword" runat="server" Text="Update Password" CssClass="btn btn-primary" OnClick="btnChangePassword_Click" />
+                <button type="button" class="btn btn-primary">Update Password</button>
             </div>
         </section>
 
         <section class="panel settings-card" style="grid-column: 1 / -1;">
             <h2>Application status</h2>
-            <p class="sub">Live values kept in ASP.NET Session and Application state.</p>
-            <div class="info-row"><span>Signed in as (Session)</span><b><asp:Literal ID="litSessionUser" runat="server" /></b></div>
-            <div class="info-row"><span>Session id</span><b><asp:Literal ID="litSessionId" runat="server" /></b></div>
-            <div class="info-row"><span>Active sessions (Application)</span><b><asp:Literal ID="litSessions" runat="server" /></b></div>
-            <div class="info-row"><span>Admin page views since start (Application)</span><b><asp:Literal ID="litViews" runat="server" /></b></div>
-            <div class="info-row"><span>Application started</span><b><asp:Literal ID="litStarted" runat="server" /></b></div>
+            <p class="sub">Live status and active system properties.</p>
+            <div class="info-row"><span>Signed in as (Session)</span><b>Admin User (admin@pgfinder.com)</b></div>
+            <div class="info-row"><span>Session id</span><b>demo_session_8923471</b></div>
+            <div class="info-row"><span>Active sessions (Application)</span><b>1</b></div>
+            <div class="info-row"><span>Admin page views since start (Application)</span><b>42</b></div>
+            <div class="info-row"><span>Application status</span><b style="color:var(--green-tx);">Operational</b></div>
         </section>
     </div>
 </asp:Content>
