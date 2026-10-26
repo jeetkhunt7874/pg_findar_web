@@ -1,9 +1,9 @@
+
+
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+using System.Data.SqlClient;
 using System.Web.UI;
-using System.Web.UI.WebControls;
+using pg_findar.Models;
 
 namespace pg_findar.Pages
 {
@@ -36,26 +36,61 @@ namespace pg_findar.Pages
                 return;
             }
 
-            // Derive display name from email (e.g. rahul from rahul@example.com -> Rahul)
-            string displayName = email.Contains("@") ? email.Substring(0, email.IndexOf('@')) : email;
-            if (!string.IsNullOrEmpty(displayName))
+            try
             {
-                displayName = char.ToUpper(displayName[0]) + displayName.Substring(1);
-            }
+                SqlConnection con = new SqlConnection(DbHelper.ConnectionString);
+                con.Open();
+                string query = "SELECT UserID, Username, Email, phone, gender, userRole FROM Users WHERE Email = @Email AND password = @Password";
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@Email", email);
+                cmd.Parameters.AddWithValue("@Password", password);
 
-            // Set login session variables
-            Session["IsLoggedIn"] = true;
-            Session["UserEmail"] = email;
-            Session["UserName"] = displayName;
+                SqlDataReader reader = cmd.ExecuteReader();
+                if (reader.Read())
+                {
+                    int userId = Convert.ToInt32(reader["UserID"]);
+                    string userName = reader["Username"].ToString();
+                    string userEmail = reader["Email"].ToString();
+                    string userPhone = reader["phone"] != DBNull.Value ? reader["phone"].ToString() : "";
+                    string userGender = reader["gender"] != DBNull.Value ? reader["gender"].ToString() : "Male";
+                    string userRole = reader["userRole"] != DBNull.Value ? reader["userRole"].ToString() : "User";
 
-            string returnUrl = Request.QueryString["ReturnUrl"] ?? Request.QueryString["returnUrl"];
-            if (!string.IsNullOrEmpty(returnUrl))
-            {
-                Response.Redirect(returnUrl);
+                    reader.Close();
+                    con.Close();
+
+                    // Set session variables
+                    Session["IsLoggedIn"] = true;
+                    Session["UserID"] = userId;
+                    Session["UserName"] = userName;
+                    Session["UserEmail"] = userEmail;
+                    Session["UserPhone"] = userPhone;
+                    Session["UserGender"] = userGender;
+                    Session["UserRole"] = userRole;
+
+                    string returnUrl = Request.QueryString["ReturnUrl"] ?? Request.QueryString["returnUrl"];
+                    if (string.IsNullOrEmpty(returnUrl))
+                    {
+                        returnUrl = ResolveUrl("~/Default.aspx");
+                    }
+
+                    Response.Write("<script>alert('Login Successful! Welcome back, " + userName + "');window.location='" + returnUrl + "';</script>");
+                }
+                else
+                {
+                    reader.Close();
+                    con.Close();
+
+                    lblMessage.Text = "Invalid email or password. Please try again.";
+                    lblMessage.CssClass = "message-alert error";
+                    lblMessage.Visible = true;
+                    Response.Write("<script>alert('Invalid Email or Password. Please try again.');</script>");
+                }
             }
-            else
+            catch (Exception ex)
             {
-                Response.Redirect("~/Default.aspx");
+                lblMessage.Text = "Database connection error: " + ex.Message;
+                lblMessage.CssClass = "message-alert error";
+                lblMessage.Visible = true;
             }
         }
     }

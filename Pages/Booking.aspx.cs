@@ -1,4 +1,5 @@
 using System;
+using System.Data.SqlClient;
 using System.Web.UI;
 using pg_findar.Models;
 
@@ -16,13 +17,41 @@ namespace pg_findar.Pages
                     txtMoveInDate.Text = DateTime.Today.AddDays(1).ToString("yyyy-MM-dd");
                 }
 
+                // If user is logged in, autofill their details from Users table
+                if (Session["UserEmail"] != null)
+                {
+                    try
+                    {
+                        SqlConnection con = new SqlConnection(DbHelper.ConnectionString);
+                        con.Open();
+                        string query = "SELECT Username, phone, Email, gender FROM Users WHERE Email = @Email";
+                        SqlCommand cmd = new SqlCommand(query, con);
+                        cmd.Parameters.AddWithValue("@Email", Session["UserEmail"].ToString());
+                        SqlDataReader reader = cmd.ExecuteReader();
+                        if (reader.Read())
+                        {
+                            txtFullName.Text = reader["Username"].ToString();
+                            txtEmail.Text = reader["Email"].ToString();
+                            txtPhone.Text = reader["phone"] != DBNull.Value ? reader["phone"].ToString() : "";
+                            string gen = reader["gender"] != DBNull.Value ? reader["gender"].ToString() : "Male";
+                            if (ddlGender.Items.FindByValue(gen) != null)
+                            {
+                                ddlGender.SelectedValue = gen;
+                            }
+                        }
+                        reader.Close();
+                        con.Close();
+                    }
+                    catch { }
+                }
+
                 // Restore previous booking session if present
                 if (Session["CurrentBooking"] is BookingModel existingBooking)
                 {
-                    txtFullName.Text = existingBooking.FullName;
-                    txtPhone.Text = existingBooking.Phone;
-                    txtEmail.Text = existingBooking.Email;
-                    txtMoveInDate.Text = existingBooking.MoveInDate;
+                    if (!string.IsNullOrEmpty(existingBooking.FullName)) txtFullName.Text = existingBooking.FullName;
+                    if (!string.IsNullOrEmpty(existingBooking.Phone)) txtPhone.Text = existingBooking.Phone;
+                    if (!string.IsNullOrEmpty(existingBooking.Email)) txtEmail.Text = existingBooking.Email;
+                    if (!string.IsNullOrEmpty(existingBooking.MoveInDate)) txtMoveInDate.Text = existingBooking.MoveInDate;
 
                     if (ddlDuration.Items.FindByValue(existingBooking.DurationMonths.ToString()) != null)
                     {
@@ -55,7 +84,6 @@ namespace pg_findar.Pages
             int.TryParse(ddlDuration.SelectedValue, out duration);
             if (duration < 1) duration = 1;
 
-            // Server-side validation
             if (string.IsNullOrWhiteSpace(fullName) || string.IsNullOrWhiteSpace(phone) || string.IsNullOrWhiteSpace(email))
             {
                 lblBookingError.Text = "Please fill in all required tenant details.";
@@ -72,7 +100,6 @@ namespace pg_findar.Pages
 
             lblBookingError.Visible = false;
 
-            // Create and store booking state in server session
             BookingModel booking = new BookingModel
             {
                 PGName = "Green Nest PG",
@@ -88,7 +115,6 @@ namespace pg_findar.Pages
 
             Session["CurrentBooking"] = booking;
 
-            // Secure server-side redirect to payment step
             Response.Redirect("~/Pages/Payment.aspx?duration=" + duration);
         }
     }

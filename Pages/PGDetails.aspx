@@ -141,8 +141,9 @@
 
                     <div class="booking-actions">
                         <button type="button" class="btn-book-now" onclick="location.href='Booking.aspx';">Book Now</button>
-                        <button type="button" class="btn-contact-owner" onclick="alert('Contacting PG Owner: +91 9876543210');">Contact Owner</button>
+                        <asp:Button ID="btnSaveWishlist" runat="server" Text="Save to Wishlist" CssClass="btn-contact-owner" OnClick="btnSaveWishlist_Click" style="border:none; cursor:pointer;" />
                     </div>
+                    <asp:Button ID="btnScheduleVisit" runat="server" Text="Schedule a Visit" CssClass="btn-contact-owner" OnClick="btnScheduleVisit_Click" style="border:none; cursor:pointer; width:100%; margin-top:8px;" />
 
                     <p class="booking-phone">
                         <i class="bi bi-telephone"></i>

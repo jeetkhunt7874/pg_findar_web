@@ -1,5 +1,7 @@
 using System;
+using System.Data.SqlClient;
 using System.Web.UI;
+using pg_findar.Models;
 
 namespace pg_findar.Pages
 {
@@ -13,20 +15,52 @@ namespace pg_findar.Pages
             }
         }
 
-        // Simple event handler to delete Review 1
+        // Delete Review 1 using ADO.NET Delete Query
         protected void btnDeleteReview1_Click(object sender, EventArgs e)
         {
-            pnlReview1.Visible = false;
-            lblReviewStatus.Text = "Review for Green Nest PG was deleted successfully.";
-            lblReviewStatus.Visible = true;
+            try
+            {
+                SqlConnection con = new SqlConnection(DbHelper.ConnectionString);
+                con.Open();
+                string query = "DELETE FROM reviews WHERE pgId = 1";
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.ExecuteNonQuery();
+                Response.Write("<script>alert('Record Delete Successfully')</script>");
+                con.Close();
+
+                pnlReview1.Visible = false;
+                lblReviewStatus.Text = "Review for Green Nest PG was deleted successfully.";
+                lblReviewStatus.Visible = true;
+            }
+            catch (Exception ex)
+            {
+                lblReviewStatus.Text = "Error: " + ex.Message;
+                lblReviewStatus.Visible = true;
+            }
         }
 
-        // Simple event handler to delete Review 2
+        // Delete Review 2 using ADO.NET Delete Query
         protected void btnDeleteReview2_Click(object sender, EventArgs e)
         {
-            pnlReview2.Visible = false;
-            lblReviewStatus.Text = "Review for Urban Heights was deleted successfully.";
-            lblReviewStatus.Visible = true;
+            try
+            {
+                SqlConnection con = new SqlConnection(DbHelper.ConnectionString);
+                con.Open();
+                string query = "DELETE FROM reviews WHERE pgId = 2";
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.ExecuteNonQuery();
+                Response.Write("<script>alert('Record Delete Successfully')</script>");
+                con.Close();
+
+                pnlReview2.Visible = false;
+                lblReviewStatus.Text = "Review for Urban Heights was deleted successfully.";
+                lblReviewStatus.Visible = true;
+            }
+            catch (Exception ex)
+            {
+                lblReviewStatus.Text = "Error: " + ex.Message;
+                lblReviewStatus.Visible = true;
+            }
         }
     }
 }
