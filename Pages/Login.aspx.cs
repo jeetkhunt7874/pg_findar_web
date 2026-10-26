@@ -3,7 +3,11 @@
 using System;
 using System.Data.SqlClient;
 using System.Web.UI;
-using pg_findar.Models;
+using System.Web.UI.WebControls;
+using pg_findar.Data;
+using pg_findar.Entities;
+using pg_findar.Helpers;
+using pg_findar.Repositories;
 
 namespace pg_findar.Pages
 {
@@ -33,6 +37,25 @@ namespace pg_findar.Pages
                 lblMessage.Text = "Please enter both email and password.";
                 lblMessage.CssClass = "message-alert error";
                 lblMessage.Visible = true;
+                return;
+            }
+
+            // Admin accounts (stored in the Users table with Role = Admin) go to the admin panel.
+            AppUser admin = null;
+            try
+            {
+                DbInitializer.EnsureReady();
+                admin = new UserRepository().ValidateAdmin(email, password);
+            }
+            catch (Exception)
+            {
+                // Database not reachable: fall back to normal user sign-in below.
+            }
+
+            if (admin != null)
+            {
+                AdminSession.SignIn(Session, admin);
+                Response.Redirect("~/Pages/Admin/Dashboard.aspx");
                 return;
             }
 
