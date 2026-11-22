@@ -33,7 +33,12 @@ namespace pg_findar.Helpers
 
         public string AdminName
         {
-            get { return "Admin User"; }
+            get
+            {
+                if (Session != null && Session["UserName"] != null && !string.IsNullOrWhiteSpace(Session["UserName"].ToString()))
+                    return Session["UserName"].ToString();
+                return "Admin User";
+            }
         }
 
         protected int CurrentPage

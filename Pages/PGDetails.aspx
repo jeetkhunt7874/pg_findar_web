@@ -1,7 +1,7 @@
 <%@ Page Title="Green Nest PG Details" Language="C#" MasterPageFile="~/MasterPages/Site.Master" AutoEventWireup="true" CodeBehind="PGDetails.aspx.cs" Inherits="pg_findar.Pages.PGDetails" %>
 
 <asp:Content ID="headContent" ContentPlaceHolderID="HeadContent" runat="server">
-    <link rel="stylesheet" href="<%= ResolveUrl("~/css/pg-details.css?v=1") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/css/pg-details.css?v=3") %>" />
 </asp:Content>
 
 <asp:Content ID="mainContent" ContentPlaceHolderID="MainContent" runat="server">
@@ -9,23 +9,20 @@
         <div class="details-layout">
             <!-- LEFT COLUMN: GALLERY & CONTENT -->
             <div class="details-left-col">
-                <!-- Photo Gallery -->
+                <!-- Photo Gallery (Only displayed if image exists) -->
+                <% if (HasPGImage) { %>
                 <div class="gallery-container">
                     <div class="gallery-main">
-                        <img src="<%= ResolveUrl("~/images/Green Nest PG.png") %>" alt="Green Nest PG Main Bedroom" />
-                    </div>
-                    <div class="gallery-side">
-                        <div class="gallery-side-item">
-                            <img src="<%= ResolveUrl("~/images/pg-bathroom.jpg") %>" alt="Modern Bathroom" />
-                        </div>
-                        <div class="gallery-side-item">
-                            <img src="<%= ResolveUrl("~/images/pg-dining.jpg") %>" alt="Dining & Study Space" />
-                            <div class="gallery-more-badge" onclick="alert('Viewing all 12 photos');">
-                                <span>+12 Photos</span>
-                            </div>
-                        </div>
+                        <img src="<%= ResolveUrl(PGImage) %>" alt="<%= HttpUtility.HtmlEncode(PGName) %>" />
                     </div>
                 </div>
+                <% } else { %>
+                <div class="details-card" style="padding:32px 20px; text-align:center; color:#6b7280; background:#f8fafc; border:1.5px dashed #cbd5e1; border-radius:16px; margin-bottom:24px;">
+                    <i class="bi bi-image" style="font-size:2.8rem; display:block; margin-bottom:8px; color:#94a3b8;"></i>
+                    <p style="margin:0; font-size:1.05rem; font-weight:600; color:#334155;">No Photo Uploaded</p>
+                    <p style="margin:4px 0 0; font-size:0.875rem; color:#94a3b8;">Photos have not been provided for this property.</p>
+                </div>
+                <% } %>
 
                 <!-- About PG Card -->
                 <div class="details-card about-card">
@@ -124,30 +121,29 @@
             <div class="details-right-col">
                 <!-- Booking Card -->
                 <div class="details-card booking-card">
-                    <h2 class="booking-title">Green Nest PG</h2>
+                    <h2 class="booking-title"><%= PGName %></h2>
                     <p class="booking-rating">
                         <i class="bi bi-star-fill"></i>
-                        <strong>4.5</strong>
-                        <span>(128 reviews)</span>
+                        <strong><%= PGRating %></strong>
+                        <span>(Verified Rating)</span>
                     </p>
                     <p class="booking-location">
                         <i class="bi bi-geo-alt"></i>
-                        <span>Rajkot, Gujarat</span>
+                        <span><%= PGLocation %></span>
                     </p>
                     <div class="booking-price">
-                        <span>&#8377;6,500</span>
+                        <span><%= PGRent %></span>
                         <span class="price-period">/month</span>
                     </div>
 
                     <div class="booking-actions">
-                        <button type="button" class="btn-book-now" onclick="location.href='Booking.aspx';">Book Now</button>
-                        <asp:Button ID="btnSaveWishlist" runat="server" Text="Save to Wishlist" CssClass="btn-contact-owner" OnClick="btnSaveWishlist_Click" style="border:none; cursor:pointer;" />
+                        <button type="button" class="btn-book-now" onclick="location.href='Booking.aspx?id=<%= Request.QueryString["id"] != null ? Request.QueryString["id"] : "1" %>';">Book Now</button>
+                        <asp:Button ID="btnSaveWishlist" runat="server" Text="🤍 Save to Wishlist" CssClass="btn-contact-owner" OnClick="btnSaveWishlist_Click" style="border:none; cursor:pointer;" />
                     </div>
-                    <asp:Button ID="btnScheduleVisit" runat="server" Text="Schedule a Visit" CssClass="btn-contact-owner" OnClick="btnScheduleVisit_Click" style="border:none; cursor:pointer; width:100%; margin-top:8px;" />
 
                     <p class="booking-phone">
                         <i class="bi bi-telephone"></i>
-                        <span>+91 ********10</span>
+                        <span><%= PGContact %></span>
                     </p>
                 </div>
 

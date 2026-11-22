@@ -546,6 +546,29 @@ body {
     transform: scale(1.05);
 }
 
+.pg-card-no-img-ph {
+    width: 100%;
+    height: 205px;
+    background: #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    gap: 8px;
+}
+
+.pg-card-no-img-ph i {
+    font-size: 2.4rem;
+    color: #94a3b8;
+}
+
+.pg-card-no-img-ph span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #64748b;
+}
+
 .pg-badge {
     position: absolute;
     top: 12px;
@@ -1086,3 +1109,324 @@ footer.footer,
         text-align: center;
     }
 }
+
+/* ============================================================
+   THEME STYLES (Light Theme & Website-Relevant Dark Theme)
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. LIGHT THEME (Default)
+   ------------------------------------------------------------ */
+html.light-theme,
+html.light-theme body {
+    background-color: #f7f9f8 !important;
+    color: #1a1a1a !important;
+}
+
+html.light-theme .header {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #e0e0e0 !important;
+}
+
+html.light-theme .hero {
+    background: linear-gradient(180deg, #ebf3ee 0%, #f7f9f8 100%) !important;
+}
+
+html.light-theme .search-box {
+    background: #ffffff !important;
+    border: 1.5px solid rgba(26, 95, 63, 0.14) !important;
+}
+
+html.light-theme .popular-pgs,
+html.light-theme .testimonials {
+    background-color: #f7f9f8 !important;
+}
+
+html.light-theme .features {
+    background-color: #ffffff !important;
+}
+
+/* ------------------------------------------------------------
+   2. DARK THEME (Website-Relevant Deep Teal & Forest Night)
+   ------------------------------------------------------------ */
+html.dark-theme,
+html.dark-theme body {
+    background-color: #081a17 !important;
+    color: #e6f7f4 !important;
+}
+
+/* Header & Navigation in Dark Mode */
+html.dark-theme .header {
+    background-color: #051311 !important;
+    border-bottom: 1px solid #143d37 !important;
+}
+
+html.dark-theme .logo,
+html.dark-theme .logo-text,
+html.dark-theme .logo-icon {
+    color: #2dd4bf !important;
+}
+
+html.dark-theme .nav-links a {
+    color: #9ec7c1 !important;
+}
+
+html.dark-theme .nav-links a.active-link,
+html.dark-theme .nav-links a:hover {
+    color: #2dd4bf !important;
+}
+
+html.dark-theme .nav-links a.active-link::after {
+    background-color: #2dd4bf !important;
+}
+
+html.dark-theme .main-content {
+    background-color: #081a17 !important;
+}
+
+/* Hero Banner (Home page) in Deep Teal */
+html.dark-theme .hero {
+    background: linear-gradient(180deg, #051311 0%, #0a211e 100%) !important;
+    border-bottom: 1px solid #143d37 !important;
+}
+
+html.dark-theme .hero-left h1 {
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .hero-left p {
+    color: #9ec7c1 !important;
+}
+
+/* Search Box in Hero */
+html.dark-theme .search-box {
+    background-color: #0d2824 !important;
+    border: 1.5px solid #1a4f47 !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 4px 14px rgba(4, 20, 17, 0.4) !important;
+}
+
+html.dark-theme .search-box:hover,
+html.dark-theme .search-box:focus-within {
+    border-color: #2dd4bf !important;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.7) !important;
+}
+
+html.dark-theme .search-label {
+    color: #7ba8a1 !important;
+}
+
+html.dark-theme .search-pin-icon {
+    color: #2dd4bf !important;
+}
+
+html.dark-theme .search-select {
+    color: #e6f7f4 !important;
+    background: transparent !important;
+}
+
+html.dark-theme .search-select option {
+    background-color: #0d2824 !important;
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .search-divider {
+    background-color: #1a4f47 !important;
+}
+
+html.dark-theme .search-btn {
+    background-color: #164e4b !important;
+    color: #ffffff !important;
+}
+
+html.dark-theme .search-btn:hover {
+    background-color: #1d6460 !important;
+}
+
+/* Popular PGs Section */
+html.dark-theme .popular-pgs {
+    background-color: #081a17 !important;
+}
+
+html.dark-theme .section-title-group h2,
+html.dark-theme .testimonials h2 {
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .section-title-group p {
+    color: #9ec7c1 !important;
+}
+
+html.dark-theme .view-all {
+    color: #2dd4bf !important;
+}
+html.dark-theme .view-all:hover {
+    color: #5eead4 !important;
+}
+
+/* PG Cards in Dark Mode */
+html.dark-theme .pg-card {
+    background-color: #0d2824 !important;
+    border: 1.5px solid #184740 !important;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4) !important;
+}
+
+html.dark-theme .pg-card:hover {
+    border-color: #2dd4bf !important;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6) !important;
+}
+
+html.dark-theme .pg-card h3 {
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .pg-card .location {
+    color: #9ec7c1 !important;
+}
+
+html.dark-theme .pg-card .location i {
+    color: #2dd4bf !important;
+}
+
+html.dark-theme .pg-card .price {
+    color: #34d399 !important;
+    background-color: #061d18 !important;
+    border-color: #104438 !important;
+}
+
+html.dark-theme .pg-card-no-img-ph {
+    background-color: #081a17 !important;
+    color: #7ba8a1 !important;
+}
+
+html.dark-theme .btn-view {
+    background: linear-gradient(135deg, #164e4b 0%, #0f3835 100%) !important;
+    box-shadow: 0 4px 12px rgba(22, 78, 75, 0.3) !important;
+}
+
+html.dark-theme .btn-view:hover {
+    background: linear-gradient(135deg, #1d6460 0%, #164e4b 100%) !important;
+}
+
+/* Features Section */
+html.dark-theme .features {
+    background-color: #051311 !important;
+    border-color: #143d37 !important;
+}
+
+html.dark-theme .feature-item,
+html.dark-theme .feature-card {
+    background-color: #0d2824 !important;
+    border: 1.5px solid #184740 !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3) !important;
+}
+
+html.dark-theme .feature-item:hover,
+html.dark-theme .feature-card:hover {
+    border-color: #2dd4bf !important;
+}
+
+html.dark-theme .feature-info h4 {
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .feature-info p {
+    color: #9ec7c1 !important;
+}
+
+/* Testimonials Section */
+html.dark-theme .testimonials {
+    background-color: #081a17 !important;
+}
+
+html.dark-theme .testimonial-card {
+    background-color: #0d2824 !important;
+    border: 1.5px solid #184740 !important;
+    border-left: 5px solid #2dd4bf !important;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3) !important;
+}
+
+html.dark-theme .testimonial-card .quote {
+    color: #cfe7e3 !important;
+}
+
+html.dark-theme .testimonial-card .user-name {
+    color: #e6f7f4 !important;
+}
+
+/* Generic elements across all other public pages */
+html.dark-theme .contact-hero,
+html.dark-theme .about-hero,
+html.dark-theme .faq-hero,
+html.dark-theme .blog-hero,
+html.dark-theme .pgs-hero {
+    background: linear-gradient(180deg, #051311 0%, #0a211e 100%) !important;
+    border-bottom: 1px solid #143d37 !important;
+}
+
+html.dark-theme .contact-hero-badge,
+html.dark-theme .about-hero-badge,
+html.dark-theme .blog-hero-badge,
+html.dark-theme .faq-hero-badge {
+    background-color: #0d2824 !important;
+    border: 1px solid #184740 !important;
+    color: #2dd4bf !important;
+}
+
+html.dark-theme .contact-content,
+html.dark-theme .about-content,
+html.dark-theme .blog-content,
+html.dark-theme .faq-content,
+html.dark-theme .faq-container {
+    background-color: #081a17 !important;
+}
+
+html.dark-theme .contact-form-section,
+html.dark-theme .contact-info-card,
+html.dark-theme .about-image-card,
+html.dark-theme .stat-card,
+html.dark-theme .filter-card,
+html.dark-theme .about-card,
+html.dark-theme .contact-card,
+html.dark-theme .faq-item,
+html.dark-theme .faq-question,
+html.dark-theme .faq-answer,
+html.dark-theme .faq-cta-card,
+html.dark-theme .blog-card,
+html.dark-theme .featured-post-card,
+html.dark-theme .property-details-card,
+html.dark-theme .booking-summary-box {
+    background-color: #0d2824 !important;
+    border: 1.5px solid #184740 !important;
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .form-group input,
+html.dark-theme .form-group textarea,
+html.dark-theme .form-group select,
+html.dark-theme .form-control {
+    background-color: #051311 !important;
+    border: 1.5px solid #184740 !important;
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .form-group input::placeholder,
+html.dark-theme .form-group textarea::placeholder {
+    color: #5d8a83 !important;
+}
+
+html.dark-theme h1,
+html.dark-theme h2,
+html.dark-theme h3,
+html.dark-theme h4 {
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme p,
+html.dark-theme label,
+html.dark-theme .hero-desc,
+html.dark-theme .section-desc {
+    color: #9ec7c1 !important;
+}
+
+
+

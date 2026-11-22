@@ -51,9 +51,17 @@ namespace pg_findar.Repositories
         /// <summary>How many rows were created in [from, to).</summary>
         public int CountCreatedBetween(DateTime from, DateTime to)
         {
-            return DbHelper.Scalar<int>(
-                "SELECT COUNT(*) FROM " + TableName + " WHERE CreatedDate >= @f AND CreatedDate < @t",
-                DbHelper.Param("@f", from), DbHelper.Param("@t", to));
+            try
+            {
+                string col = "CreatedDate";
+                if (string.Equals(TableName, "Users", StringComparison.OrdinalIgnoreCase)) col = "createdAt";
+                else if (string.Equals(TableName, "booking", StringComparison.OrdinalIgnoreCase)) col = "BookingDate";
+                else if (string.Equals(TableName, "reviews", StringComparison.OrdinalIgnoreCase)) col = "ReviewDate";
+                return DbHelper.Scalar<int>(
+                    "SELECT COUNT(*) FROM " + TableName + " WHERE " + col + " >= @f AND " + col + " < @t",
+                    DbHelper.Param("@f", from), DbHelper.Param("@t", to));
+            }
+            catch { return 0; }
         }
 
         /// <summary>Runs the base SELECT with an optional dynamic WHERE built from the filter lists.</summary>

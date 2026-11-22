@@ -734,6 +734,16 @@ body {
     background-color: #d97706;
 }
 
+/* Cancelled booking status badge — red */
+.badge-cancelled {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.badge-cancelled .status-dot {
+    background-color: #dc2626;
+}
+
 .booking-divider {
     border-top: 1px dashed #e2e8f0;
     margin: 14px 0;
@@ -1173,6 +1183,29 @@ body {
     font-size: 12px;
     font-weight: normal;
     color: #64748b;
+}
+
+/* View Details button in favorite card — outline style */
+.btn-fav-view {
+    background-color: transparent;
+    color: #0e3735;
+    border: 1.5px solid #0e3735;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-fav-view:hover {
+    background-color: #0e3735;
+    color: #ffffff;
+    text-decoration: none;
 }
 
 .btn-fav-book {
@@ -2083,7 +2116,205 @@ body {
 
 .btn-review-submit:hover {
     background-color: #0a4440;
-}1q
+}
+
+/* ============================================================
+   THEME STYLES (Light Theme & Website-Relevant Dark Theme)
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. LIGHT THEME (Default)
+   ------------------------------------------------------------ */
+html.light-theme,
+html.light-theme body {
+    background-color: #ffffff !important;
+    color: #1f2937 !important;
+}
+
+html.light-theme .user-panel-wrapper,
+html.light-theme .user-main-content {
+    background-color: #ffffff !important;
+}
+
+html.light-theme .user-sidebar {
+    background-color: #123d3b !important;
+}
+
+/* ------------------------------------------------------------
+   2. DARK THEME (Website-Relevant Deep Teal & Forest Night)
+   ------------------------------------------------------------ */
+html.dark-theme,
+html.dark-theme body {
+    background-color: #081a17 !important;
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .user-panel-wrapper,
+html.dark-theme .user-main-content,
+html.dark-theme .user-content-inner {
+    background-color: #081a17 !important;
+}
+
+/* Left Sidebar in dark mode */
+html.dark-theme .user-sidebar {
+    background-color: #051311 !important;
+    border-right: 1px solid #143d37 !important;
+}
+
+html.dark-theme .sidebar-menu a.menu-item {
+    color: #8cb9b3 !important;
+}
+
+html.dark-theme .sidebar-menu a.menu-item:hover,
+html.dark-theme .sidebar-menu a.menu-item.active {
+    background-color: #0d2824 !important;
+    color: #2dd4bf !important;
+}
+
+/* All Cards in Dark Mode */
+html.dark-theme .dashboard-card,
+html.dark-theme .profile-hero-card,
+html.dark-theme .booking-card,
+html.dark-theme .favorite-card,
+html.dark-theme .settings-card,
+html.dark-theme .review-card,
+html.dark-theme .info-card,
+html.dark-theme .password-card,
+html.dark-theme .fav-placeholder-card,
+html.dark-theme .explore-more-section {
+    background-color: #0d2824 !important;
+    border-color: #184740 !important;
+    color: #e6f7f4 !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Titles and Headers */
+html.dark-theme h1,
+html.dark-theme h2,
+html.dark-theme h3,
+html.dark-theme h4,
+html.dark-theme .card-title,
+html.dark-theme .pg-title,
+html.dark-theme .fav-title,
+html.dark-theme .settings-card-title,
+html.dark-theme .settings-item-title,
+html.dark-theme .placeholder-title,
+html.dark-theme .profile-top-header h1,
+html.dark-theme .bookings-top-header h1,
+html.dark-theme .favorites-top-header h1,
+html.dark-theme .settings-top-header h1,
+html.dark-theme .explore-title {
+    color: #e6f7f4 !important;
+}
+
+/* Paragraphs, descriptions, labels */
+html.dark-theme p,
+html.dark-theme .profile-top-header p,
+html.dark-theme .bookings-top-header p,
+html.dark-theme .favorites-top-header p,
+html.dark-theme .settings-top-header p,
+html.dark-theme .pg-location,
+html.dark-theme .fav-location,
+html.dark-theme .detail-label,
+html.dark-theme .settings-item-desc,
+html.dark-theme .placeholder-text,
+html.dark-theme .explore-desc,
+html.dark-theme label {
+    color: #8cb9b3 !important;
+}
+
+/* Inputs, textareas, dropdowns */
+html.dark-theme .form-input,
+html.dark-theme .form-select,
+html.dark-theme .settings-select,
+html.dark-theme .review-textarea,
+html.dark-theme .input-wrap {
+    background-color: #051311 !important;
+    border-color: #184740 !important;
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .input-wrap .field-icon {
+    color: #8cb9b3 !important;
+}
+
+html.dark-theme .detail-value {
+    color: #e6f7f4 !important;
+}
+
+/* Dividers */
+html.dark-theme hr,
+html.dark-theme .card-divider,
+html.dark-theme .booking-divider,
+html.dark-theme .settings-card-header {
+    border-color: #184740 !important;
+}
+
+/* Tags and badges */
+html.dark-theme .amenity-tag {
+    background-color: #051311 !important;
+    border-color: #184740 !important;
+    color: #8cb9b3 !important;
+}
+
+html.dark-theme .fav-price-box .price-val {
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .btn-fav-view {
+    color: #2dd4bf !important;
+    border-color: #2dd4bf !important;
+}
+html.dark-theme .btn-fav-view:hover {
+    background-color: #2dd4bf !important;
+    color: #051311 !important;
+}
+
+/* Status Badges */
+html.dark-theme .badge-confirmed {
+    background-color: #062b1d !important;
+    color: #34d399 !important;
+}
+html.dark-theme .badge-confirmed .status-dot {
+    background-color: #34d399 !important;
+}
+
+html.dark-theme .badge-pending {
+    background-color: #2e2105 !important;
+    color: #fbbf24 !important;
+}
+html.dark-theme .badge-pending .status-dot {
+    background-color: #fbbf24 !important;
+}
+
+html.dark-theme .badge-cancelled {
+    background-color: #2e0b0b !important;
+    color: #f87171 !important;
+}
+html.dark-theme .badge-cancelled .status-dot {
+    background-color: #f87171 !important;
+}
+
+/* Password rules box */
+html.dark-theme .password-rules-box {
+    background-color: #051311 !important;
+    border-color: #184740 !important;
+}
+
+html.dark-theme .password-rules-box .rules-title,
+html.dark-theme .password-rules-box .rule-item {
+    color: #8cb9b3 !important;
+}
+
+/* Modals */
+html.dark-theme .review-modal-card,
+html.dark-theme .logout-modal-card {
+    background-color: #0d2824 !important;
+    color: #e6f7f4 !important;
+    border: 1px solid #184740 !important;
+}
+
+
 
 
 

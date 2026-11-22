@@ -1,7 +1,7 @@
 <%@ Page Title="Blog & Stories" Language="C#" MasterPageFile="~/MasterPages/Site.Master" AutoEventWireup="true" CodeBehind="Blog.aspx.cs" Inherits="pg_findar.Pages.Blog" %>
 
 <asp:Content ID="headContent" ContentPlaceHolderID="HeadContent" runat="server">
-    <link rel="stylesheet" href="<%= ResolveUrl("~/css/blog.css?v=3") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/css/blog.css?v=4") %>" />
 </asp:Content>
 
 <asp:Content ID="mainContent" ContentPlaceHolderID="MainContent" runat="server">

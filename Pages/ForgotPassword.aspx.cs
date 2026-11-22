@@ -2,6 +2,7 @@ using System;
 using System.Data.SqlClient;
 using System.Web.UI;
 using pg_findar.Models;
+using pg_findar.Helpers;
 
 namespace pg_findar.Pages
 {
@@ -48,7 +49,7 @@ namespace pg_findar.Pages
                     lblMessage.CssClass = "message-alert success";
                     lblMessage.Visible = true;
 
-                    Response.Write("<script>alert('Password reset successfully! Your new temporary password is: Password@123');window.location='Login.aspx';</script>");
+                    UiHelper.ShowToast(this, "Password Reset", "Your password has been reset to: Password@123. Please login with it.", "success", "Login.aspx");
                 }
                 else
                 {
@@ -56,7 +57,7 @@ namespace pg_findar.Pages
                     lblMessage.Text = "No registered account found with that email address.";
                     lblMessage.CssClass = "message-alert error";
                     lblMessage.Visible = true;
-                    Response.Write("<script>alert('No account found with this email address.');</script>");
+                    UiHelper.ShowToast(this, "Account Not Found", "No registered account was found with this email address.", "error");
                 }
             }
             catch (Exception ex)
@@ -64,6 +65,7 @@ namespace pg_findar.Pages
                 lblMessage.Text = "Database Error: " + ex.Message;
                 lblMessage.CssClass = "message-alert error";
                 lblMessage.Visible = true;
+                UiHelper.ShowToast(this, "Error", "Database error: " + ex.Message, "error");
             }
         }
     }

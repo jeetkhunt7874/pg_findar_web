@@ -625,9 +625,19 @@
     max-width: 520px;
     width: 100%;
     text-align: center;
-    padding: 40px 36px;
+    padding: 42px 36px;
     border-radius: 16px;
+    border: 1.5px solid #dceee2;
+    background: #ffffff;
     box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(21, 56, 43, 0.04);
+}
+
+.confirmation-card .success-icon-badge {
+    box-shadow: 0 0 0 8px rgba(220, 252, 231, 0.45);
+}
+
+.confirmation-actions .btn-proceed-pay {
+    margin-bottom: 0;
 }
 
 .confirmation-heading {
@@ -736,3 +746,70 @@
         font-size: 11px;
     }
 }
+
+/* ============================================================
+   THEME STYLES (Light Theme & Website-Relevant Dark Theme)
+   ============================================================ */
+
+/* LIGHT THEME */
+html.light-theme .booking-page-container {
+    background-color: #f7f9f8 !important;
+}
+html.light-theme .booking-main-card,
+html.light-theme .booking-summary-card {
+    background-color: #ffffff !important;
+    border-color: #e2e8f0 !important;
+}
+
+/* DARK THEME (Website-Relevant Deep Forest Teal) */
+html.dark-theme,
+html.dark-theme body {
+    background-color: #081a17 !important;
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .booking-page-container {
+    background-color: #081a17 !important;
+}
+
+html.dark-theme .booking-main-card,
+html.dark-theme .booking-summary-card,
+html.dark-theme .booking-card {
+    background-color: #0d2824 !important;
+    border: 1.5px solid #184740 !important;
+    color: #e6f7f4 !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4) !important;
+}
+
+html.dark-theme .booking-section-title,
+html.dark-theme .step-title,
+html.dark-theme .summary-title {
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .booking-section-desc,
+html.dark-theme .step-label,
+html.dark-theme .summary-row span,
+html.dark-theme .field-label {
+    color: #9ec7c1 !important;
+}
+
+html.dark-theme .form-control,
+html.dark-theme .form-select,
+html.dark-theme .form-input {
+    background-color: #051311 !important;
+    border: 1.5px solid #184740 !important;
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .btn-booking-next,
+html.dark-theme .btn-booking-submit {
+    background-color: #164e4b !important;
+    color: #ffffff !important;
+}
+
+html.dark-theme .btn-booking-next:hover,
+html.dark-theme .btn-booking-submit:hover {
+    background-color: #1d6460 !important;
+}
+

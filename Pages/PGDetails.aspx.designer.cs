@@ -9,6 +9,5 @@ namespace pg_findar.Pages
     public partial class PGDetails
     {
         protected global::System.Web.UI.WebControls.Button btnSaveWishlist;
-        protected global::System.Web.UI.WebControls.Button btnScheduleVisit;
     }
 }
