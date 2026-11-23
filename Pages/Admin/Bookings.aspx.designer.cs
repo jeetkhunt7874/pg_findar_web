@@ -8,7 +8,6 @@ namespace pg_findar.AdminPages
 {
     public partial class AdminBookings
     {
-        protected global::System.Web.UI.WebControls.LinkButton btnExport;
         protected global::System.Web.UI.WebControls.LinkButton btnManual;
         protected global::System.Web.UI.WebControls.Panel pnlSearch;
         protected global::System.Web.UI.WebControls.LinkButton btnSearch;

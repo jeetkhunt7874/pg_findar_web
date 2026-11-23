@@ -2,7 +2,7 @@
     CodeBehind="Payment.aspx.cs" Inherits="pg_findar.Pages.Payment" %>
 
 <asp:Content ID="headContent" ContentPlaceHolderID="HeadContent" runat="server">
-    <link rel="stylesheet" href="<%= ResolveUrl("~/css/booking.css?v=2") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/css/booking.css?v=5") %>" />
 </asp:Content>
 
     <asp:Content ID="mainContent" ContentPlaceHolderID="MainContent" runat="server">

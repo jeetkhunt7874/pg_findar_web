@@ -553,3 +553,123 @@
         font-size: 12px;
     }
 }
+
+/* ============================================================
+   THEME STYLES (Light Theme & Website-Relevant Dark Theme)
+   ============================================================ */
+
+/* LIGHT THEME */
+html.light-theme .about-hero {
+    background: linear-gradient(180deg, #eaf3ee 0%, #f7faf8 100%) !important;
+}
+html.light-theme .about-content,
+html.light-theme .why-choose-us {
+    background-color: #ffffff !important;
+}
+html.light-theme .mission-section {
+    background-color: #f7faf8 !important;
+}
+html.light-theme .stat-item,
+html.light-theme .mission-card,
+html.light-theme .benefit-item {
+    background: #ffffff !important;
+    border-color: #eef2f0 !important;
+}
+
+/* DARK THEME (Website-Relevant Deep Forest Teal) */
+html.dark-theme,
+html.dark-theme body {
+    background-color: #081a17 !important;
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .about-hero {
+    background: linear-gradient(180deg, #051311 0%, #0a211e 100%) !important;
+    border-bottom: 1px solid #143d37 !important;
+}
+
+html.dark-theme .about-hero-badge {
+    background-color: #0d2824 !important;
+    border: 1px solid #184740 !important;
+    color: #2dd4bf !important;
+}
+
+html.dark-theme .about-hero h1 {
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .about-hero p {
+    color: #9ec7c1 !important;
+}
+
+html.dark-theme .about-content,
+html.dark-theme .mission-section,
+html.dark-theme .why-choose-us {
+    background-color: #081a17 !important;
+}
+
+html.dark-theme .about-text h2,
+html.dark-theme .section-title-wrap h2,
+html.dark-theme .mission-card h3,
+html.dark-theme .benefit-item h4 {
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .about-text h2::after,
+html.dark-theme .section-title-wrap h2::after {
+    background-color: #2dd4bf !important;
+}
+
+html.dark-theme .about-text p,
+html.dark-theme .section-title-wrap p,
+html.dark-theme .mission-card p,
+html.dark-theme .benefit-item p {
+    color: #9ec7c1 !important;
+}
+
+html.dark-theme .stat-item,
+html.dark-theme .mission-card,
+html.dark-theme .benefit-item,
+html.dark-theme .about-image-card {
+    background-color: #0d2824 !important;
+    border: 1.5px solid #184740 !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4) !important;
+}
+
+html.dark-theme .stat-number {
+    color: #2dd4bf !important;
+}
+
+html.dark-theme .stat-label {
+    color: #9ec7c1 !important;
+}
+
+html.dark-theme .card-icon-wrap,
+html.dark-theme .benefit-icon {
+    background-color: #051311 !important;
+    border: 1px solid #184740 !important;
+    color: #2dd4bf !important;
+}
+
+html.dark-theme .about-cta-card {
+    background: linear-gradient(135deg, #0d2824 0%, #123833 100%) !important;
+    border: 1.5px solid #184740 !important;
+}
+
+html.dark-theme .about-cta-content h3 {
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .about-cta-content p {
+    color: #9ec7c1 !important;
+}
+
+html.dark-theme .btn-cta-explore {
+    background-color: #164e4b !important;
+    color: #ffffff !important;
+}
+
+html.dark-theme .btn-cta-explore:hover {
+    background-color: #1d6460 !important;
+}
+

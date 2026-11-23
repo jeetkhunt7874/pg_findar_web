@@ -1,9 +1,8 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+using System.Data.SqlClient;
 using System.Web.UI;
-using System.Web.UI.WebControls;
+using pg_findar.Models;
+using pg_findar.Helpers;
 
 namespace pg_findar.Pages
 {
@@ -36,19 +35,56 @@ namespace pg_findar.Pages
                 return;
             }
 
-            // Set login session variables
-            Session["IsLoggedIn"] = true;
-            Session["UserEmail"] = email;
-            Session["UserName"] = fullName;
+            try
+            {
+                SqlConnection con = new SqlConnection(DbHelper.ConnectionString);
+                con.Open();
 
-            string returnUrl = Request.QueryString["ReturnUrl"] ?? Request.QueryString["returnUrl"];
-            if (!string.IsNullOrEmpty(returnUrl))
-            {
-                Response.Redirect(returnUrl);
+                // Check if user already exists
+                string checkQuery = "SELECT COUNT(*) FROM Users WHERE Email = @Email";
+                SqlCommand checkCmd = new SqlCommand(checkQuery, con);
+                checkCmd.Parameters.AddWithValue("@Email", email);
+                int userExists = Convert.ToInt32(checkCmd.ExecuteScalar());
+
+                if (userExists > 0)
+                {
+                    con.Close();
+                    lblMessage.Text = "Email address already registered. Please login.";
+                    lblMessage.CssClass = "message-alert error";
+                    lblMessage.Visible = true;
+                    UiHelper.ShowToast(this, "Account Exists", "An account with this email already exists! Please login.", "warning");
+                    return;
+                }
+
+                // Insert new user into database with auto-computed UserID
+                string query = @"
+                    DECLARE @newId INT = (SELECT ISNULL(MAX(UserID), 0) + 1 FROM Users);
+                    INSERT INTO Users (UserID, Username, Email, phone, password, gender, userRole, createdAt) 
+                    VALUES (@newId, @Username, @Email, @Phone, @Password, 'Male', 'User', GETDATE());
+                    SELECT @newId;";
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@Username", fullName);
+                cmd.Parameters.AddWithValue("@Email", email);
+                cmd.Parameters.AddWithValue("@Phone", phone);
+                cmd.Parameters.AddWithValue("@Password", password);
+                int newUserId = Convert.ToInt32(cmd.ExecuteScalar());
+                con.Close();
+
+                // Set login session variables
+                Session["IsLoggedIn"] = true;
+                Session["UserID"] = newUserId;
+                Session["UserEmail"] = email;
+                Session["UserName"] = fullName;
+                Session["UserPhone"] = phone;
+
+                UiHelper.ShowToast(this, "Registration Successful!", "Welcome to PG Finder, " + fullName + "! Please login.", "success", "Login.aspx");
             }
-            else
+            catch (Exception ex)
             {
-                Response.Redirect("~/Default.aspx");
+                lblMessage.Text = "Database Error: " + ex.Message;
+                lblMessage.CssClass = "message-alert error";
+                lblMessage.Visible = true;
+                UiHelper.ShowToast(this, "Registration Error", "Database Error: " + ex.Message, "error");
             }
         }
     }

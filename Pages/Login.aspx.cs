@@ -1,7 +1,5 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+using System.Data.SqlClient;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using pg_findar.Data;
@@ -40,45 +38,122 @@ namespace pg_findar.Pages
                 return;
             }
 
-            // Admin accounts (stored in the Users table with Role = Admin) go to the admin panel.
-            AppUser admin = null;
+            // Ensure DB initialization is safe and ready
             try
             {
                 DbInitializer.EnsureReady();
+            }
+            catch { }
+
+            // Check if admin login through repository
+            AppUser admin = null;
+            try
+            {
                 admin = new UserRepository().ValidateAdmin(email, password);
             }
-            catch (Exception)
-            {
-                // Database not reachable: fall back to normal user sign-in below.
-            }
+            catch { }
 
             if (admin != null)
             {
                 AdminSession.SignIn(Session, admin);
-                Response.Redirect("~/Pages/Admin/Dashboard.aspx");
+                Session["IsLoggedIn"] = true;
+                Session["UserID"] = admin.Id;
+                Session["UserName"] = admin.Username;
+                Session["UserEmail"] = admin.Email;
+                Session["UserRole"] = "Admin";
+                UiHelper.ShowToast(this, "Login Successful!", "Welcome back, " + admin.Username + "!", "success", ResolveUrl("~/Pages/Admin/Dashboard.aspx"));
                 return;
             }
 
-            // Derive display name from email (e.g. rahul from rahul@example.com -> Rahul)
-            string displayName = email.Contains("@") ? email.Substring(0, email.IndexOf('@')) : email;
-            if (!string.IsNullOrEmpty(displayName))
+            // Normal user or fallback admin authentication directly against Users table
+            try
             {
-                displayName = char.ToUpper(displayName[0]) + displayName.Substring(1);
-            }
+                using (SqlConnection con = new SqlConnection(DbHelper.ConnectionString))
+                {
+                    con.Open();
+                    string query = "SELECT UserID, Username, Email, phone, gender, profilePic, userRole, password, ISNULL(isActive, 1) AS isActive FROM Users WHERE Email = @Email";
+                    using (SqlCommand cmd = new SqlCommand(query, con))
+                    {
+                        cmd.Parameters.AddWithValue("@Email", email);
+                        using (SqlDataReader reader = cmd.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                string dbPassword = reader["password"] != DBNull.Value ? reader["password"].ToString() : "";
+                                bool passwordMatches = string.Equals(password, dbPassword, StringComparison.Ordinal) ||
+                                                       PasswordHelper.Verify(password, dbPassword);
 
-            // Set login session variables
-            Session["IsLoggedIn"] = true;
-            Session["UserEmail"] = email;
-            Session["UserName"] = displayName;
+                                if (passwordMatches)
+                                {
+                                    bool isActive = Convert.ToBoolean(reader["isActive"]);
+                                    if (!isActive)
+                                    {
+                                        lblMessage.Text = "<i class=\"bi bi-exclamation-triangle-fill\"></i> Your account has been deactivated. Please contact the administrator.";
+                                        lblMessage.CssClass = "message-alert error";
+                                        lblMessage.Visible = true;
+                                        return;
+                                    }
 
-            string returnUrl = Request.QueryString["ReturnUrl"] ?? Request.QueryString["returnUrl"];
-            if (!string.IsNullOrEmpty(returnUrl))
-            {
-                Response.Redirect(returnUrl);
+                                    int userId = Convert.ToInt32(reader["UserID"]);
+                                    string userName = reader["Username"].ToString();
+                                    string userEmail = reader["Email"].ToString();
+                                    string userPhone = reader["phone"] != DBNull.Value ? reader["phone"].ToString() : "";
+                                    string userGender = reader["gender"] != DBNull.Value ? reader["gender"].ToString() : "Male";
+                                    string userRole = reader["userRole"] != DBNull.Value ? reader["userRole"].ToString() : "User";
+                                    string userPic = reader["profilePic"] != DBNull.Value ? reader["profilePic"].ToString() : "";
+
+                                    // Set session variables
+                                    Session["IsLoggedIn"] = true;
+                                    Session["UserID"] = userId;
+                                    Session["UserName"] = userName;
+                                    Session["UserEmail"] = userEmail;
+                                    Session["UserPhone"] = userPhone;
+                                    Session["UserGender"] = userGender;
+                                    Session["UserRole"] = userRole;
+                                    Session["UserPic"] = userPic;
+
+                                    if (string.Equals(userRole, "Admin", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        var adminObj = new AppUser
+                                        {
+                                            Id = userId,
+                                            Username = userName,
+                                            Email = userEmail,
+                                            Phone = userPhone,
+                                            Gender = userGender,
+                                            UserRole = userRole
+                                        };
+                                        AdminSession.SignIn(Session, adminObj);
+                                        UiHelper.ShowToast(this, "Login Successful!", "Welcome back, " + userName + "!", "success", ResolveUrl("~/Pages/Admin/Dashboard.aspx"));
+                                        return;
+                                    }
+
+                                    string returnUrl = Request.QueryString["ReturnUrl"] ?? Request.QueryString["returnUrl"];
+                                    if (string.IsNullOrEmpty(returnUrl))
+                                    {
+                                        returnUrl = ResolveUrl("~/Default.aspx");
+                                    }
+
+                                    // Display modern SweetAlert popup box instead of browser alert
+                                    UiHelper.ShowToast(this, "Login Successful!", "Welcome back, " + userName + "!", "success", returnUrl);
+                                    return;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                lblMessage.Text = "Invalid email or password. Please try again.";
+                lblMessage.CssClass = "message-alert error";
+                lblMessage.Visible = true;
+                UiHelper.ShowToast(this, "Login Failed", "Invalid email or password. Please try again.", "error");
             }
-            else
+            catch (Exception ex)
             {
-                Response.Redirect("~/Default.aspx");
+                lblMessage.Text = "Database connection error: " + ex.Message;
+                lblMessage.CssClass = "message-alert error";
+                lblMessage.Visible = true;
+                UiHelper.ShowToast(this, "Error", "Database connection error: " + ex.Message, "error");
             }
         }
     }

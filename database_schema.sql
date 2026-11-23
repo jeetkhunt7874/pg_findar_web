@@ -39,24 +39,11 @@ CREATE TABLE SavedPGs (
 );
 GO
 
--- 3. VISIT REQUESTS
-CREATE TABLE VisitRequests (
-    VisitId INT PRIMARY KEY IDENTITY(1,1),
-    UserId INT NOT NULL,
-    PGId INT NOT NULL,
-    VisitDate DATE NOT NULL,
-    TimeSlot VARCHAR(50) NOT NULL,
-    Status VARCHAR(50) DEFAULT 'Pending',
-    CreatedAt DATETIME DEFAULT GETDATE(),
-    CONSTRAINT FK_Visit_User FOREIGN KEY (UserId) REFERENCES Users(UserID)
-);
-GO
-
 -- ============================================================================
 -- MODULE 2: PROPERTY INVENTORY, ROOMS & MEDIA (Member 2)
 -- ============================================================================
 
--- 4. PGS MASTER TABLE
+-- 3. PGS MASTER TABLE
 CREATE TABLE pgs (
     PGId INT PRIMARY KEY IDENTITY(1,1),
     PGName VARCHAR(150) NOT NULL,
@@ -73,9 +60,8 @@ CREATE TABLE pgs (
 );
 GO
 
--- Add foreign key reference to SavedPGs and VisitRequests
+-- Add foreign key reference to SavedPGs
 ALTER TABLE SavedPGs ADD CONSTRAINT FK_SavedPGs_PG FOREIGN KEY (PGId) REFERENCES pgs(PGId);
-ALTER TABLE VisitRequests ADD CONSTRAINT FK_Visit_PG FOREIGN KEY (PGId) REFERENCES pgs(PGId);
 GO
 
 -- 5. ROOMS CONFIGURATION TABLE

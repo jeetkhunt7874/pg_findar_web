@@ -15,7 +15,6 @@ namespace pg_findar.AdminPages
         protected global::System.Web.UI.WebControls.Panel pnlSearch;
         protected global::System.Web.UI.WebControls.LinkButton btnSearch;
         protected global::System.Web.UI.WebControls.TextBox txtSearch;
-        protected global::System.Web.UI.WebControls.LinkButton btnExport;
         protected global::System.Web.UI.WebControls.DropDownList ddlRoleFilter;
         protected global::System.Web.UI.WebControls.DropDownList ddlStatusFilter;
         protected global::System.Web.UI.WebControls.LinkButton btnReset;

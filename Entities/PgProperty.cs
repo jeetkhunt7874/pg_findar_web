@@ -12,6 +12,8 @@ namespace pg_findar.Entities
         public int Rooms { get; set; }
         public string Status { get; set; }
         public string ImageUrl { get; set; }
+        public string PropertyType { get; set; }
+        public string Gender { get; set; }
 
         public override string DisplayName { get { return Name; } }
 

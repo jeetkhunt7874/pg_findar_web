@@ -1,125 +1,133 @@
 <%@ Page Title="My Bookings - PG Finder" Language="C#" MasterPageFile="~/MasterPages/User.Master" AutoEventWireup="true" CodeBehind="MyBookings.aspx.cs" Inherits="pg_findar.Pages.MyBookings" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
-    <!-- Extra head elements if needed -->
+    <!-- No extra CSS needed — user-panel.css covers all styles -->
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="UserContent" runat="server">
+
     <!-- TOP HEADER -->
     <div class="bookings-top-header">
         <h1>My Bookings</h1>
-        <p>Manage your current and upcoming stays.</p>
+        <p>View and manage all your PG bookings.</p>
     </div>
 
-    <!-- BOOKINGS LIST -->
+    <!-- Hidden fields used by Review Modal to know which PG and booking -->
+    <asp:HiddenField ID="hfPGId"      runat="server" Value="0" />
+    <asp:HiddenField ID="hfPGName"    runat="server" Value="" />
+    <asp:HiddenField ID="hfRating"    runat="server" Value="4" />
+    <asp:HiddenField ID="hfBookingId" runat="server" Value="0" />
+
+    <!-- MESSAGE LABEL (shown when no bookings found) -->
+    <asp:Label ID="lblNoBookings" runat="server" Visible="false"
+        style="display:block; text-align:center; padding:60px 20px; color:#6b7280; font-size:18px;">
+        <i class="bi bi-calendar-x" style="font-size:48px; display:block; margin-bottom:16px;"></i>
+        You have no bookings yet. <a href="<%= ResolveUrl("~/Pages/PGs.aspx") %>" style="color:#164e4b;">Explore PGs</a>
+    </asp:Label>
+
+    <!-- BOOKINGS LIST — Repeater loads real data from database -->
     <div class="bookings-list">
+        <asp:Repeater ID="rptBookings" runat="server" OnItemCommand="rptBookings_ItemCommand">
+            <ItemTemplate>
 
-        <!-- BOOKING CARD 1: GREEN NEST PG (CONFIRMED) -->
-        <div class="booking-card">
-            <div class="booking-card-media">
-                <img src="<%= ResolveUrl("~/images/Green Nest PG.png") %>" alt="Green Nest PG" />
-            </div>
-            <div class="booking-card-body">
-                <div class="booking-card-header">
-                    <div>
-                        <h3 class="pg-title">Green Nest PG</h3>
-                        <p class="pg-location"><i class="bi bi-geo-alt"></i> Rajkot, Gujarat</p>
+                <div class="booking-card">
+                    <!-- PG IMAGE -->
+                    <div class="booking-card-media">
+                        <img src='<%# GetPGImage(Eval("PGName")) %>'
+                             alt='<%# Eval("PGName") %>'
+                             onerror="this.src='<%= ResolveUrl("~/images/Green Nest PG.png") %>'" />
                     </div>
-                    <div>
-                        <span class="status-badge badge-confirmed">
-                            <span class="status-dot"></span> CONFIRMED
-                        </span>
+
+                    <!-- CARD BODY -->
+                    <div class="booking-card-body">
+                        <div class="booking-card-header">
+                            <div>
+                                <!-- PG Name and Location -->
+                                <h3 class="pg-title"><%# Eval("PGName") %></h3>
+                                <p class="pg-location">
+                                    <i class="bi bi-geo-alt"></i>
+                                    <%# Eval("City") %>, <%# Eval("State") %>
+                                </p>
+                                <!-- Booking Reference -->
+                                <p style="font-size:12px; color:#6b7280; margin-top:4px;">
+                                    Ref: <strong><%# Eval("BookingReference") %></strong>
+                                </p>
+                            </div>
+                            <div>
+                                <!-- STATUS BADGE: green=Confirmed, yellow=Pending, red=Cancelled -->
+                                <span class='<%# GetStatusBadgeClass(Eval("BookingStatus").ToString()) %>'>
+                                    <span class="status-dot"></span>
+                                    <%# Eval("BookingStatus").ToString().ToUpper() %>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="booking-divider"></div>
+
+                        <!-- BOOKING DETAILS GRID -->
+                        <div class="booking-details-grid">
+                            <div class="detail-col">
+                                <span class="detail-label">Move-in Date</span>
+                                <strong class="detail-value"><%# FormatDate(Eval("MoveInDate")) %></strong>
+                            </div>
+                            <div class="detail-col">
+                                <span class="detail-label">Duration</span>
+                                <strong class="detail-value"><%# Eval("DurationMonths") %> Month(s)</strong>
+                            </div>
+                            <div class="detail-col">
+                                <span class="detail-label">Rent</span>
+                                <strong class="detail-value">&#8377;<%# string.Format("{0:N0}", Eval("MonthlyRent")) %><span class="unit">/month</span></strong>
+                            </div>
+                            <div class="detail-col">
+                                <span class="detail-label">Total Paid</span>
+                                <strong class="detail-value">&#8377;<%# string.Format("{0:N0}", Eval("TotalAmount")) %></strong>
+                            </div>
+                        </div>
+
+                        <!-- ACTION BUTTONS -->
+                        <div class="booking-actions">
+
+                            <%-- VIEW DETAILS button → goes to PGDetails page for this PG --%>
+                            <asp:LinkButton ID="btnViewDetails" runat="server"
+                                CommandName="ViewDetails"
+                                CommandArgument='<%# Eval("PGId") %>'
+                                CssClass="btn-action-primary">
+                                <i class="bi bi-eye"></i> View Details
+                            </asp:LinkButton>
+
+                            <%-- REVIEW button — only show if booking is Confirmed --%>
+                            <asp:Panel ID="pnlReview" runat="server"
+                                Visible='<%# Eval("BookingStatus").ToString() == "Confirmed" %>'
+                                style="display:inline-block;">
+                                <button type="button" class="btn-action-review"
+                                    onclick='<%# "openReviewModal(" + Eval("PGId") + ", \"" + Eval("PGName").ToString().Replace("\"","") + "\", " + Eval("BookingId") + ");" %>'
+                                    style="border: 1.5px solid #eab308 !important; color: #ca8a04 !important;">
+                                    <i class="bi bi-star" style="color: #eab308 !important;"></i> Review
+                                </button>
+                            </asp:Panel>
+
+                            <%-- CANCEL button — only show if status is NOT Cancelled --%>
+                            <asp:Panel ID="pnlCancel" runat="server"
+                                Visible='<%# Eval("BookingStatus").ToString() != "Cancelled" %>'
+                                style="display:inline-block;">
+                                <asp:LinkButton ID="btnCancelBooking" runat="server"
+                                    CommandName="Cancel"
+                                    CommandArgument='<%# Eval("BookingId") %>'
+                                    CssClass="btn-action-cancel"
+                                    OnClientClick="return confirm('Are you sure you want to cancel this booking? This cannot be undone.');">
+                                    <i class="bi bi-x-circle"></i> Cancel Booking
+                                </asp:LinkButton>
+                            </asp:Panel>
+
+                        </div>
                     </div>
                 </div>
 
-                <div class="booking-divider"></div>
-
-                <div class="booking-details-grid">
-                    <div class="detail-col">
-                        <span class="detail-label">Move-in Date</span>
-                        <strong class="detail-value">20 May 2024</strong>
-                    </div>
-                    <div class="detail-col">
-                        <span class="detail-label">Duration</span>
-                        <strong class="detail-value">6 Months</strong>
-                    </div>
-                    <div class="detail-col">
-                        <span class="detail-label">Rent</span>
-                        <strong class="detail-value">&#8377;6,500<span class="unit">/month</span></strong>
-                    </div>
-                    <div class="detail-col">
-                        <span class="detail-label">Total Paid</span>
-                        <strong class="detail-value">&#8377;39,000</strong>
-                    </div>
-                </div>
-
-                <div class="booking-actions">
-                    <button type="button" class="btn-action-primary" onclick="location.href='<%= ResolveUrl("~/Pages/PGDetails.aspx") %>';">
-                        <i class="bi bi-eye"></i> View Details
-                    </button>
-                    <button type="button" class="btn-action-outline" onclick="alert('Downloading Receipt for Green Nest PG (Invoice #PGF-2024-8391)...');">
-                        <i class="bi bi-download"></i> Download Receipt
-                    </button>
-                    <button type="button" class="btn-action-review" onclick="openReviewModal('Green Nest PG');" style="border: 1.5px solid #eab308 !important; color: #ca8a04 !important;">
-                        <i class="bi bi-star" style="color: #eab308 !important;"></i> Review
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- BOOKING CARD 2: COMFORT LIVING PG (PENDING) -->
-        <asp:Panel ID="pnlBookingPending" runat="server" CssClass="booking-card">
-            <div class="booking-card-media">
-                <img src="<%= ResolveUrl("~/images/Comfort Living PG.png") %>" alt="Comfort Living PG" />
-            </div>
-            <div class="booking-card-body">
-                <div class="booking-card-header">
-                    <div>
-                        <h3 class="pg-title">Comfort Living PG</h3>
-                        <p class="pg-location"><i class="bi bi-geo-alt"></i> Rajkot, Gujarat</p>
-                    </div>
-                    <div>
-                        <span class="status-badge badge-pending">
-                            <span class="status-dot"></span> PENDING
-                        </span>
-                    </div>
-                </div>
-
-                <div class="booking-divider"></div>
-
-                <div class="booking-details-grid">
-                    <div class="detail-col">
-                        <span class="detail-label">Move-in Date</span>
-                        <strong class="detail-value">10 Jun 2024</strong>
-                    </div>
-                    <div class="detail-col">
-                        <span class="detail-label">Duration</span>
-                        <strong class="detail-value">6 Months</strong>
-                    </div>
-                    <div class="detail-col">
-                        <span class="detail-label">Rent</span>
-                        <strong class="detail-value">&#8377;7,000<span class="unit">/month</span></strong>
-                    </div>
-                    <div class="detail-col">
-                        <span class="detail-label">Total Paid</span>
-                        <strong class="detail-value">&#8377;0</strong>
-                    </div>
-                </div>
-
-                <div class="booking-actions">
-                    <button type="button" class="btn-action-primary" onclick="location.href='<%= ResolveUrl("~/Pages/PGDetails.aspx") %>';">
-                        <i class="bi bi-eye"></i> View Details
-                    </button>
-                    <asp:LinkButton ID="btnCancelBooking" runat="server" CssClass="btn-action-cancel" OnClick="btnCancelBooking_Click" OnClientClick="return confirm('Are you sure you want to cancel this booking?');">
-                        <i class="bi bi-x-circle"></i> Cancel Booking
-                    </asp:LinkButton>
-                </div>
-            </div>
-        </asp:Panel>
-
+            </ItemTemplate>
+        </asp:Repeater>
     </div>
 
-    <!-- LOOKING FOR MORE SECTION -->
+    <!-- EXPLORE MORE SECTION -->
     <div class="explore-more-section">
         <div class="explore-icon-circle">
             <i class="bi bi-search"></i>
@@ -131,7 +139,9 @@
         <a href="<%= ResolveUrl("~/Pages/PGs.aspx") %>" class="btn-explore-pgs">Explore Available PGs</a>
     </div>
 
-    <!-- WRITE A REVIEW MODAL POPUP (WITH BLURRED BACKGROUND) -->
+    <!-- =====================================================
+         WRITE A REVIEW MODAL POPUP
+         ===================================================== -->
     <div id="reviewModalOverlay" class="review-modal-backdrop" onclick="closeReviewModalOnOutsideClick(event);">
         <div class="review-modal-card" onclick="event.stopPropagation();">
             <div class="review-modal-header">
@@ -142,36 +152,41 @@
             </div>
 
             <div class="review-modal-body">
-                <asp:HiddenField ID="hfPGName" runat="server" Value="Green Nest PG" />
-                <asp:HiddenField ID="hfRating" runat="server" Value="4" />
-
                 <label class="review-field-label">Overall Rating</label>
                 <div class="star-rating-select" id="starRatingGroup">
                     <i class="bi bi-star-fill" data-score="1" onclick="setRatingScore(1);"></i>
                     <i class="bi bi-star-fill" data-score="2" onclick="setRatingScore(2);"></i>
                     <i class="bi bi-star-fill" data-score="3" onclick="setRatingScore(3);"></i>
                     <i class="bi bi-star-fill" data-score="4" onclick="setRatingScore(4);"></i>
-                    <i class="bi bi-star" data-score="5" onclick="setRatingScore(5);"></i>
+                    <i class="bi bi-star"      data-score="5" onclick="setRatingScore(5);"></i>
                 </div>
 
                 <label class="review-field-label" style="margin-top: 18px;">Your Review</label>
-                <asp:TextBox ID="txtReviewContent" runat="server" TextMode="MultiLine" Rows="5" CssClass="review-textarea" placeholder="Share your experience living here..."></asp:TextBox>
+                <asp:TextBox ID="txtReviewContent" runat="server" TextMode="MultiLine" Rows="5"
+                    CssClass="review-textarea" placeholder="Share your experience living here..."></asp:TextBox>
             </div>
 
             <div class="review-modal-footer">
                 <button type="button" class="btn-review-cancel" onclick="closeReviewModal();">Cancel</button>
-                <asp:Button ID="btnSubmitReview" runat="server" Text="Submit Review" CssClass="btn-review-submit" OnClick="btnSubmitReview_Click" />
+                <asp:Button ID="btnSubmitReview" runat="server" Text="Submit Review"
+                    CssClass="btn-review-submit" OnClick="btnSubmitReview_Click" />
             </div>
         </div>
     </div>
 
     <script type="text/javascript">
-        function openReviewModal(pgTitle) {
+
+        // -------------------------------------------------------
+        // Open review modal — sets the hidden fields with PG info
+        // -------------------------------------------------------
+        function openReviewModal(pgId, pgName, bookingId) {
+            // Set hidden fields so the server knows which PG and booking to review
+            document.getElementById('<%= hfPGId.ClientID %>').value = pgId;
+            document.getElementById('<%= hfPGName.ClientID %>').value = pgName;
+            document.getElementById('<%= hfBookingId.ClientID %>').value = bookingId;
+
+            // Show the modal
             var modal = document.getElementById("reviewModalOverlay");
-            var hf = document.getElementById("<%= hfPGName.ClientID %>");
-            if (hf && pgTitle) {
-                hf.value = pgTitle;
-            }
             if (modal) {
                 modal.classList.add("show");
                 document.body.style.overflow = "hidden";
@@ -192,25 +207,25 @@
             }
         }
 
+        // -------------------------------------------------------
+        // Star rating selector
+        // -------------------------------------------------------
         function setRatingScore(score) {
-            var hf = document.getElementById("<%= hfRating.ClientID %>");
-            if (hf) {
-                hf.value = score;
-            }
+            // Save rating score into hidden field
+            document.getElementById('<%= hfRating.ClientID %>').value = score;
+
+            // Update star icons — filled up to selected score
             var stars = document.querySelectorAll("#starRatingGroup i");
             stars.forEach(function (star, index) {
-                if (index < score) {
-                    star.className = "bi bi-star-fill";
-                } else {
-                    star.className = "bi bi-star";
-                }
+                star.className = (index < score) ? "bi bi-star-fill" : "bi bi-star";
             });
         }
 
+        // Close modal on Escape key
         document.addEventListener("keydown", function (e) {
-            if (e.key === "Escape") {
-                closeReviewModal();
-            }
+            if (e.key === "Escape") closeReviewModal();
         });
+
     </script>
+
 </asp:Content>
