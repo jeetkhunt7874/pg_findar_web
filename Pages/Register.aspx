@@ -16,14 +16,15 @@
         <link rel="stylesheet"
             href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
         <!-- Register Stylesheet -->
-        <link rel="stylesheet" href="../css/register.css?v=5" />
+        <link rel="stylesheet" href="../css/register.css?v=6" />
         <!-- SweetAlert2 & Custom Popup Styling -->
         <link rel="stylesheet" href="../css/swal-custom.css?v=1" />
         <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
         <script type="text/javascript">
             (function () {
+                var isLoggedIn = <%= (Session != null && Session["IsLoggedIn"] != null && (bool)Session["IsLoggedIn"]) ? "true" : "false" %>;
                 var theme = localStorage.getItem("pg_theme");
-                if (theme === "dark") {
+                if (isLoggedIn && theme === "dark") {
                     document.documentElement.classList.remove("light-theme");
                     document.documentElement.classList.add("dark-theme");
                 } else {
@@ -114,8 +115,8 @@
                         <label class="form-label" for="txtPhone">Phone Number</label>
                         <div class="input-box">
                             <i class="bi bi-telephone field-icon"></i>
-                            <asp:TextBox ID="txtPhone" runat="server" CssClass="form-control"
-                                placeholder="+1 (555) 000-0000"></asp:TextBox>
+                            <asp:TextBox ID="txtPhone" runat="server" CssClass="form-control" MaxLength="10"
+                                placeholder="9876543210"></asp:TextBox>
                         </div>
                         <span class="val-error-msg" id="errPhone" style="display:none;"></span>
                         <asp:RequiredFieldValidator ID="rfvPhone" runat="server" ControlToValidate="txtPhone"
@@ -170,8 +171,8 @@
                     <!-- Terms & Privacy Agreement -->
                     <div class="terms-row">
                         <input type="checkbox" id="chkTerms" runat="server" class="terms-checkbox" />
-                        <label for="chkTerms" class="terms-text">I agree to the <a href="#" class="terms-link">Terms
-                                &amp; Conditions</a> and <a href="#" class="terms-link">Privacy Policy</a>.</label>
+                        <label for="<%= chkTerms.ClientID %>" class="terms-text">I agree to the <a href="javascript:void(0);" class="terms-link" onclick="event.stopPropagation();">Terms
+                                &amp; Conditions</a> and <a href="javascript:void(0);" class="terms-link" onclick="event.stopPropagation();">Privacy Policy</a>.</label>
                     </div>
                     <span class="val-error-msg" id="errTerms" style="display:none; margin-bottom: 6px;"></span>
 

@@ -26,15 +26,15 @@
 
                     <div class="about-stats">
                         <div class="stat-item">
-                            <span class="stat-number">500+</span>
+                            <span class="stat-number"><asp:Literal ID="litVerifiedPGs" runat="server" Text="0" /></span>
                             <span class="stat-label">Verified PGs</span>
                         </div>
                         <div class="stat-item">
-                            <span class="stat-number">10,000+</span>
+                            <span class="stat-number"><asp:Literal ID="litHappyResidents" runat="server" Text="0" /></span>
                             <span class="stat-label">Happy Residents</span>
                         </div>
                         <div class="stat-item">
-                            <span class="stat-number">15+</span>
+                            <span class="stat-number"><asp:Literal ID="litCitiesCovered" runat="server" Text="0" /></span>
                             <span class="stat-label">Cities Covered</span>
                         </div>
                     </div>

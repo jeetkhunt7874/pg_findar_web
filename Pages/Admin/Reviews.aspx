@@ -38,16 +38,16 @@
             <ItemTemplate>
                 <article class="review-card">
                     <div class="review-who">
-                        <span class="avatar <%# GetAvatarClass(Container.ItemIndex) %>"><%# GetInitials(Eval("UserName")) %></span>
-                        <strong><%# Eval("UserName") %></strong>
+                        <span class="avatar <%# GetAvatarClass(Container.ItemIndex) %>"><%#: GetInitials(Eval("UserName")) %></span>
+                        <strong><%#: Eval("UserName") %></strong>
                         <small><i class="bi bi-calendar3"></i> <%# Eval("CreatedDate", "{0:MMM dd, yyyy}") %></small>
                     </div>
                     <div class="review-body">
-                        <h4><%# Eval("PropertyName") %></h4>
+                        <h4><%#: Eval("PropertyName") %></h4>
                         <div class="review-stars">
                             <%# RenderStars(Eval("Rating")) %>
                         </div>
-                        <p>&ldquo;<%# Eval("Comment") %>&rdquo;</p>
+                        <p>&ldquo;<%#: Eval("Comment") %>&rdquo;</p>
                     </div>
                     <div class="review-tools">
                         <asp:LinkButton ID="btnDelete" runat="server" CssClass="icon-btn danger" CommandName="DeleteReview" CommandArgument='<%# Eval("Id") %>' title="Remove review" OnClientClick="return confirmDelete(this, 'Are you sure you want to delete this review?');">
@@ -59,10 +59,10 @@
         </asp:Repeater>
 
         <asp:Panel ID="pnlEmpty" runat="server" Visible="false">
-            <div style="background:#fff; border-radius:16px; padding:48px 24px; text-align:center; color:#64748b; border:1px solid #e2e8f0; margin-top:12px;">
-                <i class="bi bi-chat-square-dots" style="font-size:36px; color:#94a3b8; display:block; margin-bottom:12px;"></i>
-                <h3 style="font-size:18px; color:#1e293b; margin-bottom:6px;">No Reviews Found</h3>
-                <p style="font-size:14px; margin:0;">There are currently no reviews submitted by tenants.</p>
+            <div class="empty-state-card">
+                <i class="bi bi-chat-square-dots"></i>
+                <h3>No Reviews Found</h3>
+                <p>There are currently no reviews submitted by tenants.</p>
             </div>
         </asp:Panel>
     </div>
@@ -70,6 +70,46 @@
     <!-- DYNAMIC PAGER -->
     <section class="panel" style="margin-top:18px;">
         <pg:Pager ID="pager" runat="server" OnPageChanged="pager_PageChanged" />
+    </section>
+
+    <!-- CONTACT INQUIRIES SECTION (DYNAMIC FROM ContactMessages) -->
+    <section id="messagesSection" class="panel" style="margin-top:24px;">
+        <div class="panel-head">
+            <h2>Contact Messages (<asp:Literal ID="litMsgCount" runat="server" Text="0" />)</h2>
+        </div>
+
+        <div class="review-list" style="padding: 0 22px 22px 22px;">
+            <asp:Repeater ID="rptMessages" runat="server" OnItemCommand="rptMessages_ItemCommand">
+                <ItemTemplate>
+                    <article class="review-card">
+                        <div class="review-who">
+                            <span class="avatar <%# GetAvatarClass(Container.ItemIndex) %>"><%#: GetInitials(Eval("FullName")) %></span>
+                            <strong><%#: Eval("FullName") %></strong>
+                            <small><i class="bi bi-envelope"></i> <%#: Eval("Email") %></small>
+                            <small><i class="bi bi-telephone"></i> <%#: string.IsNullOrWhiteSpace(Convert.ToString(Eval("Phone"))) ? "-" : Eval("Phone") %></small>
+                            <small><i class="bi bi-calendar3"></i> <%# Eval("CreatedAt", "{0:MMM dd, yyyy}") %></small>
+                        </div>
+                        <div class="review-body">
+                            <h4><%#: Eval("Subject") %></h4>
+                            <p><%#: Eval("Message") %></p>
+                        </div>
+                        <div class="review-tools">
+                            <asp:LinkButton ID="btnDeleteMsg" runat="server" CssClass="icon-btn danger" CommandName="DeleteMessage" CommandArgument='<%# Eval("MessageId") %>' title="Delete message" OnClientClick="return confirmDelete(this, 'Are you sure you want to delete this inquiry message?');">
+                                <i class="bi bi-trash"></i>
+                            </asp:LinkButton>
+                        </div>
+                    </article>
+                </ItemTemplate>
+            </asp:Repeater>
+
+            <asp:Panel ID="pnlEmptyMessages" runat="server" Visible="false">
+                <div class="empty-state-card">
+                    <i class="bi bi-envelope-open"></i>
+                    <h3>No Contact Inquiries</h3>
+                    <p>No messages have been submitted through the Contact Us form yet.</p>
+                </div>
+            </asp:Panel>
+        </div>
     </section>
 
 </asp:Content>

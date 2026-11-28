@@ -73,10 +73,10 @@
     <Content Include="css\contact.css" />
     <Content Include="css\faq.css" />
     <Content Include="css\forgot-password.css" />
-    <Content Include="css\login.css" />
     <Content Include="css\pg-details.css" />
     <Content Include="css\pgs.css" />
     <Content Include="css\register.css" />
+    <Content Include="css\settings.css" />
     <Content Include="css\style.css" />
     <Content Include="css\swal-custom.css" />
     <Content Include="css\user-panel.css" />
@@ -116,7 +116,6 @@
       <DependentUpon>Default.aspx</DependentUpon>
     </Compile>
     <Compile Include="Models\BookingModel.cs" />
-    <Compile Include="Models\DbHelper.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -252,20 +251,7 @@
     </Compile>
     <Compile Include="Data\DbHelper.cs" />
     <Compile Include="Data\DbInitializer.cs" />
-    <Compile Include="Entities\BaseEntity.cs" />
-    <Compile Include="Entities\AppUser.cs" />
-    <Compile Include="Entities\PgProperty.cs" />
-    <Compile Include="Entities\PgBooking.cs" />
-    <Compile Include="Entities\PgReview.cs" />
-    <Compile Include="Repositories\IRepository.cs" />
-    <Compile Include="Repositories\BaseRepository.cs" />
-    <Compile Include="Repositories\UserRepository.cs" />
-    <Compile Include="Repositories\PropertyRepository.cs" />
-    <Compile Include="Repositories\BookingRepository.cs" />
-    <Compile Include="Repositories\ReviewRepository.cs" />
-    <Compile Include="Repositories\DashboardService.cs" />
     <Compile Include="Helpers\PasswordHelper.cs" />
-    <Compile Include="Helpers\PagedResult.cs" />
     <Compile Include="Helpers\UiHelper.cs" />
     <Compile Include="Helpers\CsvExporter.cs" />
     <Compile Include="Helpers\AdminSession.cs" />
@@ -354,9 +340,7 @@
       <DependentUpon>Web.config</DependentUpon>
     </None>
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="images\" />
-  </ItemGroup>
+  <ItemGroup />
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>

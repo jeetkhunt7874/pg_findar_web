@@ -1,277 +1,139 @@
 using System;
-using System.Data.SqlClient;
+using System.Data;
 using System.IO;
 using System.Web.UI;
+using pg_findar.Data;
 using pg_findar.Helpers;
-
-// -------------------------------------------------------
-// Profile.aspx.cs  -  User Profile Page (Beginner-friendly)
-// Features:
-//   1. Load user info from database when page opens
-//   2. Show saved profile photo (from database / server folder)
-//   3. Upload + permanently save a new profile photo
-//   4. Update personal information (Name, Phone, Gender)
-//   5. Change password
-// -------------------------------------------------------
 
 namespace pg_findar.Pages
 {
-    public partial class Profile : System.Web.UI.Page
+    public partial class Profile : Page
     {
-        // Connection string to PG_Finder_DB database (from Web.config)
-        private string connStr = System.Configuration.ConfigurationManager
-                                    .ConnectionStrings["PgFindarDB"].ConnectionString;
+        protected string NotificationSummary { get; private set; } = "No new notifications";
 
-        // ============================================================
-        // Page_Load: runs every time the page opens
-        // ============================================================
         protected void Page_Load(object sender, EventArgs e)
         {
-            // Check if user is logged in
+            DbInitializer.EnsureReady();
             if (Session["IsLoggedIn"] == null || !(bool)Session["IsLoggedIn"])
             {
                 Response.Redirect("~/Pages/Login.aspx");
                 return;
             }
-
-            // Load user data only on first load (not after a button click)
-            if (!IsPostBack)
-            {
-                LoadUserProfile();
-            }
+            LoadNotificationSummary();
+            if (!IsPostBack) LoadUserProfile();
         }
 
-        // Helper: gets current UserID from Session (with DB fallback)
-        private int GetCurrentUserId()
+        private void LoadNotificationSummary()
         {
-            int userId = 0;
-            if (Session["UserID"] != null)
-            {
-                int.TryParse(Session["UserID"].ToString(), out userId);
-            }
-            if (userId == 0 && Session["UserEmail"] != null)
-            {
-                try
-                {
-                    using (SqlConnection con = new SqlConnection(connStr))
-                    {
-                        con.Open();
-                        using (SqlCommand cmd = new SqlCommand("SELECT TOP 1 UserID FROM Users WHERE Email = @em", con))
-                        {
-                            cmd.Parameters.AddWithValue("@em", Session["UserEmail"].ToString());
-                            object val = cmd.ExecuteScalar();
-                            if (val != null && val != DBNull.Value)
-                            {
-                                userId = Convert.ToInt32(val);
-                                Session["UserID"] = userId;
-                            }
-                        }
-                    }
-                }
-                catch { }
-            }
-            if (userId == 0)
-            {
-                try
-                {
-                    using (SqlConnection con = new SqlConnection(connStr))
-                    {
-                        con.Open();
-                        using (SqlCommand cmd = new SqlCommand("SELECT TOP 1 UserID FROM Users ORDER BY UserID ASC", con))
-                        {
-                            object val = cmd.ExecuteScalar();
-                            if (val != null && val != DBNull.Value)
-                            {
-                                userId = Convert.ToInt32(val);
-                                Session["UserID"] = userId;
-                            }
-                        }
-                    }
-                }
-                catch { }
-            }
-            if (userId == 0)
-            {
-                userId = 1;
-                Session["UserID"] = userId;
-            }
-            return userId;
-        }
-
-        // ============================================================
-        // LoadUserProfile: reads user data from database → fills form
-        // ============================================================
-        private void LoadUserProfile()
-        {
-            int userId = GetCurrentUserId();
-
+            int userId = DbHelper.ResolveUserId(Session);
             try
             {
-                using (SqlConnection con = new SqlConnection(connStr))
+                int bookings = DbHelper.ScalarInt("SELECT COUNT(*) FROM booking WHERE userid = @id", DbHelper.Param("@id", userId));
+                int pending = DbHelper.ScalarInt("SELECT COUNT(*) FROM booking WHERE userid = @id AND bookingstatus = 'Pending'", DbHelper.Param("@id", userId));
+                int saved = DbHelper.ScalarInt("SELECT COUNT(*) FROM SavedPGs WHERE UserId = @id", DbHelper.Param("@id", userId));
+                int reviews = DbHelper.ScalarInt("SELECT COUNT(*) FROM reviews WHERE UserId = @id", DbHelper.Param("@id", userId));
+
+                if (bookings == 0 && saved == 0 && reviews == 0)
                 {
-                    con.Open();
+                    NotificationSummary = "No new notifications yet. Explore PGs to book or save your favorites!";
+                    return;
+                }
 
-                    // Get user's name, email, phone, gender, and profilePic from database
-                    string sql = "SELECT Username, Email, phone, gender, profilePic FROM Users WHERE UserID = @id";
-                    using (SqlCommand cmd = new SqlCommand(sql, con))
-                    {
-                        cmd.Parameters.AddWithValue("@id", userId);
-                        using (SqlDataReader reader = cmd.ExecuteReader())
-                        {
-                            if (reader.Read())
-                            {
-                                string name   = reader["Username"].ToString();
-                                string email  = reader["Email"].ToString();
-                                string phone  = reader["phone"]  != DBNull.Value ? reader["phone"].ToString()  : "";
-                                string gender = reader["gender"] != DBNull.Value ? reader["gender"].ToString() : "Male";
-                                string pic    = reader["profilePic"] != DBNull.Value ? reader["profilePic"].ToString() : "";
+                NotificationSummary = string.Format(
+                    "Activity Summary: {0} Booking(s) ({1} pending) | {2} Saved PG(s) | {3} Review(s).",
+                    bookings, pending, saved, reviews);
+            }
+            catch
+            {
+                NotificationSummary = "No new notifications";
+            }
+        }
 
-                                // Fill the form fields
-                                txtFullName.Text = name;
-                                txtEmail.Text    = email;
-                                txtPhone.Text    = phone;
+        private void LoadUserProfile()
+        {
+            int userId = DbHelper.ResolveUserId(Session);
+            try
+            {
+                DataTable dt = DbHelper.GetDataTable(
+                    "SELECT TOP 1 Username, Email, phone, ISNULL(address, '') AS address, gender, profilePic FROM Users WHERE UserID = @id",
+                    DbHelper.Param("@id", userId));
 
-                                if (ddlGender.Items.FindByValue(gender) != null)
-                                    ddlGender.SelectedValue = gender;
+                if (dt.Rows.Count > 0)
+                {
+                    DataRow r = dt.Rows[0];
+                    string name = r["Username"].ToString();
+                    string email = r["Email"].ToString();
+                    string phone = r["phone"] != DBNull.Value ? r["phone"].ToString() : "";
+                    string address = r["address"] != DBNull.Value ? r["address"].ToString() : "";
+                    string gender = r["gender"] != DBNull.Value ? r["gender"].ToString() : "Male";
+                    string pic = r["profilePic"] != DBNull.Value ? r["profilePic"].ToString() : "";
 
-                                // Update hero card labels
-                                lblDisplayName.Text  = name;
-                                lblDisplayEmail.Text = email;
-                                lblDisplayPhone.Text = phone;
+                    txtFullName.Text = name;
+                    txtEmail.Text = email;
+                    txtPhone.Text = phone;
+                    txtAddress.Text = address;
+                    if (ddlGender.Items.FindByValue(gender) != null) ddlGender.SelectedValue = gender;
 
-                                // Set profile photo
-                                if (!string.IsNullOrEmpty(pic) && File.Exists(Server.MapPath(pic)))
-                                {
-                                    imgAvatar.ImageUrl = ResolveUrl(pic) + "?v=" + DateTime.Now.Ticks;
-                                }
-                                else
-                                {
-                                    imgAvatar.ImageUrl = ResolveUrl("~/images/user-avatar.jpg");
-                                }
+                    lblDisplayName.Text = Server.HtmlEncode(name);
+                    lblDisplayEmail.Text = Server.HtmlEncode(email);
+                    lblDisplayPhone.Text = Server.HtmlEncode(phone);
+                    imgAvatar.ImageUrl = (!string.IsNullOrEmpty(pic) && File.Exists(Server.MapPath(pic)))
+                        ? ResolveUrl(pic) + "?v=" + DateTime.Now.Ticks
+                        : ResolveUrl("~/images/user-avatar.jpg");
 
-                                // Update session
-                                Session["UserName"]   = name;
-                                Session["UserEmail"]  = email;
-                                Session["UserPhone"]  = phone;
-                                Session["UserGender"] = gender;
-                                Session["UserPic"]    = pic;
-                            }
-                            else
-                            {
-                                FillFromSession();
-                                SetDefaultAvatar();
-                            }
-                        }
-                    }
-
-                    // Load user's real stats from database tables
-                    try
-                    {
-                        // Load saved PGs count and actual PG names
-                        using (SqlCommand cmdSaved = new SqlCommand(@"
-                            SELECT ISNULL(p.Pgname, 'PG') 
-                            FROM savedPGS s 
-                            INNER JOIN Pgs p ON p.PgId = s.PgId 
-                            WHERE s.userId = @id 
-                            ORDER BY s.SavedDate DESC", con))
-                        {
-                            cmdSaved.Parameters.AddWithValue("@id", userId);
-                            System.Collections.Generic.List<string> names = new System.Collections.Generic.List<string>();
-                            using (SqlDataReader rdr = cmdSaved.ExecuteReader())
-                            {
-                                while (rdr.Read())
-                                {
-                                    names.Add(rdr[0].ToString());
-                                }
-                            }
-                            lblSavedCount.Text = names.Count.ToString();
-                            if (names.Count > 0)
-                            {
-                                if (names.Count <= 2)
-                                    lblSavedNames.Text = string.Join(", ", names);
-                                else
-                                    lblSavedNames.Text = names[0] + ", " + names[1] + " +" + (names.Count - 2) + " more";
-                            }
-                            else
-                            {
-                                lblSavedNames.Text = "No saved PGs yet";
-                            }
-                        }
-
-                        using (SqlCommand cmdBook = new SqlCommand("SELECT COUNT(*) FROM booking WHERE UserId = @id", con))
-                        {
-                            cmdBook.Parameters.AddWithValue("@id", userId);
-                            object res = cmdBook.ExecuteScalar();
-                            lblBookingsCount.Text = res != null ? res.ToString() : "0";
-                        }
-
-                        using (SqlCommand cmdRev = new SqlCommand("SELECT COUNT(*) FROM reviews WHERE UserId = @id", con))
-                        {
-                            cmdRev.Parameters.AddWithValue("@id", userId);
-                            object res = cmdRev.ExecuteScalar();
-                            lblReviewsCount.Text = res != null ? res.ToString() : "0";
-                        }
-                    }
-                    catch { }
+                    Session["UserName"] = name;
+                    Session["UserEmail"] = email;
+                    Session["UserPhone"] = phone;
+                    Session["UserAddress"] = address;
+                    Session["UserGender"] = gender;
+                    Session["UserPic"] = pic;
+                }
+                else
+                {
+                    FillFromSession();
+                    imgAvatar.ImageUrl = ResolveUrl("~/images/user-avatar.jpg");
                 }
             }
             catch
             {
                 FillFromSession();
-                SetDefaultAvatar();
+                imgAvatar.ImageUrl = ResolveUrl("~/images/user-avatar.jpg");
             }
         }
 
-        // Set the default avatar image
-        private void SetDefaultAvatar()
-        {
-            imgAvatar.ImageUrl = ResolveUrl("~/images/user-avatar.jpg");
-        }
-
-        // Fill form from Session (backup)
         private void FillFromSession()
         {
-            txtFullName.Text = Session["UserName"]  != null ? Session["UserName"].ToString()  : "";
-            txtEmail.Text    = Session["UserEmail"] != null ? Session["UserEmail"].ToString() : "";
-            txtPhone.Text    = Session["UserPhone"] != null ? Session["UserPhone"].ToString() : "";
-            string gender    = Session["UserGender"] != null ? Session["UserGender"].ToString() : "Male";
-
-            if (ddlGender.Items.FindByValue(gender) != null)
-                ddlGender.SelectedValue = gender;
-
-            lblDisplayName.Text  = txtFullName.Text;
-            lblDisplayEmail.Text = txtEmail.Text;
-            lblDisplayPhone.Text = txtPhone.Text;
+            txtFullName.Text = Session["UserName"] != null ? Session["UserName"].ToString() : "";
+            txtEmail.Text = Session["UserEmail"] != null ? Session["UserEmail"].ToString() : "";
+            txtPhone.Text = Session["UserPhone"] != null ? Session["UserPhone"].ToString() : "";
+            txtAddress.Text = Session["UserAddress"] != null ? Session["UserAddress"].ToString() : "";
+            string gender = Session["UserGender"] != null ? Session["UserGender"].ToString() : "Male";
+            if (ddlGender.Items.FindByValue(gender) != null) ddlGender.SelectedValue = gender;
+            lblDisplayName.Text = Server.HtmlEncode(txtFullName.Text);
+            lblDisplayEmail.Text = Server.HtmlEncode(txtEmail.Text);
+            lblDisplayPhone.Text = Server.HtmlEncode(txtPhone.Text);
         }
 
-        // ============================================================
-        // btnUploadPhoto_Click: saves the selected photo permanently
-        // ============================================================
         protected void btnUploadPhoto_Click(object sender, EventArgs e)
         {
-            // Check that a file was actually selected
             if (!fuPhoto.HasFile)
             {
                 ShowInfoMessage("Please select a photo first.", "alert-box alert-danger");
                 return;
             }
-
-            // Only allow image file types
             string fileExt = Path.GetExtension(fuPhoto.FileName).ToLower();
             if (fileExt != ".jpg" && fileExt != ".jpeg" && fileExt != ".png" && fileExt != ".gif")
             {
                 ShowInfoMessage("Only jpg, png, or gif images are allowed.", "alert-box alert-danger");
                 return;
             }
-
-            // File must be less than 2MB (2 * 1024 * 1024 bytes)
             if (fuPhoto.FileBytes.Length > 2 * 1024 * 1024)
             {
                 ShowInfoMessage("Photo must be smaller than 2 MB.", "alert-box alert-danger");
                 return;
             }
 
-            int userId = GetCurrentUserId();
+            int userId = DbHelper.ResolveUserId(Session);
             if (userId == 0)
             {
                 ShowInfoMessage("Session expired. Please log in again.", "alert-box alert-danger");
@@ -280,48 +142,22 @@ namespace pg_findar.Pages
 
             try
             {
-                // Step 1: Create a unique filename so photos don't overwrite each other
-                // Example: profile_5_20261121143022.jpg
-                string newFileName = "profile_" + userId + "_" + DateTime.Now.ToString("yyyyMMddHHmmss") + fileExt;
+                string fileName = "profile_" + userId + "_" + DateTime.Now.ToString("yyyyMMddHHmmss") + fileExt;
+                string folder = Server.MapPath("~/images/profile/");
+                if (!Directory.Exists(folder)) Directory.CreateDirectory(folder);
 
-                // Step 2: Build the full path where we will save the file on the server
-                string saveFolderPath = Server.MapPath("~/images/profile/");
-                string fullSavePath   = saveFolderPath + newFileName;
-
-                // Create the folder if it does not exist yet
-                if (!Directory.Exists(saveFolderPath))
-                    Directory.CreateDirectory(saveFolderPath);
-
-                // Step 3: Delete old photo file from server (to save disk space)
                 string oldPic = Session["UserPic"] != null ? Session["UserPic"].ToString() : "";
-                if (!string.IsNullOrEmpty(oldPic))
-                {
-                    string oldFullPath = Server.MapPath(oldPic);
-                    if (File.Exists(oldFullPath))
-                        File.Delete(oldFullPath);
-                }
+                if (!string.IsNullOrEmpty(oldPic) && File.Exists(Server.MapPath(oldPic)))
+                    File.Delete(Server.MapPath(oldPic));
 
-                // Step 4: Save the new photo file to the server
-                fuPhoto.SaveAs(fullSavePath);
+                fuPhoto.SaveAs(Path.Combine(folder, fileName));
+                string relativeUrl = "~/images/profile/" + fileName;
 
-                // Step 5: Build the relative URL to store in the database
-                // Example: ~/images/profile/profile_5_20261121143022.jpg
-                string relativeUrl = "~/images/profile/" + newFileName;
+                DbHelper.Execute("UPDATE Users SET profilePic = @pic WHERE UserID = @id",
+                    DbHelper.Param("@pic", relativeUrl),
+                    DbHelper.Param("@id", userId));
 
-                // Step 6: Update profilePic column in Users table in database
-                SqlConnection con = new SqlConnection(connStr);
-                con.Open();
-                string sql = "UPDATE Users SET profilePic = @pic WHERE UserID = @id";
-                SqlCommand cmd = new SqlCommand(sql, con);
-                cmd.Parameters.AddWithValue("@pic", relativeUrl);
-                cmd.Parameters.AddWithValue("@id",  userId);
-                cmd.ExecuteNonQuery();
-                con.Close();
-
-                // Step 7: Update session so other pages also know the new photo
                 Session["UserPic"] = relativeUrl;
-
-                // Step 8: Update the avatar image on this page immediately (with cache buster)
                 imgAvatar.ImageUrl = ResolveUrl(relativeUrl) + "?v=" + DateTime.Now.Ticks;
 
                 ShowInfoMessage("✓ Profile photo updated successfully!", "alert-box alert-success");
@@ -333,14 +169,12 @@ namespace pg_findar.Pages
             }
         }
 
-        // ============================================================
-        // btnUpdateInfo_Click: saves Name, Phone, Gender to database
-        // ============================================================
         protected void btnUpdateInfo_Click(object sender, EventArgs e)
         {
-            string name   = txtFullName.Text.Trim();
-            string phone  = txtPhone.Text.Trim();
+            string name = txtFullName.Text.Trim();
+            string phone = txtPhone.Text.Trim();
             string gender = ddlGender.SelectedValue;
+            string address = txtAddress.Text.Trim();
 
             if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(phone))
             {
@@ -348,29 +182,24 @@ namespace pg_findar.Pages
                 return;
             }
 
-            int userId = GetCurrentUserId();
-
             try
             {
-                SqlConnection con = new SqlConnection(connStr);
-                con.Open();
-                string sql = "UPDATE Users SET Username = @name, phone = @phone, gender = @gender WHERE UserID = @id";
-                SqlCommand cmd = new SqlCommand(sql, con);
-                cmd.Parameters.AddWithValue("@name",   name);
-                cmd.Parameters.AddWithValue("@phone",  phone);
-                cmd.Parameters.AddWithValue("@gender", gender);
-                cmd.Parameters.AddWithValue("@id",     userId);
-                int rowsChanged = cmd.ExecuteNonQuery();
-                con.Close();
+                int rows = DbHelper.Execute(
+                    "UPDATE Users SET Username = @name, phone = @phone, gender = @gender, address = @address WHERE UserID = @id",
+                    DbHelper.Param("@name", name),
+                    DbHelper.Param("@phone", phone),
+                    DbHelper.Param("@gender", gender),
+                    DbHelper.Param("@address", address),
+                    DbHelper.Param("@id", DbHelper.ResolveUserId(Session)));
 
-                if (rowsChanged > 0)
+                if (rows > 0)
                 {
-                    Session["UserName"]   = name;
-                    Session["UserPhone"]  = phone;
+                    Session["UserName"] = name;
+                    Session["UserPhone"] = phone;
                     Session["UserGender"] = gender;
-
-                    lblDisplayName.Text  = name;
-                    lblDisplayPhone.Text = phone;
+                    Session["UserAddress"] = address;
+                    lblDisplayName.Text = Server.HtmlEncode(name);
+                    lblDisplayPhone.Text = Server.HtmlEncode(phone);
 
                     ShowInfoMessage("✓ Profile updated successfully!", "alert-box alert-success");
                     UiHelper.ShowToast(this, "Profile Updated", "Your information has been saved.", "success");
@@ -386,13 +215,10 @@ namespace pg_findar.Pages
             }
         }
 
-        // ============================================================
-        // btnUpdatePassword_Click: verifies old password then saves new
-        // ============================================================
         protected void btnUpdatePassword_Click(object sender, EventArgs e)
         {
             string currentPass = txtCurrentPassword.Text.Trim();
-            string newPass     = txtNewPassword.Text.Trim();
+            string newPass = txtNewPassword.Text.Trim();
             string confirmPass = txtConfirmPassword.Text.Trim();
 
             if (string.IsNullOrEmpty(currentPass) || string.IsNullOrEmpty(newPass) || string.IsNullOrEmpty(confirmPass))
@@ -416,38 +242,24 @@ namespace pg_findar.Pages
                 return;
             }
 
-            int userId = GetCurrentUserId();
-
+            int userId = DbHelper.ResolveUserId(Session);
             try
             {
-                SqlConnection con = new SqlConnection(connStr);
-                con.Open();
-
-                // Check current password is correct
-                string checkSql = "SELECT COUNT(*) FROM Users WHERE UserID = @id AND password = @pass";
-                SqlCommand checkCmd = new SqlCommand(checkSql, con);
-                checkCmd.Parameters.AddWithValue("@id",   userId);
-                checkCmd.Parameters.AddWithValue("@pass", currentPass);
-                int count = Convert.ToInt32(checkCmd.ExecuteScalar());
-
-                if (count == 0)
+                string dbPass = DbHelper.ScalarString("SELECT TOP 1 password FROM Users WHERE UserID = @id", DbHelper.Param("@id", userId));
+                bool matches = string.Equals(currentPass, dbPass, StringComparison.Ordinal) || PasswordHelper.Verify(currentPass, dbPass);
+                if (!matches)
                 {
-                    con.Close();
                     ShowPassMessage("Current password is incorrect. Please try again.", "alert-box alert-danger");
                     UiHelper.ShowToast(this, "Wrong Password", "Current password is incorrect.", "error");
                     return;
                 }
 
-                // Save the new password
-                string updateSql = "UPDATE Users SET password = @newpass WHERE UserID = @id";
-                SqlCommand updateCmd = new SqlCommand(updateSql, con);
-                updateCmd.Parameters.AddWithValue("@newpass", newPass);
-                updateCmd.Parameters.AddWithValue("@id",      userId);
-                updateCmd.ExecuteNonQuery();
-                con.Close();
+                DbHelper.Execute("UPDATE Users SET password = @newpass WHERE UserID = @id",
+                    DbHelper.Param("@newpass", PasswordHelper.Hash(newPass)),
+                    DbHelper.Param("@id", userId));
 
                 txtCurrentPassword.Text = string.Empty;
-                txtNewPassword.Text     = string.Empty;
+                txtNewPassword.Text = string.Empty;
                 txtConfirmPassword.Text = string.Empty;
 
                 ShowPassMessage("✓ Password changed successfully!", "alert-box alert-success");
@@ -459,21 +271,18 @@ namespace pg_findar.Pages
             }
         }
 
-        // ============================================================
-        // Helper methods — show messages neatly
-        // ============================================================
         private void ShowInfoMessage(string message, string cssClass)
         {
-            lblInfoMsg.Text     = message;
+            lblInfoMsg.Text = message;
             lblInfoMsg.CssClass = cssClass;
-            lblInfoMsg.Visible  = true;
+            lblInfoMsg.Visible = true;
         }
 
         private void ShowPassMessage(string message, string cssClass)
         {
-            lblPassMsg.Text     = message;
+            lblPassMsg.Text = message;
             lblPassMsg.CssClass = cssClass;
-            lblPassMsg.Visible  = true;
+            lblPassMsg.Visible = true;
         }
     }
 }

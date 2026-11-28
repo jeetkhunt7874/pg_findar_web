@@ -13,6 +13,7 @@ namespace pg_findar.Pages
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvPhone;
         protected global::System.Web.UI.WebControls.RegularExpressionValidator revPhone;
         protected global::System.Web.UI.WebControls.TextBox txtSubject;
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvSubject;
         protected global::System.Web.UI.WebControls.TextBox txtMessage;
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvMessage;
         protected global::System.Web.UI.WebControls.Button btnSubmitContact;

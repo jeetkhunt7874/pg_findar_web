@@ -18,7 +18,7 @@ namespace pg_findar.AdminPages
         protected global::System.Web.UI.WebControls.Label lblRevenueGrowth;
         protected global::System.Web.UI.WebControls.Literal litRevenue;
         protected global::System.Web.UI.WebControls.Repeater rptRecent;
-        protected global::System.Web.UI.WebControls.Panel pnlEmpty;
+        protected global::System.Web.UI.WebControls.PlaceHolder pnlEmpty;
         protected global::System.Web.UI.WebControls.LinkButton btnReports;
     }
 }

@@ -1,6 +1,7 @@
 <%@ Page Title="Settings - PG Finder" Language="C#" MasterPageFile="~/MasterPages/User.Master" AutoEventWireup="true" CodeBehind="Settings.aspx.cs" Inherits="pg_findar.Pages.Settings" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
+    <link rel="stylesheet" href="<%= ResolveUrl("~/css/settings.css?v=2") %>" />
     <script type="text/javascript">
         // -------------------------------------------------------------
         // Theme Toggle: switches between .light-theme and .dark-theme
@@ -77,13 +78,13 @@
             }
         }
 
-        function confirmDeleteAction() {
+        function confirmDeleteAction(btn) {
             var chk = document.getElementById("chkConfirmDelete");
             if (!chk || !chk.checked) {
                 alert("Please check the confirmation box before deleting your account.");
                 return false;
             }
-            return confirm("WARNING: Are you sure you want to permanently delete your account? All your bookings, reviews, and saved PGs will be deleted permanently. This action cannot be undone!");
+            return confirmUserAction(btn, "WARNING: Are you sure you want to permanently delete your account? All your bookings, reviews, and saved PGs will be deleted permanently. This action cannot be undone!", "Yes, Delete Account");
         }
     </script>
 </asp:Content>
@@ -116,7 +117,7 @@
             </div>
 
             <div class="settings-toggle-row" style="margin-top: 30px;">
-                <span style="font-size: 13px; color: #475569; font-weight: 500;">Appearance</span>
+                <span class="settings-appearance-label">Appearance</span>
                 <div class="switch-wrapper">
                     <label class="switch-label">
                         <input type="checkbox" id="chkDarkMode" onchange="toggleDarkMode(this);" />
@@ -125,7 +126,7 @@
                             <i class="bi bi-sun-fill" style="margin-right: 2px;"></i>
                         </span>
                     </label>
-                    <span id="lblDarkStatus" class="switch-status-text" style="color: #64748b;">Disabled</span>
+                    <span id="lblDarkStatus" class="switch-status-text">Disabled</span>
                 </div>
             </div>
         </div>
@@ -137,7 +138,7 @@
                     <div class="settings-icon-box settings-icon-danger">
                         <i class="bi bi-trash3-fill"></i>
                     </div>
-                    <h3 class="settings-card-title" style="color: #991b1b;">Account Deletion</h3>
+                    <h3 class="settings-card-title">Account Deletion</h3>
                 </div>
 
                 <h4 class="danger-warning-title">Delete Account</h4>
@@ -154,7 +155,7 @@
                     </span>
                 </label>
 
-                <asp:Button ID="btnDeleteAccount" runat="server" Text="Delete Account" CssClass="btn-delete-account" OnClick="btnDeleteAccount_Click" OnClientClick="return confirmDeleteAction();" />
+                <asp:Button ID="btnDeleteAccount" runat="server" Text="Delete Account" CssClass="btn-delete-account" OnClick="btnDeleteAccount_Click" OnClientClick="return confirmDeleteAction(this);" />
             </div>
         </div>
 

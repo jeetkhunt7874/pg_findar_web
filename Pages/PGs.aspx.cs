@@ -1,23 +1,16 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Data.SqlClient;
-using System.IO;
-using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using pg_findar.Data;
-using pg_findar.Entities;
 using pg_findar.Helpers;
-using pg_findar.Repositories;
 
 namespace pg_findar.Pages
 {
-    public partial class PGs : System.Web.UI.Page
+    public partial class PGs : Page
     {
-        public DataTable PGsTable = new DataTable();
-        private readonly PropertyRepository _properties = new PropertyRepository();
         private const int PageSize = 6;
 
         public class PGDisplayItem
@@ -26,11 +19,12 @@ namespace pg_findar.Pages
             public string Name { get; set; }
             public string Location { get; set; }
             public decimal Rent { get; set; }
+            public decimal RatingValue { get; set; }
             public string Rating { get; set; }
             public string ImageUrl { get; set; }
-            public bool HasImage { get; set; }
             public string PropertyType { get; set; }
             public string Gender { get; set; }
+            public bool FoodIncluded { get; set; }
             public bool IsSaved { get; set; }
         }
 
@@ -52,56 +46,92 @@ namespace pg_findar.Pages
             set { ViewState["TotalPages"] = value; }
         }
 
+        protected bool OnlyUnisex
+        {
+            get { return ViewState["OnlyUnisex"] != null && (bool)ViewState["OnlyUnisex"]; }
+            set { ViewState["OnlyUnisex"] = value; }
+        }
+
+        protected bool IsUserLoggedIn
+        {
+            get { return Session["IsLoggedIn"] != null && (bool)Session["IsLoggedIn"]; }
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!IsPostBack)
+            DbInitializer.EnsureReady();
+            pnlFilters.Visible = IsUserLoggedIn;
+            if (IsPostBack) return;
+
+            LoadLocations();
+            ApplyQueryFilters();
+            LoadPGs();
+        }
+
+        private void LoadLocations()
+        {
+            ddlFilterLocation.Items.Clear();
+            ddlFilterLocation.Items.Add(new ListItem("All Locations", "All"));
+
+            try
             {
-                string searchLocation = Request.QueryString["location"];
-                if (!string.IsNullOrEmpty(searchLocation))
+                DataTable dt = DbHelper.GetDataTable(
+                    "SELECT DISTINCT LTRIM(RTRIM(City)) AS City FROM pgs " +
+                    "WHERE ISNULL(IsActive, 1) = 1 AND City IS NOT NULL AND LTRIM(RTRIM(City)) <> '' ORDER BY City");
+                foreach (DataRow row in dt.Rows)
                 {
-                    var item = ddlFilterLocation.Items.FindByValue(searchLocation);
-                    if (item != null)
+                    string city = row["City"].ToString();
+                    ddlFilterLocation.Items.Add(new ListItem(city, city));
+                }
+            }
+            catch { }
+        }
+
+        private void ApplyQueryFilters()
+        {
+            string searchLocation = Request.QueryString["location"];
+            if (!string.IsNullOrEmpty(searchLocation))
+            {
+                foreach (ListItem item in ddlFilterLocation.Items)
+                {
+                    if (string.Equals(item.Value, searchLocation.Trim(), StringComparison.OrdinalIgnoreCase))
                     {
                         ddlFilterLocation.ClearSelection();
                         item.Selected = true;
+                        break;
                     }
                 }
+            }
 
-                string qGender = Request.QueryString["gender"];
-                if (!string.IsNullOrEmpty(qGender))
-                {
-                    qGender = qGender.ToLowerInvariant();
-                    if (qGender == "boys" || qGender == "male")
-                    {
-                        chkGenderBoys.Checked = true;
-                        chkGenderGirls.Checked = false;
-                        chkGenderAll.Checked = false;
-                    }
-                    else if (qGender == "girls" || qGender == "female")
-                    {
-                        chkGenderGirls.Checked = true;
-                        chkGenderBoys.Checked = false;
-                        chkGenderAll.Checked = false;
-                    }
-                    else
-                    {
-                        chkGenderAll.Checked = true;
-                        chkGenderBoys.Checked = false;
-                        chkGenderGirls.Checked = false;
-                    }
-                }
+            string qGender = (Request.QueryString["gender"] ?? "").Trim().ToLowerInvariant();
+            OnlyUnisex = false;
+            if (qGender == "boys" || qGender == "male")
+            {
+                chkGenderBoys.Checked = true;
+                chkGenderGirls.Checked = false;
+                chkGenderAll.Checked = false;
+            }
+            else if (qGender == "girls" || qGender == "female")
+            {
+                chkGenderGirls.Checked = true;
+                chkGenderBoys.Checked = false;
+                chkGenderAll.Checked = false;
+            }
+            else if (qGender == "unisex" || qGender == "co-ed")
+            {
+                OnlyUnisex = true;
+                chkGenderAll.Checked = true;
+                chkGenderBoys.Checked = false;
+                chkGenderGirls.Checked = false;
+            }
 
-                string qType = Request.QueryString["type"];
-                if (!string.IsNullOrEmpty(qType))
-                {
-                    qType = qType.ToLowerInvariant();
-                    chkTypePG.Checked = qType.Contains("pg");
-                    chkTypeHostel.Checked = qType.Contains("hostel");
-                    chkTypeRoom.Checked = qType.Contains("room");
-                    chkTypeApartment.Checked = qType.Contains("apartment") || qType.Contains("flat");
-                }
-
-                LoadPGs();
+            string qType = (Request.QueryString["type"] ?? "").ToLowerInvariant();
+            if (!string.IsNullOrEmpty(qType))
+            {
+                chkTypePG.Checked = qType.Contains("pg");
+                chkTypeHostel.Checked = qType.Contains("hostel");
+                chkTypeRoom.Checked = qType.Contains("room");
+                chkTypeApartment.Checked = qType.Contains("apartment") || qType.Contains("flat");
             }
         }
 
@@ -119,13 +149,15 @@ namespace pg_findar.Pages
 
         protected void btnApplyFilters_Click(object sender, EventArgs e)
         {
+            OnlyUnisex = false;
             CurrentPage = 1;
             LoadPGs();
         }
 
         protected void btnClearAll_Click(object sender, EventArgs e)
         {
-            ddlFilterLocation.SelectedIndex = 0; // All Locations
+            OnlyUnisex = false;
+            if (ddlFilterLocation.Items.Count > 0) ddlFilterLocation.SelectedIndex = 0;
             hfMaxPrice.Value = "15000";
             chkGenderAll.Checked = true;
             chkGenderBoys.Checked = false;
@@ -135,7 +167,7 @@ namespace pg_findar.Pages
             chkTypeRoom.Checked = true;
             chkTypeApartment.Checked = true;
             chkFood.Checked = false;
-            ddlSort.SelectedIndex = 0;
+            if (ddlSort.Items.Count > 0) ddlSort.SelectedIndex = 0;
             CurrentPage = 1;
             LoadPGs();
         }
@@ -144,129 +176,56 @@ namespace pg_findar.Pages
         {
             if (e.CommandName == "GoPage")
             {
-                CurrentPage = Convert.ToInt32(e.CommandArgument);
-                LoadPGs();
+                int pageNum;
+                if (int.TryParse(Convert.ToString(e.CommandArgument), out pageNum))
+                {
+                    CurrentPage = pageNum;
+                    LoadPGs();
+                }
             }
         }
 
-        // Helper to get current UserID from Session (with DB lookup fallback)
-        private int GetCurrentUserId()
-        {
-            int userId = 0;
-            if (Session["UserID"] != null)
-            {
-                int.TryParse(Session["UserID"].ToString(), out userId);
-            }
-            if (userId == 0 && Session["UserEmail"] != null)
-            {
-                try
-                {
-                    string connStr = System.Configuration.ConfigurationManager.ConnectionStrings["PgFindarDB"].ConnectionString;
-                    using (SqlConnection con = new SqlConnection(connStr))
-                    {
-                        con.Open();
-                        using (SqlCommand cmd = new SqlCommand("SELECT TOP 1 UserID FROM Users WHERE Email = @em", con))
-                        {
-                            cmd.Parameters.AddWithValue("@em", Session["UserEmail"].ToString());
-                            object val = cmd.ExecuteScalar();
-                            if (val != null && val != DBNull.Value)
-                            {
-                                userId = Convert.ToInt32(val);
-                                Session["UserID"] = userId;
-                            }
-                        }
-                    }
-                }
-                catch { }
-            }
-            if (userId == 0)
-            {
-                try
-                {
-                    string connStr = System.Configuration.ConfigurationManager.ConnectionStrings["PgFindarDB"].ConnectionString;
-                    using (SqlConnection con = new SqlConnection(connStr))
-                    {
-                        con.Open();
-                        using (SqlCommand cmd = new SqlCommand("SELECT TOP 1 UserID FROM Users ORDER BY UserID ASC", con))
-                        {
-                            object val = cmd.ExecuteScalar();
-                            if (val != null && val != DBNull.Value)
-                            {
-                                userId = Convert.ToInt32(val);
-                                Session["UserID"] = userId;
-                            }
-                        }
-                    }
-                }
-                catch { }
-            }
-            if (userId == 0)
-            {
-                userId = 1;
-                Session["UserID"] = userId;
-            }
-            return userId;
-        }
-
-        // ============================================================
-        // rptPGs_ItemCommand: handles like/wishlist heart button clicks
-        // ============================================================
         protected void rptPGs_ItemCommand(object source, RepeaterCommandEventArgs e)
         {
-            if (e.CommandName == "ToggleLike")
+            if (e.CommandName != "ToggleLike") return;
+
+            if (!IsUserLoggedIn)
             {
-                int userId = GetCurrentUserId();
-                int pgId = Convert.ToInt32(e.CommandArgument);
-
-                string connStr = System.Configuration.ConfigurationManager.ConnectionStrings["PgFindarDB"].ConnectionString;
-                try
-                {
-                    using (SqlConnection con = new SqlConnection(connStr))
-                    {
-                        con.Open();
-                        // 1. Check if this PG is already in SavedPGs table
-                        string checkSql = "SELECT COUNT(*) FROM SavedPGs WHERE UserId = @u AND PGId = @p";
-                        using (SqlCommand checkCmd = new SqlCommand(checkSql, con))
-                        {
-                            checkCmd.Parameters.AddWithValue("@u", userId);
-                            checkCmd.Parameters.AddWithValue("@p", pgId);
-                            int count = Convert.ToInt32(checkCmd.ExecuteScalar());
-
-                            if (count > 0)
-                            {
-                                // Remove from SavedPGs
-                                string delSql = "DELETE FROM SavedPGs WHERE UserId = @u AND PGId = @p";
-                                using (SqlCommand delCmd = new SqlCommand(delSql, con))
-                                {
-                                    delCmd.Parameters.AddWithValue("@u", userId);
-                                    delCmd.Parameters.AddWithValue("@p", pgId);
-                                    delCmd.ExecuteNonQuery();
-                                }
-                                UiHelper.ShowToast(this, "Removed from Favorites", "PG removed from your favorites.", "info");
-                            }
-                            else
-                            {
-                                // Insert into SavedPGs
-                                string insSql = "INSERT INTO SavedPGs (UserId, PGId, SavedDate) VALUES (@u, @p, GETDATE())";
-                                using (SqlCommand insCmd = new SqlCommand(insSql, con))
-                                {
-                                    insCmd.Parameters.AddWithValue("@u", userId);
-                                    insCmd.Parameters.AddWithValue("@p", pgId);
-                                    insCmd.ExecuteNonQuery();
-                                }
-                                UiHelper.ShowToast(this, "Saved to Favorites!", "PG added to your favorites successfully!", "success");
-                            }
-                        }
-                    }
-                }
-                catch (Exception ex)
-                {
-                    UiHelper.ShowToast(this, "Error", "Error updating favorites: " + ex.Message, "error");
-                }
-
-                // Refresh the list to reflect the updated heart icon
-                LoadPGs();
+                Response.Redirect("~/Pages/Login.aspx?ReturnUrl=" + HttpUtility.UrlEncode(Request.RawUrl));
+                return;
             }
+
+            int userId = DbHelper.ResolveUserId(Session);
+            int pgId;
+            if (!int.TryParse(Convert.ToString(e.CommandArgument), out pgId)) return;
+
+            try
+            {
+                int count = DbHelper.ScalarInt(
+                    "SELECT COUNT(*) FROM SavedPGs WHERE UserId = @u AND PGId = @p",
+                    DbHelper.Param("@u", userId), DbHelper.Param("@p", pgId));
+
+                if (count > 0)
+                {
+                    DbHelper.Execute(
+                        "DELETE FROM SavedPGs WHERE UserId = @u AND PGId = @p",
+                        DbHelper.Param("@u", userId), DbHelper.Param("@p", pgId));
+                    UiHelper.ShowToast(this, "Removed from Favorites", "PG removed from your favorites.", "info");
+                }
+                else
+                {
+                    DbHelper.Execute(
+                        "INSERT INTO SavedPGs (UserId, PGId, SavedDate) VALUES (@u, @p, GETDATE())",
+                        DbHelper.Param("@u", userId), DbHelper.Param("@p", pgId));
+                    UiHelper.ShowToast(this, "Saved to Favorites!", "PG added to your favorites successfully!", "success");
+                }
+            }
+            catch (Exception ex)
+            {
+                UiHelper.ShowToast(this, "Error", "Error updating favorites: " + ex.Message, "error");
+            }
+
+            LoadPGs();
         }
 
         protected void btnPrevPage_Click(object sender, EventArgs e)
@@ -287,9 +246,6 @@ namespace pg_findar.Pages
             }
         }
 
-        // ============================================================
-        // LoadPGs: reads all active PGs directly from database using ADO.NET
-        // ============================================================
         private void LoadPGs()
         {
             try
@@ -299,78 +255,33 @@ namespace pg_findar.Pages
                 string loc = ddlFilterLocation != null ? ddlFilterLocation.SelectedValue : "All";
                 decimal maxBudget = 15000m;
                 if (hfMaxPrice != null && !string.IsNullOrEmpty(hfMaxPrice.Value))
-                {
                     decimal.TryParse(hfMaxPrice.Value, out maxBudget);
-                }
                 if (maxBudget <= 0) maxBudget = 15000m;
 
                 bool filterBoys = chkGenderBoys != null && chkGenderBoys.Checked;
                 bool filterGirls = chkGenderGirls != null && chkGenderGirls.Checked;
                 bool filterGenderAll = chkGenderAll == null || chkGenderAll.Checked || (filterBoys && filterGirls) || (!filterBoys && !filterGirls);
-
-                bool typePG = chkTypePG == null || chkTypePG.Checked;
-                bool typeHostel = chkTypeHostel != null && chkTypeHostel.Checked;
-                bool typeRoom = chkTypeRoom != null && chkTypeRoom.Checked;
-                bool typeApt = chkTypeApartment != null && chkTypeApartment.Checked;
-                bool filterAnyType = typePG || typeHostel || typeRoom || typeApt;
-
                 bool requireFood = chkFood != null && chkFood.Checked;
 
-                var list = new List<PGDisplayItem>();
-
-                string connStr = System.Configuration.ConfigurationManager.ConnectionStrings["PgFindarDB"].ConnectionString;
-                DataTable dt = new DataTable();
-
-                using (SqlConnection con = new SqlConnection(connStr))
-                {
-                    con.Open();
-                    // SELECT * safely fetches all columns from pgs without guessing column names
-                    using (SqlDataAdapter da = new SqlDataAdapter("SELECT * FROM pgs", con))
-                    {
-                        da.Fill(dt);
-                    }
-                }
-
-                // Check which columns exist in the database table
+                DataTable dt = DbHelper.GetDataTable("SELECT * FROM pgs");
                 bool hasIsActive = dt.Columns.Contains("IsActive");
-                bool hasGender   = dt.Columns.Contains("GenderAllowed") || dt.Columns.Contains("Gender");
                 string genderCol = dt.Columns.Contains("GenderAllowed") ? "GenderAllowed" : (dt.Columns.Contains("Gender") ? "Gender" : null);
-                bool hasRating   = dt.Columns.Contains("Rating");
-                bool hasFood     = dt.Columns.Contains("FoodIncluded");
-                bool hasCity     = dt.Columns.Contains("City");
-                bool hasAddress  = dt.Columns.Contains("Address");
-                string rentCol   = dt.Columns.Contains("MonthlyRent") ? "MonthlyRent" : (dt.Columns.Contains("Rent") ? "Rent" : null);
-                string nameCol   = dt.Columns.Contains("PGName") ? "PGName" : (dt.Columns.Contains("Name") ? "Name" : null);
+                string rentCol = dt.Columns.Contains("MonthlyRent") ? "MonthlyRent" : (dt.Columns.Contains("Rent") ? "Rent" : null);
+                string nameCol = dt.Columns.Contains("PGName") ? "PGName" : (dt.Columns.Contains("Name") ? "Name" : null);
+                bool hasRating = dt.Columns.Contains("Rating");
+                bool hasFood = dt.Columns.Contains("FoodIncluded");
+                bool hasCity = dt.Columns.Contains("City");
+                bool hasAddress = dt.Columns.Contains("Address");
+                bool hasType = dt.Columns.Contains("PropertyType");
 
-                // Get saved PG IDs for the logged-in user so heart button displays correctly
-                int currentUserId = GetCurrentUserId();
-                var savedPgIds = new HashSet<int>();
-                if (currentUserId > 0)
-                {
-                    try
-                    {
-                        using (SqlConnection conSaved = new SqlConnection(connStr))
-                        {
-                            conSaved.Open();
-                            using (SqlCommand cmdSaved = new SqlCommand("SELECT PGId FROM SavedPGs WHERE UserId = @uid", conSaved))
-                            {
-                                cmdSaved.Parameters.AddWithValue("@uid", currentUserId);
-                                using (SqlDataReader sRdr = cmdSaved.ExecuteReader())
-                                {
-                                    while (sRdr.Read())
-                                    {
-                                        savedPgIds.Add(Convert.ToInt32(sRdr["PGId"]));
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    catch { }
-                }
+                var savedPgIds = IsUserLoggedIn
+                    ? LoadSavedPgIds(DbHelper.ResolveUserId(Session))
+                    : new HashSet<int>();
+                var primaryImages = LoadPrimaryImages();
+                var list = new List<PGDisplayItem>();
 
                 foreach (DataRow row in dt.Rows)
                 {
-                    // Filter inactive if IsActive column exists
                     if (hasIsActive && row["IsActive"] != DBNull.Value)
                     {
                         string actStr = row["IsActive"].ToString();
@@ -383,115 +294,56 @@ namespace pg_findar.Pages
                     string city = (hasCity && row["City"] != DBNull.Value) ? row["City"].ToString() : "Rajkot";
                     string addr = (hasAddress && row["Address"] != DBNull.Value) ? row["Address"].ToString() : "";
                     string fullLocation = string.IsNullOrEmpty(city) ? addr : (city + (string.IsNullOrEmpty(addr) ? "" : ", " + addr));
-
                     decimal rent = (rentCol != null && row[rentCol] != DBNull.Value) ? Convert.ToDecimal(row[rentCol]) : 0m;
                     string gender = (genderCol != null && row[genderCol] != DBNull.Value) ? row[genderCol].ToString() : "All";
+                    string propType = (hasType && row["PropertyType"] != DBNull.Value) ? row["PropertyType"].ToString() : "PG";
                     decimal rating = (hasRating && row["Rating"] != DBNull.Value) ? Convert.ToDecimal(row["Rating"]) : 4.5m;
                     int food = (hasFood && row["FoodIncluded"] != DBNull.Value) ? Convert.ToInt32(row["FoodIncluded"]) : 1;
 
-                    // 1. Location filter (only filter when user selects a specific city other than 'All')
                     if (!string.IsNullOrEmpty(loc) && !string.Equals(loc, "All", StringComparison.OrdinalIgnoreCase))
                     {
-                        bool matchesLoc = fullLocation.IndexOf(loc, StringComparison.OrdinalIgnoreCase) >= 0 ||
-                                          city.IndexOf(loc, StringComparison.OrdinalIgnoreCase) >= 0 ||
-                                          addr.IndexOf(loc, StringComparison.OrdinalIgnoreCase) >= 0;
-                        if (!matchesLoc)
+                        if (fullLocation.IndexOf(loc, StringComparison.OrdinalIgnoreCase) < 0)
                             continue;
                     }
 
-                    // 2. Price / Budget filter
-                    if (maxBudget > 0 && rent > maxBudget)
-                        continue;
+                    if (rent > maxBudget) continue;
 
-                    // 3. Gender filter
-                    if (!filterGenderAll)
+                    if (OnlyUnisex)
                     {
-                        if (filterBoys && string.Equals(gender, "Girls", StringComparison.OrdinalIgnoreCase))
-                            continue;
-                        if (filterGirls && string.Equals(gender, "Boys", StringComparison.OrdinalIgnoreCase))
+                        if (gender.IndexOf("Unisex", StringComparison.OrdinalIgnoreCase) < 0 &&
+                            !string.Equals(gender, "All", StringComparison.OrdinalIgnoreCase))
                             continue;
                     }
+                    else if (!filterGenderAll)
+                    {
+                        if (filterBoys && string.Equals(gender, "Girls", StringComparison.OrdinalIgnoreCase)) continue;
+                        if (filterGirls && string.Equals(gender, "Boys", StringComparison.OrdinalIgnoreCase)) continue;
+                    }
 
-                    // 4. Food filter
-                    if (requireFood && food != 1)
-                        continue;
+                    if (hasType && !MatchesPropertyType(propType)) continue;
+                    if (requireFood && food != 1) continue;
 
-                    // 5. Image resolution
-                    string img = GetPGImage(name);
-
+                    string dbImg = primaryImages.ContainsKey(id) ? primaryImages[id] : null;
                     list.Add(new PGDisplayItem
                     {
                         Id = id,
                         Name = name,
                         Location = fullLocation,
                         Rent = rent,
+                        RatingValue = rating,
                         Rating = rating.ToString("0.0"),
-                        ImageUrl = img,
-                        HasImage = true,
-                        PropertyType = "PG",
+                        ImageUrl = UiHelper.ResolvePGImage(this, name, dbImg),
+                        PropertyType = propType,
                         Gender = gender,
+                        FoodIncluded = food == 1,
                         IsSaved = savedPgIds.Contains(id)
                     });
                 }
 
-                // 6. Sorting
                 string sort = ddlSort != null ? ddlSort.SelectedValue : "popularity";
-                if (string.Equals(sort, "price-low", StringComparison.OrdinalIgnoreCase))
-                {
-                    list = list.OrderBy(x => x.Rent).ToList();
-                }
-                else if (string.Equals(sort, "price-high", StringComparison.OrdinalIgnoreCase))
-                {
-                    list = list.OrderByDescending(x => x.Rent).ToList();
-                }
-                else if (string.Equals(sort, "rating", StringComparison.OrdinalIgnoreCase))
-                {
-                    list = list.OrderByDescending(x => Convert.ToDecimal(x.Rating)).ToList();
-                }
+                SortPGList(list, sort);
 
-                int totalCount = list.Count;
-                TotalPages = (int)Math.Ceiling((double)totalCount / PageSize);
-                if (TotalPages < 1) TotalPages = 1;
-
-                if (CurrentPage > TotalPages) CurrentPage = TotalPages;
-                if (CurrentPage < 1) CurrentPage = 1;
-
-                // Slice items for current page
-                var pagedList = list.Skip((CurrentPage - 1) * PageSize).Take(PageSize).ToList();
-
-                rptPGs.DataSource = pagedList;
-                rptPGs.DataBind();
-
-                litPGCount.Text = totalCount + " PG" + (totalCount == 1 ? "" : "s") + " found";
-                pnlNoPGs.Visible = totalCount == 0;
-                rptPGs.Visible = totalCount > 0;
-
-                // Pagination
-                if (TotalPages > 1)
-                {
-                    pnlPagination.Visible = true;
-                    var pagerItems = new List<PagerItem>();
-                    for (int i = 1; i <= TotalPages; i++)
-                    {
-                        pagerItems.Add(new PagerItem
-                        {
-                            PageNumber = i,
-                            IsActive = (i == CurrentPage)
-                        });
-                    }
-                    rptPager.DataSource = pagerItems;
-                    rptPager.DataBind();
-
-                    btnPrevPage.Enabled = (CurrentPage > 1);
-                    btnPrevPage.CssClass = CurrentPage > 1 ? "page-btn" : "page-btn disabled";
-
-                    btnNextPage.Enabled = (CurrentPage < TotalPages);
-                    btnNextPage.CssClass = CurrentPage < TotalPages ? "page-btn" : "page-btn disabled";
-                }
-                else
-                {
-                    pnlPagination.Visible = false;
-                }
+                BindPagedPGs(list);
             }
             catch (Exception ex)
             {
@@ -505,32 +357,126 @@ namespace pg_findar.Pages
             }
         }
 
-        // ============================================================
-        // Helper: returns the image URL for the PG based on its name
-        // ============================================================
-        public string GetPGImage(object pgNameObj)
+        private static void SortPGList(List<PGDisplayItem> list, string sort)
         {
-            if (pgNameObj == null || pgNameObj == DBNull.Value)
-                return ResolveUrl("~/images/Green Nest PG.png");
+            for (int i = 0; i < list.Count - 1; i++)
+            {
+                for (int j = i + 1; j < list.Count; j++)
+                {
+                    bool swap = false;
+                    if (string.Equals(sort, "price-low", StringComparison.OrdinalIgnoreCase))
+                        swap = list[j].Rent < list[i].Rent;
+                    else if (string.Equals(sort, "price-high", StringComparison.OrdinalIgnoreCase))
+                        swap = list[j].Rent > list[i].Rent;
+                    else if (string.Equals(sort, "rating", StringComparison.OrdinalIgnoreCase))
+                        swap = list[j].RatingValue > list[i].RatingValue;
 
-            string pgName = pgNameObj.ToString().Trim();
-            string png = "~/images/" + pgName + ".png";
-            string jpg = "~/images/" + pgName + ".jpg";
+                    if (swap)
+                    {
+                        PGDisplayItem temp = list[i];
+                        list[i] = list[j];
+                        list[j] = temp;
+                    }
+                }
+            }
+        }
 
+        private bool MatchesPropertyType(string propType)
+        {
+            if (chkTypePG == null && chkTypeHostel == null && chkTypeRoom == null && chkTypeApartment == null)
+                return true;
+            if (chkTypePG.Checked && chkTypeHostel.Checked && chkTypeRoom.Checked && chkTypeApartment.Checked)
+                return true;
+
+            string t = (propType ?? "").ToLowerInvariant();
+            if (chkTypePG.Checked && t.Contains("pg")) return true;
+            if (chkTypeHostel.Checked && t.Contains("hostel")) return true;
+            if (chkTypeRoom.Checked && t.Contains("room")) return true;
+            if (chkTypeApartment.Checked && (t.Contains("apartment") || t.Contains("flat"))) return true;
+            return false;
+        }
+
+        protected string GetCardAmenitiesHtml(object foodObj)
+        {
+            bool foodIncluded = foodObj != null && Convert.ToBoolean(foodObj);
+            if (foodIncluded)
+            {
+                return "<span class=\"amenity-item\"><i class=\"bi bi-wifi\"></i> WiFi</span>" +
+                       "<span class=\"amenity-item\"><i class=\"bi bi-cup-hot\"></i> Food Included</span>" +
+                       "<span class=\"amenity-item\"><i class=\"bi bi-snow\"></i> AC</span>";
+            }
+            return "<span class=\"amenity-item\"><i class=\"bi bi-wifi\"></i> WiFi</span>" +
+                   "<span class=\"amenity-item\"><i class=\"bi bi-snow\"></i> AC</span>" +
+                   "<span class=\"amenity-item\"><i class=\"bi bi-patch-check\"></i> Verified Stay</span>";
+        }
+
+        private static Dictionary<int, string> LoadPrimaryImages()
+        {
+            var map = new Dictionary<int, string>();
             try
             {
-                if (File.Exists(Server.MapPath(png)))
-                    return ResolveUrl(png);
-
-                if (File.Exists(Server.MapPath(jpg)))
-                    return ResolveUrl(jpg);
+                DataTable dt = DbHelper.GetDataTable(
+                    "SELECT PGId, ImageUrl FROM pgimages ORDER BY IsPrimary DESC, ImageId ASC");
+                foreach (DataRow row in dt.Rows)
+                {
+                    int pgId = Convert.ToInt32(row["PGId"]);
+                    string url = row["ImageUrl"] != DBNull.Value ? row["ImageUrl"].ToString() : "";
+                    if (!map.ContainsKey(pgId) && !string.IsNullOrWhiteSpace(url))
+                        map[pgId] = url;
+                }
             }
-            catch
+            catch { }
+            return map;
+        }
+
+        private static HashSet<int> LoadSavedPgIds(int userId)
+        {
+            var ids = new HashSet<int>();
+            if (userId <= 0) return ids;
+            try
             {
-                // Fallback to default image
+                DataTable dt = DbHelper.GetDataTable("SELECT PGId FROM SavedPGs WHERE UserId = @uid", DbHelper.Param("@uid", userId));
+                foreach (DataRow row in dt.Rows)
+                    ids.Add(Convert.ToInt32(row["PGId"]));
             }
+            catch { }
+            return ids;
+        }
 
-            return ResolveUrl("~/images/Green Nest PG.png");
+        private void BindPagedPGs(List<PGDisplayItem> list)
+        {
+            int totalCount = list.Count;
+            TotalPages = Math.Max(1, (int)Math.Ceiling((double)totalCount / PageSize));
+            if (CurrentPage > TotalPages) CurrentPage = TotalPages;
+            if (CurrentPage < 1) CurrentPage = 1;
+
+            int start = (CurrentPage - 1) * PageSize;
+            int count = Math.Min(PageSize, Math.Max(0, totalCount - start));
+            rptPGs.DataSource = list.GetRange(start, count);
+            rptPGs.DataBind();
+
+            string dateNote = "";
+            DateTime moveDate;
+            if (!string.IsNullOrEmpty(Request.QueryString["date"]) && DateTime.TryParse(Request.QueryString["date"], out moveDate))
+                dateNote = " • Move-in: " + moveDate.ToString("dd MMM yyyy");
+
+            litPGCount.Text = totalCount + " PG" + (totalCount == 1 ? "" : "s") + " found" + dateNote;
+            pnlNoPGs.Visible = totalCount == 0;
+            rptPGs.Visible = totalCount > 0;
+
+            pnlPagination.Visible = TotalPages > 1;
+            if (!pnlPagination.Visible) return;
+
+            var pagerItems = new List<PagerItem>();
+            for (int i = 1; i <= TotalPages; i++)
+                pagerItems.Add(new PagerItem { PageNumber = i, IsActive = (i == CurrentPage) });
+
+            rptPager.DataSource = pagerItems;
+            rptPager.DataBind();
+            btnPrevPage.Enabled = CurrentPage > 1;
+            btnPrevPage.CssClass = CurrentPage > 1 ? "page-btn" : "page-btn disabled";
+            btnNextPage.Enabled = CurrentPage < TotalPages;
+            btnNextPage.CssClass = CurrentPage < TotalPages ? "page-btn" : "page-btn disabled";
         }
     }
 }

@@ -24,13 +24,9 @@ namespace pg_findar
         protected global::System.Web.UI.WebControls.DropDownList ddlLocation;
 
         /// <summary>
-        /// ddlMoveInDate control.
+        /// txtMoveInDate control.
         /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlMoveInDate;
+        protected global::System.Web.UI.WebControls.TextBox txtMoveInDate;
 
         /// <summary>
         /// ddlGender control.
@@ -49,14 +45,8 @@ namespace pg_findar
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton btnSearch;
-
-        /// <summary>
-        /// rptPopularPGs control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal litPopularSubtitle;
         protected global::System.Web.UI.WebControls.Repeater rptPopularPGs;
+        protected global::System.Web.UI.WebControls.Repeater rptTestimonials;
     }
 }

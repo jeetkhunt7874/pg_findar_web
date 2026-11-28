@@ -328,66 +328,7 @@
     border-top: 1px solid #f1f5f9;
 }
 
-/* ===== BLOG NEWSLETTER / CTA BANNER ===== */
-.blog-cta-card {
-    margin-top: 60px;
-    background: linear-gradient(135deg, #15382b 0%, #1e523e 100%);
-    border-radius: 18px;
-    padding: 38px 36px;
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 28px;
-    box-shadow: 0 16px 36px rgba(21, 56, 43, 0.2);
-}
-
-.blog-cta-content h3 {
-    font-size: 23px;
-    font-weight: 800;
-    margin-bottom: 6px;
-    color: #ffffff;
-}
-
-.blog-cta-content p {
-    font-size: 14.5px;
-    color: #d1fae5;
-    margin: 0;
-}
-
-.blog-cta-action {
-    display: flex;
-    gap: 10px;
-}
-
-.blog-cta-input {
-    padding: 12px 16px;
-    border-radius: 8px;
-    border: none;
-    font-size: 14px;
-    font-family: inherit;
-    width: 240px;
-    outline: none;
-}
-
-.btn-blog-subscribe {
-    background-color: #ffffff;
-    color: #15382b;
-    border: none;
-    padding: 12px 22px;
-    font-size: 14px;
-    font-weight: 700;
-    border-radius: 8px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all 0.25s ease;
-}
-
-.btn-blog-subscribe:hover {
-    background-color: #e2efe7;
-    transform: translateY(-2px);
-}
-
+/* ===== BLOG CARD FOOTER ===== */
 /* ===== RESPONSIVE BREAKPOINTS ===== */
 @media (max-width: 992px) {
     .featured-post-card {
@@ -509,56 +450,45 @@ html.dark-theme .blog-section-header h2 {
     color: #e6f7f4 !important;
 }
 
+html.dark-theme .featured-excerpt,
+html.dark-theme .blog-card-excerpt,
 html.dark-theme .featured-desc,
 html.dark-theme .blog-card-desc,
 html.dark-theme .blog-section-header p {
     color: #9ec7c1 !important;
 }
 
+html.dark-theme .author-name,
 html.dark-theme .author-details h4 {
     color: #e6f7f4 !important;
 }
 
+html.dark-theme .post-date,
 html.dark-theme .author-details span,
 html.dark-theme .post-meta-top span,
 html.dark-theme .blog-card-meta span {
     color: #7ba8a1 !important;
 }
 
+html.dark-theme .post-tag {
+    background-color: #051311 !important;
+    color: #2dd4bf !important;
+    border: 1px solid #184740 !important;
+}
+
+html.dark-theme .post-author-row,
+html.dark-theme .blog-card-footer {
+    border-top-color: #184740 !important;
+}
+
+html.dark-theme .btn-read-post,
 html.dark-theme .btn-read-article,
 html.dark-theme .btn-read-more {
     color: #2dd4bf !important;
 }
 
+html.dark-theme .btn-read-post:hover,
 html.dark-theme .btn-read-article:hover,
 html.dark-theme .btn-read-more:hover {
     color: #5eead4 !important;
-}
-
-html.dark-theme .blog-newsletter-card {
-    background: linear-gradient(135deg, #0d2824 0%, #123833 100%) !important;
-    border: 1.5px solid #184740 !important;
-}
-
-html.dark-theme .newsletter-content h3 {
-    color: #e6f7f4 !important;
-}
-
-html.dark-theme .newsletter-content p {
-    color: #9ec7c1 !important;
-}
-
-html.dark-theme .newsletter-input-wrap input {
-    background-color: #051311 !important;
-    border: 1.5px solid #184740 !important;
-    color: #e6f7f4 !important;
-}
-
-html.dark-theme .btn-blog-subscribe {
-    background-color: #164e4b !important;
-    color: #ffffff !important;
-}
-
-html.dark-theme .btn-blog-subscribe:hover {
-    background-color: #1d6460 !important;
 }

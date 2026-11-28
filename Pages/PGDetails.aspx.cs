@@ -1,283 +1,244 @@
 using System;
-using System.Data.SqlClient;
+using System.Collections.Generic;
+using System.Data;
 using System.Web;
 using System.Web.UI;
 using pg_findar.Data;
-using pg_findar.Models;
 using pg_findar.Helpers;
-using DbHelper = pg_findar.Data.DbHelper;
 
 namespace pg_findar.Pages
 {
-    public partial class PGDetails : System.Web.UI.Page
+    public partial class PGDetails : Page
     {
         public string PGName = "Green Nest PG";
         public string PGLocation = "Rajkot, Gujarat";
         public string PGRent = "₹6,500";
-        public string PGDescription = "Green Nest PG offers you a comfortable and peaceful living...";
+        public string PGDescription = "";
         public string PGContact = "+91 9876543210";
         public string PGRating = "4.5";
         public string PGImage = "";
         public bool HasPGImage = false;
+        public int ReviewTotal = 0;
+        public bool FoodIncluded = true;
+        public string BookNowUrl = "Booking.aspx?id=1";
 
-        private string connStr = System.Configuration.ConfigurationManager.ConnectionStrings["PgFindarDB"].ConnectionString;
+        public class AmenityItem
+        {
+            public string Name { get; set; }
+            public string IconClass { get; set; }
+        }
+
+        public class ReviewViewItem
+        {
+            public string ReviewerName { get; set; }
+            public string Initials { get; set; }
+            public string AvatarCss { get; set; }
+            public string DateText { get; set; }
+            public string StarsHtml { get; set; }
+            public string Comment { get; set; }
+        }
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            // If user is not logged in, redirect to login page
+            DbInitializer.EnsureReady();
             if (Session["IsLoggedIn"] == null || !(bool)Session["IsLoggedIn"])
             {
-                string targetUrl = Request.RawUrl;
-                Response.Redirect("~/Pages/Login.aspx?ReturnUrl=" + HttpUtility.UrlEncode(targetUrl));
+                Response.Redirect("~/Pages/Login.aspx?ReturnUrl=" + HttpUtility.UrlEncode(Request.RawUrl));
                 return;
             }
 
-            // Always load PG data so variables (PGName, PGRent, PGImage) never get cleared on postback
-            LoadPGData();
+            int pgId = ResolvePGId();
+            string date = Request.QueryString["date"];
+            BookNowUrl = "Booking.aspx?id=" + pgId + (!string.IsNullOrEmpty(date) ? "&date=" + HttpUtility.UrlEncode(date) : "");
 
-            // On first page load, check whether this PG is already in user's wishlist
+            LoadPGData(pgId);
+            LoadAmenities();
+            LoadPGReviews(pgId);
+
             if (!IsPostBack)
-            {
-                CheckWishlistStatus();
-            }
+                CheckWishlistStatus(pgId);
         }
 
-        // Helper to get current PG ID from QueryString (or first available PG from database)
-        private int GetCurrentPGId()
+        private int ResolvePGId()
         {
-            int pgId = 0;
-            if (!string.IsNullOrEmpty(Request.QueryString["id"]))
-            {
-                int.TryParse(Request.QueryString["id"], out pgId);
-            }
-
-            if (pgId <= 0)
-            {
-                try
-                {
-                    using (SqlConnection con = new SqlConnection(connStr))
-                    {
-                        con.Open();
-                        using (SqlCommand cmd = new SqlCommand("SELECT TOP 1 PGId FROM pgs ORDER BY PGId ASC", con))
-                        {
-                            object val = cmd.ExecuteScalar();
-                            if (val != null && val != DBNull.Value)
-                            {
-                                pgId = Convert.ToInt32(val);
-                            }
-                        }
-                    }
-                }
-                catch { pgId = 1; }
-            }
-
-            return pgId > 0 ? pgId : 1;
-        }
-
-        // Helper to get current User ID from Session (with DB lookup fallback)
-        private int GetCurrentUserId()
-        {
-            int userId = 0;
-            if (Session["UserID"] != null)
-            {
-                int.TryParse(Session["UserID"].ToString(), out userId);
-            }
-            if (userId == 0 && Session["UserEmail"] != null)
-            {
-                try
-                {
-                    using (SqlConnection con = new SqlConnection(connStr))
-                    {
-                        con.Open();
-                        using (SqlCommand cmd = new SqlCommand("SELECT TOP 1 UserID FROM Users WHERE Email = @em", con))
-                        {
-                            cmd.Parameters.AddWithValue("@em", Session["UserEmail"].ToString());
-                            object val = cmd.ExecuteScalar();
-                            if (val != null && val != DBNull.Value)
-                            {
-                                userId = Convert.ToInt32(val);
-                                Session["UserID"] = userId;
-                            }
-                        }
-                    }
-                }
-                catch { }
-            }
-            if (userId == 0)
-            {
-                try
-                {
-                    using (SqlConnection con = new SqlConnection(connStr))
-                    {
-                        con.Open();
-                        using (SqlCommand cmd = new SqlCommand("SELECT TOP 1 UserID FROM Users ORDER BY UserID ASC", con))
-                        {
-                            object val = cmd.ExecuteScalar();
-                            if (val != null && val != DBNull.Value)
-                            {
-                                userId = Convert.ToInt32(val);
-                                Session["UserID"] = userId;
-                            }
-                        }
-                    }
-                }
-                catch { }
-            }
-            return userId > 0 ? userId : 1;
-        }
-
-        // Check if the logged-in user already saved this PG to their wishlist
-        private void CheckWishlistStatus()
-        {
-            int userId = GetCurrentUserId();
-            int pgId = GetCurrentPGId();
-
-            if (userId == 0 || pgId == 0) return;
+            int pgId;
+            if (int.TryParse(Request.QueryString["id"], out pgId) && pgId > 0)
+                return pgId;
 
             try
             {
-                using (SqlConnection con = new SqlConnection(connStr))
-                {
-                    con.Open();
-                    string sql = "SELECT COUNT(*) FROM SavedPGs WHERE UserId = @u AND PGId = @p";
-                    using (SqlCommand cmd = new SqlCommand(sql, con))
-                    {
-                        cmd.Parameters.AddWithValue("@u", userId);
-                        cmd.Parameters.AddWithValue("@p", pgId);
-                        int count = Convert.ToInt32(cmd.ExecuteScalar());
+                int first = DbHelper.ScalarInt("SELECT TOP 1 PGId FROM pgs ORDER BY PGId ASC");
+                return first > 0 ? first : 1;
+            }
+            catch
+            {
+                return 1;
+            }
+        }
 
-                        if (count > 0)
-                        {
-                            btnSaveWishlist.Text = "❤️ Saved in Wishlist";
-                            btnSaveWishlist.CssClass = "btn-contact-owner saved-wishlist";
-                        }
-                        else
-                        {
-                            btnSaveWishlist.Text = "🤍 Save to Wishlist";
-                            btnSaveWishlist.CssClass = "btn-contact-owner";
-                        }
-                    }
+        private void CheckWishlistStatus(int pgId)
+        {
+            int userId = DbHelper.ResolveUserId(Session);
+            if (userId <= 0 || pgId <= 0) return;
+
+            try
+            {
+                int count = DbHelper.ScalarInt(
+                    "SELECT COUNT(*) FROM SavedPGs WHERE UserId = @u AND PGId = @p",
+                    DbHelper.Param("@u", userId), DbHelper.Param("@p", pgId));
+
+                if (count > 0)
+                {
+                    btnSaveWishlist.Text = "Saved in Wishlist";
+                    btnSaveWishlist.CssClass = "btn-contact-owner saved-wishlist";
+                }
+                else
+                {
+                    btnSaveWishlist.Text = "Save to Wishlist";
+                    btnSaveWishlist.CssClass = "btn-contact-owner";
                 }
             }
             catch { }
         }
 
-        private void LoadPGData()
+        private void LoadPGData(int pgId)
         {
-            int pgId = GetCurrentPGId();
-
+            string dbImg = null;
             try
             {
-                using (SqlConnection con = new SqlConnection(connStr))
+                DataTable dt = DbHelper.GetDataTable(
+                    "SELECT TOP 1 p.PGName, p.City, p.Address, p.MonthlyRent, ISNULL(p.FoodIncluded, 1) AS FoodIncluded, p.ContactPhone, p.Description, p.Rating, " +
+                    "(SELECT TOP 1 img.ImageUrl FROM pgimages img WHERE img.PGId = p.PGId ORDER BY img.IsPrimary DESC, img.ImageId ASC) AS ImageUrl " +
+                    "FROM pgs p WHERE p.PGId = @id",
+                    DbHelper.Param("@id", pgId));
+
+                if (dt.Rows.Count > 0)
                 {
-                    con.Open();
-                    // 1. Fetch PG details from pgs table
-                    string query = "SELECT PGName, City, Address, MonthlyRent, ContactPhone, Description, Rating FROM pgs WHERE PGId = @id";
-                    using (SqlCommand cmd = new SqlCommand(query, con))
-                    {
-                        cmd.Parameters.AddWithValue("@id", pgId);
-                        using (SqlDataReader reader = cmd.ExecuteReader())
-                        {
-                            if (reader.Read())
-                            {
-                                PGName = reader["PGName"] != DBNull.Value ? reader["PGName"].ToString() : "Green Nest PG";
-                                string city = reader["City"] != DBNull.Value ? reader["City"].ToString() : "Rajkot";
-                                string address = reader["Address"] != DBNull.Value ? reader["Address"].ToString() : "Gujarat";
-                                PGLocation = city + ", " + address;
-                                PGRent = "₹" + (reader["MonthlyRent"] != DBNull.Value ? Convert.ToDecimal(reader["MonthlyRent"]).ToString("N0") : "6,500");
-                                PGDescription = reader["Description"] != DBNull.Value ? reader["Description"].ToString() : "";
-                                PGContact = reader["ContactPhone"] != DBNull.Value ? reader["ContactPhone"].ToString() : "+91 98765 43210";
-                                PGRating = reader["Rating"] != DBNull.Value ? Convert.ToDecimal(reader["Rating"]).ToString("0.0") : "4.5";
-                            }
-                        }
-                    }
-
-                    // 2. Resolve Image for this PG from images folder
-                    string img = string.Empty;
-                    string pngCandidate = "~/images/" + PGName + ".png";
-                    string jpgCandidate = "~/images/" + PGName + ".jpg";
-                    if (System.IO.File.Exists(Server.MapPath(pngCandidate)))
-                    {
-                        img = pngCandidate;
-                    }
-                    else if (System.IO.File.Exists(Server.MapPath(jpgCandidate)))
-                    {
-                        img = jpgCandidate;
-                    }
-                    else
-                    {
-                        img = "~/images/Green Nest PG.png";
-                    }
-
-                    PGImage = img;
-                    HasPGImage = !string.IsNullOrWhiteSpace(img);
+                    DataRow r = dt.Rows[0];
+                    PGName = r["PGName"] != DBNull.Value ? r["PGName"].ToString() : PGName;
+                    string city = r["City"] != DBNull.Value ? r["City"].ToString() : "Rajkot";
+                    string address = r["Address"] != DBNull.Value ? r["Address"].ToString() : "Gujarat";
+                    PGLocation = string.IsNullOrEmpty(address) ? city : city + ", " + address;
+                    PGRent = "₹" + (r["MonthlyRent"] != DBNull.Value ? Convert.ToDecimal(r["MonthlyRent"]).ToString("N0") : "6,500");
+                    FoodIncluded = r["FoodIncluded"] == DBNull.Value || Convert.ToBoolean(r["FoodIncluded"]);
+                    PGDescription = r["Description"] != DBNull.Value ? r["Description"].ToString() : "";
+                    PGContact = r["ContactPhone"] != DBNull.Value ? r["ContactPhone"].ToString() : PGContact;
+                    PGRating = r["Rating"] != DBNull.Value ? Convert.ToDecimal(r["Rating"]).ToString("0.0") : "4.5";
+                    dbImg = r["ImageUrl"] != DBNull.Value ? r["ImageUrl"].ToString() : null;
+                    Title = PGName + " Details";
                 }
             }
-            catch
-            {
-                PGImage = "~/images/Green Nest PG.png";
-                HasPGImage = true;
-            }
+            catch { }
+
+            PGImage = UiHelper.ResolvePGImage(this, PGName, dbImg);
+            HasPGImage = !string.IsNullOrWhiteSpace(PGImage);
         }
 
-        // ============================================================
-        // btnSaveWishlist_Click: Toggles PG in user's wishlist (SavedPGs table)
-        // If not saved: saves it (INSERT)
-        // If already saved: unsaves it (DELETE)
-        // ============================================================
-        protected void btnSaveWishlist_Click(object sender, EventArgs e)
+        private void LoadAmenities()
         {
-            // 1. Get logged-in user ID (using helper with session & DB fallbacks)
-            int userId = GetCurrentUserId();
-            int pgId = GetCurrentPGId();
+            var items = new List<AmenityItem>();
+            try
+            {
+                DataTable dt = DbHelper.GetDataTable("SELECT AmenityName, IconClass FROM Amenities ORDER BY AmenityId ASC");
+                foreach (DataRow row in dt.Rows)
+                {
+                    string name = row["AmenityName"] != DBNull.Value ? row["AmenityName"].ToString() : "";
+                    if (!FoodIncluded && name.IndexOf("Food", StringComparison.OrdinalIgnoreCase) >= 0)
+                        continue;
 
-            if (userId == 0 || pgId == 0) return;
+                    string icon = row["IconClass"] != DBNull.Value ? row["IconClass"].ToString() : "bi-check-circle";
+                    items.Add(new AmenityItem { Name = name, IconClass = icon });
+                }
+            }
+            catch { }
+
+            rptAmenities.DataSource = items;
+            rptAmenities.DataBind();
+        }
+
+        private void LoadPGReviews(int pgId)
+        {
+            var reviews = new List<ReviewViewItem>();
+            double ratingSum = 0;
 
             try
             {
-                using (SqlConnection con = new SqlConnection(connStr))
+                DataTable dt = DbHelper.GetDataTable(
+                    "SELECT r.ReviewId, ISNULL(r.Rating, 5) AS Rating, ISNULL(r.ReviewComment, '') AS ReviewComment, r.ReviewDate, " +
+                    "ISNULL(NULLIF(LTRIM(RTRIM(u.Username)), ''), 'Resident User') AS ReviewerName " +
+                    "FROM reviews r LEFT JOIN Users u ON u.UserID = r.UserId " +
+                    "WHERE r.PGId = @id ORDER BY r.ReviewDate DESC, r.ReviewId DESC",
+                    DbHelper.Param("@id", pgId));
+
+                for (int i = 0; i < dt.Rows.Count; i++)
                 {
-                    con.Open();
+                    DataRow row = dt.Rows[i];
+                    int rating = Math.Max(1, Math.Min(5, Convert.ToInt32(row["Rating"])));
+                    ratingSum += rating;
+                    string name = row["ReviewerName"].ToString();
+                    string comment = row["ReviewComment"].ToString().Trim();
 
-                    // 2. Check if already saved in Wishlist
-                    string checkSql = "SELECT COUNT(*) FROM SavedPGs WHERE UserId = @u AND PGId = @p";
-                    using (SqlCommand checkCmd = new SqlCommand(checkSql, con))
+                    reviews.Add(new ReviewViewItem
                     {
-                        checkCmd.Parameters.AddWithValue("@u", userId);
-                        checkCmd.Parameters.AddWithValue("@p", pgId);
-                        int count = Convert.ToInt32(checkCmd.ExecuteScalar());
+                        ReviewerName = name,
+                        Initials = UiHelper.GetInitials(name),
+                        AvatarCss = UiHelper.GetAvatarClass(i),
+                        DateText = UiHelper.FormatDate(row["ReviewDate"], "dd MMM yyyy"),
+                        StarsHtml = UiHelper.Stars(rating),
+                        Comment = string.IsNullOrEmpty(comment) ? "Verified PG resident review." : comment
+                    });
+                }
+            }
+            catch { }
 
-                        if (count > 0)
-                        {
-                            // 3A. Already saved -> User clicked again -> Remove from Wishlist
-                            string delSql = "DELETE FROM SavedPGs WHERE UserId = @u AND PGId = @p";
-                            using (SqlCommand delCmd = new SqlCommand(delSql, con))
-                            {
-                                delCmd.Parameters.AddWithValue("@u", userId);
-                                delCmd.Parameters.AddWithValue("@p", pgId);
-                                delCmd.ExecuteNonQuery();
-                            }
+            ReviewTotal = reviews.Count;
+            if (ReviewTotal > 0)
+                PGRating = (ratingSum / ReviewTotal).ToString("0.0");
 
-                            btnSaveWishlist.Text = "🤍 Save to Wishlist";
-                            btnSaveWishlist.CssClass = "btn-contact-owner";
-                            UiHelper.ShowToast(this, "Removed from Wishlist", "This PG has been removed from your saved list.", "info");
-                        }
-                        else
-                        {
-                            // 3B. Not saved yet -> Add to Wishlist
-                            string insSql = "INSERT INTO SavedPGs (UserId, PGId, SavedDate) VALUES (@u, @p, GETDATE())";
-                            using (SqlCommand insCmd = new SqlCommand(insSql, con))
-                            {
-                                insCmd.Parameters.AddWithValue("@u", userId);
-                                insCmd.Parameters.AddWithValue("@p", pgId);
-                                insCmd.ExecuteNonQuery();
-                            }
+            litReviewCount.Text = ReviewTotal.ToString();
+            litViewAllCount.Text = ReviewTotal.ToString();
+            litModalReviewMeta.Text = PGRating + " average rating • " + ReviewTotal + (ReviewTotal == 1 ? " verified review" : " verified reviews");
 
-                            btnSaveWishlist.Text = "❤️ Saved in Wishlist";
-                            btnSaveWishlist.CssClass = "btn-contact-owner saved-wishlist";
-                            UiHelper.ShowToast(this, "Saved to Wishlist!", "This PG has been added to your saved list.", "success");
-                        }
-                    }
+            int previewCount = Math.Min(2, reviews.Count);
+            rptTopReviews.DataSource = reviews.GetRange(0, previewCount);
+            rptTopReviews.DataBind();
+
+            rptAllReviews.DataSource = reviews;
+            rptAllReviews.DataBind();
+
+            pnlNoReviews.Visible = reviews.Count == 0;
+            pnlModalNoReviews.Visible = reviews.Count == 0;
+        }
+
+        protected void btnSaveWishlist_Click(object sender, EventArgs e)
+        {
+            int userId = DbHelper.ResolveUserId(Session);
+            int pgId = ResolvePGId();
+            if (userId <= 0 || pgId <= 0) return;
+
+            try
+            {
+                int count = DbHelper.ScalarInt(
+                    "SELECT COUNT(*) FROM SavedPGs WHERE UserId = @u AND PGId = @p",
+                    DbHelper.Param("@u", userId), DbHelper.Param("@p", pgId));
+
+                if (count > 0)
+                {
+                    DbHelper.Execute(
+                        "DELETE FROM SavedPGs WHERE UserId = @u AND PGId = @p",
+                        DbHelper.Param("@u", userId), DbHelper.Param("@p", pgId));
+                    btnSaveWishlist.Text = "Save to Wishlist";
+                    btnSaveWishlist.CssClass = "btn-contact-owner";
+                    UiHelper.ShowToast(this, "Removed from Wishlist", "This PG has been removed from your saved list.", "info");
+                }
+                else
+                {
+                    DbHelper.Execute(
+                        "INSERT INTO SavedPGs (UserId, PGId, SavedDate) VALUES (@u, @p, GETDATE())",
+                        DbHelper.Param("@u", userId), DbHelper.Param("@p", pgId));
+                    btnSaveWishlist.Text = "Saved in Wishlist";
+                    btnSaveWishlist.CssClass = "btn-contact-owner saved-wishlist";
+                    UiHelper.ShowToast(this, "Saved to Wishlist!", "This PG has been added to your saved list.", "success");
                 }
             }
             catch (Exception ex)

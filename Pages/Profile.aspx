@@ -1,7 +1,6 @@
 <%@ Page Title="My Profile - PG Finder" Language="C#" MasterPageFile="~/MasterPages/User.Master" AutoEventWireup="true" CodeBehind="Profile.aspx.cs" Inherits="pg_findar.Pages.Profile" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
-    <link rel="stylesheet" href="<%= ResolveUrl("~/css/user-panel.css?v=20") %>" />
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="UserContent" runat="server">
@@ -12,7 +11,7 @@
             <p>Manage your account information and security settings.</p>
         </div>
         <div>
-            <button type="button" class="btn-notification" title="Notifications" onclick="alert('No new notifications');">
+            <button type="button" class="btn-notification" title="Notifications" onclick="alert('<%= HttpUtility.JavaScriptStringEncode(NotificationSummary) %>');">
                 <i class="bi bi-bell"></i>
             </button>
         </div>
@@ -24,7 +23,8 @@
             <div class="avatar-wrapper">
                 <!-- Profile picture — shows saved photo from database -->
                 <asp:Image ID="imgAvatar" runat="server" AlternateText="Profile Photo" CssClass="hero-avatar"
-                     style="cursor:pointer;" title="Click to change photo" />
+                     style="cursor:pointer;" title="Click to change photo"
+                     onclick="document.getElementById('<%= fuPhoto.ClientID %>').click();" />
 
                 <!-- Small pencil badge on the avatar -->
                 <div class="avatar-edit-badge" title="Change Photo"
@@ -60,40 +60,6 @@
     <asp:Button ID="btnUploadPhoto" runat="server" Text="Upload" style="display:none;"
                 OnClick="btnUploadPhoto_Click" />
 
-    <!-- PROFILE STATS ROW: SAVED PGS, BOOKINGS, REVIEWS -->
-    <div class="profile-stats-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; margin: 20px 0 28px 0;">
-        <a href="<%= ResolveUrl("~/Pages/SavedPGs.aspx") %>" style="display:flex; align-items:center; gap:16px; background:#ffffff; padding:18px 22px; border-radius:14px; border:1.5px solid #cbd5e1; text-decoration:none; color:inherit; box-shadow:0 2px 6px rgba(0,0,0,0.03); transition:all 0.2s;">
-            <div style="width:48px; height:48px; border-radius:12px; background:#ecfdf5; color:#059669; display:flex; align-items:center; justify-content:center; font-size:24px;">
-                <i class="bi bi-heart-fill"></i>
-            </div>
-            <div>
-                <div style="font-size:24px; font-weight:700; color:#0f172a;"><asp:Label ID="lblSavedCount" runat="server" Text="0"></asp:Label></div>
-                <div style="font-size:13px; color:#64748b; font-weight:500;">Saved PGs (Wishlist)</div>
-                <div style="font-size:12px; color:#059669; font-weight:600; margin-top:3px;"><asp:Label ID="lblSavedNames" runat="server" Text=""></asp:Label></div>
-            </div>
-        </a>
-
-        <a href="<%= ResolveUrl("~/Pages/MyBookings.aspx") %>" style="display:flex; align-items:center; gap:16px; background:#ffffff; padding:18px 22px; border-radius:14px; border:1.5px solid #cbd5e1; text-decoration:none; color:inherit; box-shadow:0 2px 6px rgba(0,0,0,0.03); transition:all 0.2s;">
-            <div style="width:48px; height:48px; border-radius:12px; background:#eff6ff; color:#2563eb; display:flex; align-items:center; justify-content:center; font-size:24px;">
-                <i class="bi bi-calendar-check-fill"></i>
-            </div>
-            <div>
-                <div style="font-size:24px; font-weight:700; color:#0f172a;"><asp:Label ID="lblBookingsCount" runat="server" Text="0"></asp:Label></div>
-                <div style="font-size:13px; color:#64748b; font-weight:500;">My Bookings</div>
-            </div>
-        </a>
-
-        <a href="<%= ResolveUrl("~/Pages/Reviews.aspx") %>" style="display:flex; align-items:center; gap:16px; background:#ffffff; padding:18px 22px; border-radius:14px; border:1.5px solid #cbd5e1; text-decoration:none; color:inherit; box-shadow:0 2px 6px rgba(0,0,0,0.03); transition:all 0.2s;">
-            <div style="width:48px; height:48px; border-radius:12px; background:#fefce8; color:#ca8a04; display:flex; align-items:center; justify-content:center; font-size:24px;">
-                <i class="bi bi-star-fill"></i>
-            </div>
-            <div>
-                <div style="font-size:24px; font-weight:700; color:#0f172a;"><asp:Label ID="lblReviewsCount" runat="server" Text="0"></asp:Label></div>
-                <div style="font-size:13px; color:#64748b; font-weight:500;">My Reviews</div>
-            </div>
-        </a>
-    </div>
-
     <!-- TWO COLUMNS GRID -->
     <div class="profile-cards-grid">
 
@@ -111,10 +77,10 @@
             <!-- Row 1: Full Name & Email -->
             <div class="form-row-2col">
                 <div class="form-group">
-                    <label>Full Name</label>
+                    <label for="<%= txtFullName.ClientID %>">Full Name</label>
                     <div class="input-wrap">
                         <i class="bi bi-person field-icon"></i>
-                        <asp:TextBox ID="txtFullName" runat="server" CssClass="form-input" Text="Rahul Mehta"></asp:TextBox>
+                        <asp:TextBox ID="txtFullName" runat="server" CssClass="form-input" placeholder="Enter your full name"></asp:TextBox>
                         <button type="button" class="btn-inline-edit" onclick="focusField('<%= txtFullName.ClientID %>');">Edit</button>
                     </div>
                     <asp:RequiredFieldValidator ID="rfvFullName" runat="server" ControlToValidate="txtFullName"
@@ -124,10 +90,10 @@
                         ValidationExpression="^[a-zA-Z\s]+$" ValidationGroup="PersonalInfo"></asp:RegularExpressionValidator>
                 </div>
                 <div class="form-group">
-                    <label>Email Address</label>
+                    <label for="<%= txtEmail.ClientID %>">Email Address</label>
                     <div class="input-wrap">
                         <i class="bi bi-envelope field-icon"></i>
-                        <asp:TextBox ID="txtEmail" runat="server" CssClass="form-input" Text="rahulmehta@gmail.com"></asp:TextBox>
+                        <asp:TextBox ID="txtEmail" runat="server" CssClass="form-input" ReadOnly="true" placeholder="Email address"></asp:TextBox>
                         <button type="button" class="btn-inline-edit" onclick="focusField('<%= txtEmail.ClientID %>');">Edit</button>
                     </div>
                     <asp:RequiredFieldValidator ID="rfvEmail" runat="server" ControlToValidate="txtEmail"
@@ -141,10 +107,10 @@
             <!-- Row 2: Phone Number & Gender -->
             <div class="form-row-2col">
                 <div class="form-group">
-                    <label>Phone Number</label>
+                    <label for="<%= txtPhone.ClientID %>">Phone Number</label>
                     <div class="input-wrap">
                         <i class="bi bi-telephone field-icon"></i>
-                        <asp:TextBox ID="txtPhone" runat="server" CssClass="form-input" Text="9876543210"></asp:TextBox>
+                        <asp:TextBox ID="txtPhone" runat="server" CssClass="form-input" placeholder="10-digit mobile number"></asp:TextBox>
                         <button type="button" class="btn-inline-edit" onclick="focusField('<%= txtPhone.ClientID %>');">Edit</button>
                     </div>
                     <asp:RequiredFieldValidator ID="rfvPhone" runat="server" ControlToValidate="txtPhone"
@@ -154,7 +120,7 @@
                         ValidationExpression="^[0-9]{10}$" ValidationGroup="PersonalInfo"></asp:RegularExpressionValidator>
                 </div>
                 <div class="form-group">
-                    <label>Gender</label>
+                    <label for="<%= ddlGender.ClientID %>">Gender</label>
                     <div class="input-wrap">
                         <i class="bi bi-gender-ambiguous field-icon"></i>
                         <asp:DropDownList ID="ddlGender" runat="server" CssClass="form-select">
@@ -168,10 +134,10 @@
 
             <!-- Row 3: Current Address -->
             <div class="form-group full-width">
-                <label>Current Address</label>
+                <label for="<%= txtAddress.ClientID %>">Current Address</label>
                 <div class="input-wrap">
                     <i class="bi bi-geo-alt field-icon"></i>
-                    <asp:TextBox ID="txtAddress" runat="server" CssClass="form-input" Text="123 North Street, Rajkot, Gujarat"></asp:TextBox>
+                    <asp:TextBox ID="txtAddress" runat="server" CssClass="form-input" placeholder="Enter your current address"></asp:TextBox>
                     <button type="button" class="btn-inline-edit" onclick="focusField('<%= txtAddress.ClientID %>');">Edit</button>
                 </div>
             </div>
@@ -197,7 +163,7 @@
 
             <!-- Current Password -->
             <div class="form-group">
-                <label>Current Password</label>
+                <label for="<%= txtCurrentPassword.ClientID %>">Current Password</label>
                 <div class="input-wrap">
                     <i class="bi bi-lock field-icon"></i>
                     <asp:TextBox ID="txtCurrentPassword" runat="server" TextMode="Password" placeholder="Enter current password" CssClass="form-input"></asp:TextBox>
@@ -211,7 +177,7 @@
 
             <!-- New Password -->
             <div class="form-group">
-                <label>New Password</label>
+                <label for="<%= txtNewPassword.ClientID %>">New Password</label>
                 <div class="input-wrap">
                     <i class="bi bi-key field-icon"></i>
                     <asp:TextBox ID="txtNewPassword" runat="server" TextMode="Password" placeholder="Enter new password" CssClass="form-input"></asp:TextBox>
@@ -228,7 +194,7 @@
 
             <!-- Confirm Password -->
             <div class="form-group">
-                <label>Confirm Password</label>
+                <label for="<%= txtConfirmPassword.ClientID %>">Confirm Password</label>
                 <div class="input-wrap">
                     <i class="bi bi-arrow-repeat field-icon"></i>
                     <asp:TextBox ID="txtConfirmPassword" runat="server" TextMode="Password" placeholder="Confirm new password" CssClass="form-input"></asp:TextBox>

@@ -1,14 +1,14 @@
 <%@ Page Title="PGs" Language="C#" MasterPageFile="~/MasterPages/Site.Master" AutoEventWireup="true" CodeBehind="PGs.aspx.cs" Inherits="pg_findar.Pages.PGs" %>
 
 <asp:Content ID="headContent" ContentPlaceHolderID="HeadContent" runat="server">
-    <link rel="stylesheet" href="<%= ResolveUrl("~/css/pgs.css?v=2") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/css/pgs.css?v=5") %>" />
 </asp:Content>
 
 <asp:Content ID="mainContent" ContentPlaceHolderID="MainContent" runat="server">
     <div class="pgs-page-container">
-        <div class="pgs-layout">
-            <!-- LEFT SIDEBAR: FILTERS CARD -->
-            <aside class="filters-card">
+        <div class="pgs-layout<%= IsUserLoggedIn ? "" : " no-filters" %>">
+            <!-- LEFT SIDEBAR: FILTERS CARD (Only visible when logged in) -->
+            <aside id="pnlFilters" runat="server" class="filters-card">
                 <div class="filters-header">
                     <h3>Filters</h3>
                     <asp:LinkButton ID="btnClearAll" runat="server" CssClass="btn-clear-all" Text="Clear All" OnClick="btnClearAll_Click" CausesValidation="false" />
@@ -16,17 +16,10 @@
 
                 <!-- Location -->
                 <div class="filter-group">
-                    <label class="filter-label" for="ddlFilterLocation">Location</label>
+                    <label class="filter-label" for="<%= ddlFilterLocation.ClientID %>">Location</label>
                     <div class="location-select-wrap">
                         <asp:DropDownList ID="ddlFilterLocation" runat="server" CssClass="location-select" AutoPostBack="true" OnSelectedIndexChanged="ddlFilterLocation_SelectedIndexChanged">
                             <asp:ListItem Value="All" Selected="True">All Locations</asp:ListItem>
-                            <asp:ListItem Value="Rajkot">Rajkot</asp:ListItem>
-                            <asp:ListItem Value="Ahmedabad">Ahmedabad</asp:ListItem>
-                            <asp:ListItem Value="Surat">Surat</asp:ListItem>
-                            <asp:ListItem Value="Vadodara">Vadodara</asp:ListItem>
-                            <asp:ListItem Value="Gandhinagar">Gandhinagar</asp:ListItem>
-                            <asp:ListItem Value="Mumbai">Mumbai</asp:ListItem>
-                            <asp:ListItem Value="Pune">Pune</asp:ListItem>
                         </asp:DropDownList>
                         <i class="bi bi-chevron-down"></i>
                     </div>
@@ -40,7 +33,7 @@
                         <input type="range" id="priceRange" class="price-slider" min="3000" max="15000" step="500" value="15000" oninput="updatePriceLabel(this.value)">
                         <div class="price-values">
                             <span>&#8377;3,000</span>
-                            <span id="priceDisplay" style="color:#15803d; font-weight:700;">&#8377;15,000</span>
+                            <span id="priceDisplay" class="price-current">&#8377;15,000</span>
                             <span>&#8377;15,000+</span>
                         </div>
                     </div>
@@ -112,7 +105,7 @@
                         <p><asp:Literal ID="litPGCount" runat="server">4 PGs found</asp:Literal></p>
                     </div>
                     <div class="pgs-sort-wrap">
-                        <label for="ddlSort">Sort by:</label>
+                        <label for="<%= ddlSort.ClientID %>">Sort by:</label>
                         <div class="sort-select-box">
                             <asp:DropDownList ID="ddlSort" runat="server" CssClass="sort-select" AutoPostBack="true" OnSelectedIndexChanged="ddlSort_SelectedIndexChanged">
                                 <asp:ListItem Value="popularity" Selected="True">Popularity</asp:ListItem>
@@ -135,16 +128,16 @@
                             <div class="pg-horizontal-card">
                                 <div class="pg-card-media">
                                     <span class="pg-rating-badge"><i class="bi bi-star-fill"></i> <%# Eval("Rating") %></span>
-                                    <img src='<%# GetPGImage(Eval("Name")) %>' alt='<%# HttpUtility.HtmlEncode(Convert.ToString(Eval("Name"))) %>' onerror="this.src='<%= ResolveUrl("~/images/Green Nest PG.png") %>'" />
+                                    <img src='<%# Eval("ImageUrl") %>' alt='<%#: Eval("Name") %>' onerror="this.onerror=null;this.src='<%= ResolveUrl("~/images/Green Nest PG.png") %>'" />
                                 </div>
                                 <div class="pg-card-details">
                                     <div>
                                         <div class="pg-card-top-row">
                                             <div>
                                                 <h3 class="pg-card-title"><%#: Eval("Name") %></h3>
-                                                <div style="margin-top:4px; display:flex; gap:6px; align-items:center;">
-                                                    <span style="font-size:11.5px; font-weight:600; background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; border-radius:12px; padding:2px 8px;"><i class="bi bi-building"></i> <%#: Eval("PropertyType") %></span>
-                                                    <span style="font-size:11.5px; font-weight:600; background:#f0f9ff; color:#0369a1; border:1px solid #bae6fd; border-radius:12px; padding:2px 8px;"><i class="bi bi-people"></i> For <%#: Eval("Gender") %></span>
+                                                <div class="pg-meta-pills">
+                                                    <span class="pg-meta-pill pg-type-pill"><i class="bi bi-building"></i> <%#: Eval("PropertyType") %></span>
+                                                    <span class="pg-meta-pill pg-gender-pill"><i class="bi bi-people"></i> For <%#: Eval("Gender") %></span>
                                                 </div>
                                             </div>
                                             <div class="pg-card-price">&#8377;<%# Convert.ToDecimal(Eval("Rent")).ToString("N0") %><span class="price-period">/month</span></div>
@@ -152,9 +145,7 @@
                                         <p class="pg-card-location"><i class="bi bi-geo-alt"></i> <%#: Eval("Location") %></p>
                                     </div>
                                     <div class="pg-amenities">
-                                        <span class="amenity-item"><i class="bi bi-wifi"></i> WiFi</span>
-                                        <span class="amenity-item"><i class="bi bi-cup-hot"></i> Food</span>
-                                        <span class="amenity-item"><i class="bi bi-snow"></i> AC</span>
+                                        <%# GetCardAmenitiesHtml(Eval("FoodIncluded")) %>
                                     </div>
                                     <div class="pg-card-bottom-row" style="display:flex; justify-content:space-between; align-items:center;">
                                         <a href='<%# "PGDetails.aspx?id=" + Eval("Id") %>' class="btn-details" style="display:inline-block; text-align:center; text-decoration:none;">View Details</a>
@@ -177,10 +168,10 @@
                             </div>
                         </ItemTemplate>
                     </asp:Repeater>
-                    <asp:Panel ID="pnlNoPGs" runat="server" Visible="false" style="padding:60px 20px; text-align:center; color:#6b7280; width:100%;">
-                        <i class="bi bi-building-x" style="font-size:3rem; display:block; margin-bottom:12px; color:#9ca3af;"></i>
-                        <h3 style="font-size:1.25rem; font-weight:600; color:#374151; margin-bottom:6px;">No PGs Found</h3>
-                        <p style="font-size:0.95rem;">There are currently no active PG listings matching this criteria.</p>
+                    <asp:Panel ID="pnlNoPGs" runat="server" Visible="false" CssClass="no-pgs-empty">
+                        <i class="bi bi-building-x"></i>
+                        <h3>No PGs Found</h3>
+                        <p>There are currently no active PG listings matching this criteria.</p>
                     </asp:Panel>
                 </div>
 

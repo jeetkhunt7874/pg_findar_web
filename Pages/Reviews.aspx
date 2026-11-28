@@ -33,9 +33,9 @@
                 <div class="review-card">
                     <!-- PG Image -->
                     <div class="review-card-media">
-                        <img src='<%# GetPGImage(Eval("PGName")) %>'
-                             alt='<%# Eval("PGName") %>'
-                             onerror="this.src='<%= ResolveUrl("~/images/Green Nest PG.png") %>'" />
+                        <img src='<%# GetPGImage(Eval("PGName"), Eval("ImageUrl")) %>'
+                             alt='<%#: Eval("PGName") %>'
+                             onerror="this.onerror=null;this.src='<%= ResolveUrl("~/images/Green Nest PG.png") %>'" />
                     </div>
 
                     <!-- Review Card Body -->
@@ -43,7 +43,7 @@
                         <div>
                             <div class="review-card-header">
                                 <div class="review-title-group">
-                                    <h3 class="review-pg-title"><%# Eval("PGName") %></h3>
+                                    <h3 class="review-pg-title"><%#: Eval("PGName") %></h3>
                                     <span class="review-rating-badge">
                                         <i class="bi bi-star-fill"></i>
                                         <%# string.Format("{0:0.0}", Eval("Rating")) %>
@@ -53,7 +53,7 @@
                             </div>
 
                             <p class="review-comment">
-                                "<%# Eval("ReviewComment") %>"
+                                "<%#: Eval("ReviewComment") %>"
                             </p>
                         </div>
 
@@ -64,7 +64,11 @@
 
                                 <!-- Edit Button: Opens Edit Review Modal -->
                                 <a href="javascript:void(0);" class="btn-review-edit"
-                                   onclick='<%# "openEditModal(" + Eval("ReviewId") + ", \"" + HttpUtility.JavaScriptStringEncode(Eval("PGName").ToString()) + "\", " + Eval("Rating") + ", \"" + HttpUtility.JavaScriptStringEncode(Eval("ReviewComment").ToString()) + "\");" %>'>
+                                   data-reviewid='<%# Eval("ReviewId") %>'
+                                   data-pgname='<%#: Eval("PGName") %>'
+                                   data-rating='<%# Eval("Rating") %>'
+                                   data-comment='<%#: Eval("ReviewComment") %>'
+                                   onclick="openEditModalFromButton(this);">
                                     <i class="bi bi-pencil-square"></i> Edit
                                 </a>
 
@@ -73,7 +77,7 @@
                                     CommandName="DeleteReview"
                                     CommandArgument='<%# Eval("ReviewId") %>'
                                     CssClass="btn-review-delete"
-                                    OnClientClick="return confirm('Are you sure you want to permanently delete this review?');">
+                                    OnClientClick="return confirmUserAction(this, 'Are you sure you want to permanently delete this review?', 'Yes, Delete');">
                                     <i class="bi bi-trash3"></i> Delete
                                 </asp:LinkButton>
 
@@ -135,6 +139,16 @@
 
     <!-- Client-Side JavaScript for Edit Modal & Star Rating -->
     <script type="text/javascript">
+
+        function openEditModalFromButton(btn) {
+            if (!btn) return;
+            openEditModal(
+                btn.getAttribute('data-reviewid') || 0,
+                btn.getAttribute('data-pgname') || '',
+                parseInt(btn.getAttribute('data-rating') || '5', 10) || 5,
+                btn.getAttribute('data-comment') || ''
+            );
+        }
 
         // Open Edit Modal with existing review data
         function openEditModal(reviewId, pgName, rating, comment) {

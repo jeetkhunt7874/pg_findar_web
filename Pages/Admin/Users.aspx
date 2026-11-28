@@ -92,14 +92,14 @@
                             <tr>
                                 <td>
                                     <div class="cell-user">
-                                        <span class='avatar <%# GetAvatarClass(Container.ItemIndex) %>'><%# GetInitials(Eval("Username")) %></span>
-                                        <strong><%# Eval("Username") %></strong>
+                                        <span class='avatar <%# GetAvatarClass(Container.ItemIndex) %>'><%#: GetInitials(Eval("Username")) %></span>
+                                        <strong><%#: Eval("Username") %></strong>
                                     </div>
                                 </td>
-                                <td><%# Eval("Email") %></td>
-                                <td class="muted"><%# string.IsNullOrWhiteSpace(Eval("phone") as string) ? "-" : Eval("phone") %></td>
+                                <td><%#: Eval("Email") %></td>
+                                <td class="muted"><%#: string.IsNullOrWhiteSpace(Eval("phone") as string) ? "-" : Eval("phone") %></td>
                                 <td>
-                                    <span class='role-pill <%# GetRoleCssClass(Eval("userRole")) %>'><%# Eval("userRole") %></span>
+                                    <span class='role-pill <%# GetRoleCssClass(Eval("userRole")) %>'><%#: Eval("userRole") %></span>
                                 </td>
                                 <td>
                                     <span class='status-text <%# Convert.ToBoolean(Eval("isActive")) ? "dot-active" : "dot-inactive" %>'>
@@ -141,33 +141,33 @@
             <asp:Label ID="lblModalError" runat="server" CssClass="alert alert-danger" Visible="false" style="display:block; margin:10px 0; color:#dc2626; font-size:13px;" />
             <div class="form-grid">
                 <div class="form-field full">
-                    <label>Full Name *</label>
+                    <label for="<%= txtName.ClientID %>">Full Name *</label>
                     <asp:TextBox ID="txtName" runat="server" placeholder="e.g. John Doe" />
                 </div>
                 <div class="form-field">
-                    <label>Email Address *</label>
+                    <label for="<%= txtEmail.ClientID %>">Email Address *</label>
                     <asp:TextBox ID="txtEmail" runat="server" TextMode="Email" placeholder="user@example.com" />
                 </div>
                 <div class="form-field">
-                    <label>Phone Number</label>
+                    <label for="<%= txtPhone.ClientID %>">Phone Number</label>
                     <asp:TextBox ID="txtPhone" runat="server" placeholder="+91 98765 43210" />
                 </div>
                 <div class="form-field">
-                    <label>Role</label>
+                    <label for="<%= ddlRole.ClientID %>">Role</label>
                     <asp:DropDownList ID="ddlRole" runat="server">
                         <asp:ListItem Value="User" Text="User" />
                         <asp:ListItem Value="Admin" Text="Admin" />
                     </asp:DropDownList>
                 </div>
                 <div class="form-field">
-                    <label>Status</label>
+                    <label for="<%= ddlStatus.ClientID %>">Status</label>
                     <asp:DropDownList ID="ddlStatus" runat="server">
                         <asp:ListItem Value="1" Text="Active" />
                         <asp:ListItem Value="0" Text="Inactive" />
                     </asp:DropDownList>
                 </div>
                 <div class="form-field full">
-                    <label><asp:Literal ID="litPasswordLabel" runat="server" Text="Password *" /></label>
+                    <label for="<%= txtPassword.ClientID %>"><asp:Literal ID="litPasswordLabel" runat="server" Text="Password *" /></label>
                     <asp:TextBox ID="txtPassword" runat="server" TextMode="Password" placeholder="Enter password" />
                 </div>
             </div>

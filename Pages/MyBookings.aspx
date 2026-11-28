@@ -33,9 +33,9 @@
                 <div class="booking-card">
                     <!-- PG IMAGE -->
                     <div class="booking-card-media">
-                        <img src='<%# GetPGImage(Eval("PGName")) %>'
-                             alt='<%# Eval("PGName") %>'
-                             onerror="this.src='<%= ResolveUrl("~/images/Green Nest PG.png") %>'" />
+                        <img src='<%# GetPGImage(Eval("PGName"), Eval("ImageUrl")) %>'
+                             alt='<%#: Eval("PGName") %>'
+                             onerror="this.onerror=null;this.src='<%= ResolveUrl("~/images/Green Nest PG.png") %>'" />
                     </div>
 
                     <!-- CARD BODY -->
@@ -43,21 +43,21 @@
                         <div class="booking-card-header">
                             <div>
                                 <!-- PG Name and Location -->
-                                <h3 class="pg-title"><%# Eval("PGName") %></h3>
+                                <h3 class="pg-title"><%#: Eval("PGName") %></h3>
                                 <p class="pg-location">
                                     <i class="bi bi-geo-alt"></i>
-                                    <%# Eval("City") %>, <%# Eval("State") %>
+                                    <%#: Eval("DisplayLocation") %>
                                 </p>
                                 <!-- Booking Reference -->
-                                <p style="font-size:12px; color:#6b7280; margin-top:4px;">
-                                    Ref: <strong><%# Eval("BookingReference") %></strong>
+                                <p class="booking-ref-line">
+                                    Ref: <strong><%#: Eval("BookingReference") %></strong>
                                 </p>
                             </div>
                             <div>
                                 <!-- STATUS BADGE: green=Confirmed, yellow=Pending, red=Cancelled -->
                                 <span class='<%# GetStatusBadgeClass(Eval("BookingStatus").ToString()) %>'>
                                     <span class="status-dot"></span>
-                                    <%# Eval("BookingStatus").ToString().ToUpper() %>
+                                    <%#: Eval("BookingStatus").ToString().ToUpper() %>
                                 </span>
                             </div>
                         </div>
@@ -100,9 +100,11 @@
                                 Visible='<%# Eval("BookingStatus").ToString() == "Confirmed" %>'
                                 style="display:inline-block;">
                                 <button type="button" class="btn-action-review"
-                                    onclick='<%# "openReviewModal(" + Eval("PGId") + ", \"" + Eval("PGName").ToString().Replace("\"","") + "\", " + Eval("BookingId") + ");" %>'
-                                    style="border: 1.5px solid #eab308 !important; color: #ca8a04 !important;">
-                                    <i class="bi bi-star" style="color: #eab308 !important;"></i> Review
+                                    data-pgid='<%# Eval("PGId") %>'
+                                    data-pgname='<%#: Eval("PGName") %>'
+                                    data-bookingid='<%# Eval("BookingId") %>'
+                                    onclick="openReviewModalFromButton(this);">
+                                    <i class="bi bi-star"></i> Review
                                 </button>
                             </asp:Panel>
 
@@ -114,7 +116,7 @@
                                     CommandName="Cancel"
                                     CommandArgument='<%# Eval("BookingId") %>'
                                     CssClass="btn-action-cancel"
-                                    OnClientClick="return confirm('Are you sure you want to cancel this booking? This cannot be undone.');">
+                                    OnClientClick="return confirmUserAction(this, 'Are you sure you want to cancel this booking? This cannot be undone.', 'Yes, Cancel');">
                                     <i class="bi bi-x-circle"></i> Cancel Booking
                                 </asp:LinkButton>
                             </asp:Panel>
@@ -176,6 +178,15 @@
 
     <script type="text/javascript">
 
+        function openReviewModalFromButton(btn) {
+            if (!btn) return;
+            openReviewModal(
+                btn.getAttribute('data-pgid') || 0,
+                btn.getAttribute('data-pgname') || '',
+                btn.getAttribute('data-bookingid') || 0
+            );
+        }
+
         // -------------------------------------------------------
         // Open review modal — sets the hidden fields with PG info
         // -------------------------------------------------------
@@ -185,9 +196,15 @@
             document.getElementById('<%= hfPGName.ClientID %>').value = pgName;
             document.getElementById('<%= hfBookingId.ClientID %>').value = bookingId;
 
+            var txtReview = document.getElementById('<%= txtReviewContent.ClientID %>');
+            if (txtReview) txtReview.value = "";
+            setRatingScore(4);
+
             // Show the modal
             var modal = document.getElementById("reviewModalOverlay");
             if (modal) {
+                var titleEl = modal.querySelector(".review-modal-title");
+                if (titleEl && pgName) titleEl.textContent = "Review " + pgName;
                 modal.classList.add("show");
                 document.body.style.overflow = "hidden";
             }

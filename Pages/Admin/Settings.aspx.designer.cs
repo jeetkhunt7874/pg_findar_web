@@ -18,10 +18,5 @@ namespace pg_findar.AdminPages
         protected global::System.Web.UI.WebControls.TextBox txtNew;
         protected global::System.Web.UI.WebControls.TextBox txtConfirm;
         protected global::System.Web.UI.WebControls.Button btnChangePassword;
-        protected global::System.Web.UI.WebControls.Literal litSessionUser;
-        protected global::System.Web.UI.WebControls.Literal litSessionId;
-        protected global::System.Web.UI.WebControls.Literal litSessions;
-        protected global::System.Web.UI.WebControls.Literal litViews;
-        protected global::System.Web.UI.WebControls.Literal litStarted;
     }
 }

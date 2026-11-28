@@ -24,7 +24,7 @@
     <!-- STAT CARDS -->
     <div class="stat-grid cols-4">
         <div class="stat-card"><div style="flex:1"><div class="stat-label">Total Properties</div><div class="stat-value"><asp:Literal ID="litTotal" runat="server" /></div></div><span class="stat-icon ic-grey"><i class="bi bi-buildings"></i></span></div>
-        <div class="stat-card"><div style="flex:1"><div class="stat-label">Active</div><div class="stat-value" style="color:#8a5300"><asp:Literal ID="litActive" runat="server" /></div></div><span class="stat-icon ic-warm"><i class="bi bi-check-circle"></i></span></div>
+        <div class="stat-card"><div style="flex:1"><div class="stat-label">Active</div><div class="stat-value stat-active"><asp:Literal ID="litActive" runat="server" /></div></div><span class="stat-icon ic-warm"><i class="bi bi-check-circle"></i></span></div>
         <div class="stat-card"><div style="flex:1"><div class="stat-label">Occupied</div><div class="stat-value"><asp:Literal ID="litOccupied" runat="server" /></div></div><span class="stat-icon ic-grey"><i class="bi bi-door-closed"></i></span></div>
         <div class="stat-card"><div style="flex:1"><div class="stat-label">Under Maintenance</div><div class="stat-value"><asp:Literal ID="litMaintenance" runat="server" /></div></div><span class="stat-icon ic-grey"><i class="bi bi-tools"></i></span></div>
     </div>
@@ -34,7 +34,6 @@
             <h2>Properties List</h2>
             <div class="toolbar-right">
                 <button type="button" class="btn btn-outline btn-sm" onclick="toggleFilters('propFilters');"><i class="bi bi-funnel"></i> Filter</button>
-                <asp:LinkButton ID="btnExport" runat="server" CssClass="btn btn-outline btn-sm" OnClick="btnExport_Click" CausesValidation="false"><i class="bi bi-download"></i> Export</asp:LinkButton>
             </div>
         </div>
 
@@ -93,12 +92,20 @@
             </div>
             <asp:Label ID="lblModalError" runat="server" CssClass="form-alert" Visible="false" />
             <div class="form-grid">
-                <div class="form-field full"><label>Property name</label><asp:TextBox ID="txtName" runat="server" MaxLength="120" /></div>
-                <div class="form-field full"><label>Location</label><asp:TextBox ID="txtLocation" runat="server" MaxLength="150" /></div>
-                <div class="form-field"><label>Monthly rent (&#8377;)</label><asp:TextBox ID="txtRent" runat="server" TextMode="Number" /></div>
-                <div class="form-field"><label>Rooms</label><asp:TextBox ID="txtRooms" runat="server" TextMode="Number" /></div>
+                <div class="form-field full"><label for="<%= txtName.ClientID %>">Property name</label><asp:TextBox ID="txtName" runat="server" MaxLength="120" /></div>
+                <div class="form-field full"><label for="<%= txtLocation.ClientID %>">Location</label><asp:TextBox ID="txtLocation" runat="server" MaxLength="150" /></div>
+                <div class="form-field"><label for="<%= txtRent.ClientID %>">Monthly rent (&#8377;)</label><asp:TextBox ID="txtRent" runat="server" TextMode="Number" /></div>
+                <div class="form-field"><label for="<%= txtDeposit.ClientID %>">Security deposit (&#8377;)</label><asp:TextBox ID="txtDeposit" runat="server" TextMode="Number" /></div>
+                <div class="form-field"><label for="<%= txtRooms.ClientID %>">Rooms</label><asp:TextBox ID="txtRooms" runat="server" TextMode="Number" /></div>
                 <div class="form-field">
-                    <label>Property Type</label>
+                    <label for="<%= ddlFoodIncluded.ClientID %>">Food Included</label>
+                    <asp:DropDownList ID="ddlFoodIncluded" runat="server">
+                        <asp:ListItem Value="1" Selected="True">Yes (Food Included)</asp:ListItem>
+                        <asp:ListItem Value="0">No Food</asp:ListItem>
+                    </asp:DropDownList>
+                </div>
+                <div class="form-field">
+                    <label for="<%= ddlPropertyType.ClientID %>">Property Type</label>
                     <asp:DropDownList ID="ddlPropertyType" runat="server">
                         <asp:ListItem Value="PG">PG (Paying Guest)</asp:ListItem>
                         <asp:ListItem Value="Hostel">Hostel</asp:ListItem>
@@ -107,21 +114,22 @@
                     </asp:DropDownList>
                 </div>
                 <div class="form-field">
-                    <label>Suitable For (Gender)</label>
+                    <label for="<%= ddlGender.ClientID %>">Suitable For (Gender)</label>
                     <asp:DropDownList ID="ddlGender" runat="server">
                         <asp:ListItem Value="Boys">Boys Only</asp:ListItem>
                         <asp:ListItem Value="Girls">Girls Only</asp:ListItem>
-                        <asp:ListItem Value="All">Both (Boys &amp; Girls / Co-ed)</asp:ListItem>
+                        <asp:ListItem Value="Unisex">Both (Boys &amp; Girls / Co-ed)</asp:ListItem>
                     </asp:DropDownList>
                 </div>
-                <div class="form-field full"><label>Status</label><asp:DropDownList ID="ddlStatus" runat="server" /></div>
+                <div class="form-field"><label for="<%= txtContactPhone.ClientID %>">Contact Phone</label><asp:TextBox ID="txtContactPhone" runat="server" MaxLength="20" placeholder="+91 98765 43210" /></div>
+                <div class="form-field"><label for="<%= ddlStatus.ClientID %>">Status</label><asp:DropDownList ID="ddlStatus" runat="server" /></div>
                 <div class="form-field full">
-                    <label>Upload PG Image <span style="color:#ef4444;">*</span></label>
-                    <asp:FileUpload ID="fuImage" runat="server" accept=".jpg,.jpeg,.png,.webp" style="padding:8px; border:1px solid #d1d5db; border-radius:8px; background:#fff; width:100%; font-size:13px;" />
-                    <small style="display:block; color:#6b7280; margin-top:4px;"><i class="bi bi-info-circle"></i> Allowed formats: <b>JPG, JPEG, PNG, WEBP</b> (Max 5 MB)</small>
+                    <label for="<%= fuImage.ClientID %>">Upload PG Image <span style="color:#ef4444;">*</span></label>
+                    <asp:FileUpload ID="fuImage" runat="server" accept=".jpg,.jpeg,.png,.webp" CssClass="file-upload-input" />
+                    <small class="upload-hint"><i class="bi bi-info-circle"></i> Allowed formats: <b>JPG, JPEG, PNG, WEBP</b> (Max 5 MB)</small>
                 </div>
                 <div class="form-field full">
-                    <label>Or Select Existing Gallery Image</label>
+                    <label for="<%= ddlImage.ClientID %>">Or Select Existing Gallery Image</label>
                     <asp:DropDownList ID="ddlImage" runat="server" />
                 </div>
             </div>

@@ -16,7 +16,7 @@ namespace pg_findar.AdminPages
         protected global::System.Web.UI.WebControls.DropDownList ddlRange;
         protected global::System.Web.UI.WebControls.LinkButton btnReset;
         protected global::System.Web.UI.WebControls.Repeater rptBookings;
-        protected global::System.Web.UI.WebControls.Panel pnlEmpty;
+        protected global::System.Web.UI.WebControls.PlaceHolder pnlEmpty;
         protected global::pg_findar.Controls.Pager pager;
         protected global::System.Web.UI.WebControls.Literal litRevenue;
         protected global::System.Web.UI.WebControls.Literal litPending;

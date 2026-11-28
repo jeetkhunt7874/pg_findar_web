@@ -15,11 +15,6 @@ namespace pg_findar.Pages
         protected global::System.Web.UI.WebControls.Label lblDisplayEmail;
         protected global::System.Web.UI.WebControls.Label lblDisplayPhone;
 
-        protected global::System.Web.UI.WebControls.Label lblSavedCount;
-        protected global::System.Web.UI.WebControls.Label lblSavedNames;
-        protected global::System.Web.UI.WebControls.Label lblBookingsCount;
-        protected global::System.Web.UI.WebControls.Label lblReviewsCount;
-
         protected global::System.Web.UI.WebControls.Label lblInfoMsg;
         protected global::System.Web.UI.WebControls.TextBox txtFullName;
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvFullName;

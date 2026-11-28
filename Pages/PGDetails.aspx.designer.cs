@@ -8,6 +8,14 @@ namespace pg_findar.Pages
 {
     public partial class PGDetails
     {
+        protected global::System.Web.UI.WebControls.Literal litReviewCount;
+        protected global::System.Web.UI.WebControls.Literal litViewAllCount;
+        protected global::System.Web.UI.WebControls.Repeater rptAmenities;
+        protected global::System.Web.UI.WebControls.Repeater rptTopReviews;
+        protected global::System.Web.UI.WebControls.Panel pnlNoReviews;
         protected global::System.Web.UI.WebControls.Button btnSaveWishlist;
+        protected global::System.Web.UI.WebControls.Literal litModalReviewMeta;
+        protected global::System.Web.UI.WebControls.Repeater rptAllReviews;
+        protected global::System.Web.UI.WebControls.Panel pnlModalNoReviews;
     }
 }

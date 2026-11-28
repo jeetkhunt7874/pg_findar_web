@@ -17,20 +17,13 @@
         <link rel="stylesheet"
             href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
         <!-- Login Specific Stylesheet -->
-        <link rel="stylesheet" href="../css/login.css?v=16" />
+        <link rel="stylesheet" href="../css/login.css?v=17" />
         <!-- SweetAlert2 & Custom Popup Styling -->
         <link rel="stylesheet" href="../css/swal-custom.css?v=1" />
         <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
         <script type="text/javascript">
             (function () {
-                var theme = localStorage.getItem("pg_theme");
-                if (theme === "dark") {
-                    document.documentElement.classList.remove("light-theme");
-                    document.documentElement.classList.add("dark-theme");
-                } else {
-                    document.documentElement.classList.remove("dark-theme");
-                    document.documentElement.classList.add("light-theme");
-                }
+                document.documentElement.classList.remove("dark-theme");
             })();
         </script>
     </head>
@@ -41,7 +34,7 @@
                 <!-- Left Banner with Image & Tint Overlay -->
                 <div class="login-banner">
                     <div class="login-banner-overlay"></div>
-                    
+
                     <!-- Back Button -->
                     <div class="banner-top">
                         <a href="../Default.aspx" class="back-btn" title="Back to Home">
@@ -63,19 +56,22 @@
                     <h1 class="form-title">Login</h1>
                     <p class="form-subtitle">Enter your credentials to login</p>
 
-                    <!-- Email Input -->
+                    <!-- Email / Admin ID Input -->
                     <div class="form-group">
                         <label class="form-label" for="txtEmail">Email Address</label>
                         <div class="input-box">
                             <i class="bi bi-envelope-fill field-icon icon-email"></i>
-                            <asp:TextBox ID="txtEmail" runat="server" CssClass="form-control" TextMode="Email"
-                                placeholder="Enter your email"></asp:TextBox>
+                            <asp:TextBox ID="txtEmail" runat="server" CssClass="form-control"
+                                placeholder="Enter your email or admin ID"></asp:TextBox>
                         </div>
                         <asp:RequiredFieldValidator ID="rfvEmail" runat="server" ControlToValidate="txtEmail"
-                            ErrorMessage="Email is required" ForeColor="Red" Display="Dynamic" Font-Size="12px"></asp:RequiredFieldValidator>
+                            ErrorMessage="Email ID is required" ForeColor="Red" Display="Dynamic"
+                            Font-Size="12px"></asp:RequiredFieldValidator>
                         <asp:RegularExpressionValidator ID="revEmail" runat="server" ControlToValidate="txtEmail"
-                            ErrorMessage="Invalid email address" ForeColor="Red" Display="Dynamic" Font-Size="12px"
-                            ValidationExpression="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*"></asp:RegularExpressionValidator>
+                            ErrorMessage="Please enter a valid email or admin ID" ForeColor="Red" Display="Dynamic"
+                            Font-Size="12px"
+                            ValidationExpression="^([a-zA-Z0-9_\-\.]+@[a-zA-Z0-9_\-\.]+\.[a-zA-Z]{2,5}|[a-zA-Z0-9_]{3,30})$">
+                        </asp:RegularExpressionValidator>
                     </div>
 
                     <!-- Password Input -->
@@ -91,7 +87,8 @@
                             </button>
                         </div>
                         <asp:RequiredFieldValidator ID="rfvPassword" runat="server" ControlToValidate="txtPassword"
-                            ErrorMessage="Password is required" ForeColor="Red" Display="Dynamic" Font-Size="12px"></asp:RequiredFieldValidator>
+                            ErrorMessage="Password is required" ForeColor="Red" Display="Dynamic" Font-Size="12px">
+                        </asp:RequiredFieldValidator>
                     </div>
 
                     <!-- Links Row -->
@@ -105,7 +102,9 @@
 
                     <!-- Redirect to Sign up -->
                     <div style="text-align: center; margin-top: 14px; font-size: 13px; color: #64748b;">
-                        Don't have an account? <a href='<%= "Register.aspx" + (!string.IsNullOrEmpty(Request.QueryString["ReturnUrl"]) ? "?ReturnUrl=" + HttpUtility.UrlEncode(Request.QueryString["ReturnUrl"]) : "") %>' style="color: #3b664d; font-weight: 700; text-decoration: none;">Sign up</a>
+                        Don't have an account? <a
+                            href='<%= "Register.aspx" + (!string.IsNullOrEmpty(Request.QueryString["ReturnUrl"]) ? "?ReturnUrl=" + HttpUtility.UrlEncode(Request.QueryString["ReturnUrl"]) : "") %>'
+                            style="color: #3b664d; font-weight: 700; text-decoration: none;">Sign up</a>
                     </div>
 
                     <!-- Feedback Message -->

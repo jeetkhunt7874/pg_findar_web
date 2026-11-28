@@ -1,106 +1,87 @@
 using System;
-using System.Data.SqlClient;
+using System.Collections.Generic;
+using System.Data;
+using System.Globalization;
+using System.Text;
+using System.Web;
 using System.Web.UI;
+using System.Web.UI.WebControls;
+using pg_findar.Data;
+using pg_findar.Helpers;
 using pg_findar.Models;
 
 namespace pg_findar.Pages
 {
-    public partial class Booking : System.Web.UI.Page
+    public partial class Booking : Page
     {
-        // Dynamic PG properties loaded from database
         public string SelectedPGName = "Green Nest PG";
         public string SelectedPGLocation = "Rajkot, Gujarat";
         public string SelectedPGRent = "₹6,500";
         public decimal BaseRentNumeric = 6500m;
+        public decimal SelectedPGDeposit = 5000m;
         public string SelectedPGImage = "~/images/Green Nest PG.png";
+        public string RoomRentMapJson = "{}";
+        private int ResolvedPGId = 1;
+        private readonly Dictionary<string, decimal> _roomRents = new Dictionary<string, decimal>(StringComparer.OrdinalIgnoreCase);
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            // Always resolve the selected PG details
+            DbInitializer.EnsureReady();
+            if (Session["IsLoggedIn"] == null || !(bool)Session["IsLoggedIn"])
+            {
+                Response.Redirect("~/Pages/Login.aspx?ReturnUrl=" + HttpUtility.UrlEncode(Request.RawUrl));
+                return;
+            }
+
             LoadSelectedPG();
+            LoadRoomsForPG(ResolvedPGId);
 
             if (!IsPostBack)
             {
-                // Set default move-in date if empty
-                if (string.IsNullOrEmpty(txtMoveInDate.Text))
-                {
-                    txtMoveInDate.Text = DateTime.Today.AddDays(1).ToString("yyyy-MM-dd");
-                }
+                txtMoveInDate.Attributes["min"] = DateTime.Today.ToString("yyyy-MM-dd");
 
-                // Load static/read-only tenant details directly from Users table
+                DateTime qDate;
+                if (!string.IsNullOrEmpty(Request.QueryString["date"]) && DateTime.TryParse(Request.QueryString["date"], out qDate) && qDate.Date >= DateTime.Today)
+                    txtMoveInDate.Text = qDate.ToString("yyyy-MM-dd");
+                else if (string.IsNullOrEmpty(txtMoveInDate.Text))
+                    txtMoveInDate.Text = DateTime.Today.AddDays(1).ToString("yyyy-MM-dd");
+
                 LoadTenantDetails();
 
-                // Restore previous booking session duration/room type if present
-                if (Session["CurrentBooking"] is BookingModel existingBooking)
+                if (Session["CurrentBooking"] is BookingModel existingBooking && existingBooking.PGId == ResolvedPGId)
                 {
                     if (!string.IsNullOrEmpty(existingBooking.MoveInDate)) txtMoveInDate.Text = existingBooking.MoveInDate;
-
                     if (ddlDuration.Items.FindByValue(existingBooking.DurationMonths.ToString()) != null)
-                    {
                         ddlDuration.SelectedValue = existingBooking.DurationMonths.ToString();
-                    }
-
                     if (ddlRoomType.Items.FindByValue(existingBooking.RoomType) != null)
-                    {
                         ddlRoomType.SelectedValue = existingBooking.RoomType;
-                    }
                 }
+
+                litInitialRent.Text = HttpUtility.HtmlEncode(SelectedPGRent);
             }
         }
 
-        // ============================================================
-        // LoadTenantDetails: fetches static tenant info from Users table (ADO.NET)
-        // These details are displayed read-only so tenant cannot change them here
-        // ============================================================
         private void LoadTenantDetails()
         {
-            int userId = 0;
-            if (Session["UserID"] != null) int.TryParse(Session["UserID"].ToString(), out userId);
-            string userEmail = Session["UserEmail"] != null ? Session["UserEmail"].ToString() : "";
-
+            int userId = DbHelper.ResolveUserId(Session);
             try
             {
-                using (SqlConnection con = new SqlConnection(DbHelper.ConnectionString))
+                DataTable dt = DbHelper.GetDataTable(
+                    "SELECT TOP 1 Username, phone, Email, gender FROM Users WHERE UserID = @u",
+                    DbHelper.Param("@u", userId));
+
+                if (dt.Rows.Count > 0)
                 {
-                    con.Open();
-
-                    // Query tenant details directly from Users table
-                    string query = "SELECT TOP 1 Username, phone, Email, gender FROM Users WHERE ";
-                    if (userId > 0)
-                        query += "UserID = @u";
-                    else if (!string.IsNullOrEmpty(userEmail))
-                        query += "Email = @em";
-                    else
-                        query += "UserID = 1"; // Fallback to first user
-
-                    using (SqlCommand cmd = new SqlCommand(query, con))
-                    {
-                        if (userId > 0)
-                            cmd.Parameters.AddWithValue("@u", userId);
-                        else if (!string.IsNullOrEmpty(userEmail))
-                            cmd.Parameters.AddWithValue("@em", userEmail);
-
-                        using (SqlDataReader reader = cmd.ExecuteReader())
-                        {
-                            if (reader.Read())
-                            {
-                                txtFullName.Text = reader["Username"] != DBNull.Value ? reader["Username"].ToString() : "";
-                                txtEmail.Text    = reader["Email"]    != DBNull.Value ? reader["Email"].ToString()    : "";
-                                txtPhone.Text    = reader["phone"]    != DBNull.Value ? reader["phone"].ToString()    : "";
-                                string gen       = reader["gender"]   != DBNull.Value ? reader["gender"].ToString()   : "Male";
-
-                                if (ddlGender.Items.FindByValue(gen) != null)
-                                {
-                                    ddlGender.SelectedValue = gen;
-                                }
-                            }
-                        }
-                    }
+                    DataRow r = dt.Rows[0];
+                    txtFullName.Text = r["Username"] != DBNull.Value ? r["Username"].ToString() : "";
+                    txtEmail.Text = r["Email"] != DBNull.Value ? r["Email"].ToString() : "";
+                    txtPhone.Text = r["phone"] != DBNull.Value ? r["phone"].ToString() : "";
+                    string gen = r["gender"] != DBNull.Value ? r["gender"].ToString() : "Male";
+                    if (ddlGender.Items.FindByValue(gen) != null) ddlGender.SelectedValue = gen;
                 }
             }
             catch
             {
-                // Fallback from session if database query fails
                 if (Session["UserName"] != null) txtFullName.Text = Session["UserName"].ToString();
                 if (Session["UserEmail"] != null) txtEmail.Text = Session["UserEmail"].ToString();
                 if (Session["UserPhone"] != null) txtPhone.Text = Session["UserPhone"].ToString();
@@ -134,6 +115,14 @@ namespace pg_findar.Pages
             int.TryParse(ddlDuration.SelectedValue, out duration);
             if (duration < 1) duration = 1;
 
+            DateTime parsedMoveIn;
+            if (!DateTime.TryParse(moveInDate, out parsedMoveIn) || parsedMoveIn.Date < DateTime.Today)
+            {
+                lblBookingError.Text = "Please select a valid move-in date (today or later).";
+                lblBookingError.Visible = true;
+                return;
+            }
+
             if (string.IsNullOrWhiteSpace(fullName) || string.IsNullOrWhiteSpace(phone) || string.IsNullOrWhiteSpace(email))
             {
                 lblBookingError.Text = "Tenant details not found. Please complete your profile first.";
@@ -143,37 +132,30 @@ namespace pg_findar.Pages
 
             lblBookingError.Visible = false;
 
-            string pgParam = Request.QueryString["id"] ?? Request.QueryString["pgId"];
-            int pgId = 1;
-            if (!string.IsNullOrEmpty(pgParam)) int.TryParse(pgParam, out pgId);
-            if (pgId < 1) pgId = 1;
-
-            // Calculate monthly rent based on room type sharing:
-            // - Single Occupancy = Base rent (e.g., ₹6,500)
-            // - Double Sharing   = Base rent divided by 2 (e.g., ₹3,250)
-            // - Triple Sharing   = Base rent divided by 3 (e.g., ₹2,167)
-            decimal calculatedRent = BaseRentNumeric;
-            if (roomType == "Double Sharing")
+            // Determine monthly rent from DB room type pricing or sharing formula
+            decimal calculatedRent;
+            if (!_roomRents.TryGetValue(roomType, out calculatedRent) || calculatedRent <= 0)
             {
-                calculatedRent = Math.Round(BaseRentNumeric / 2m, 0);
-            }
-            else if (roomType == "Triple Sharing")
-            {
-                calculatedRent = Math.Round(BaseRentNumeric / 3m, 0);
+                calculatedRent = BaseRentNumeric;
+                if (roomType == "Double Sharing")
+                    calculatedRent = Math.Round(BaseRentNumeric / 2m, 0);
+                else if (roomType == "Triple Sharing")
+                    calculatedRent = Math.Round(BaseRentNumeric / 3m, 0);
             }
 
             BookingModel booking = new BookingModel
             {
-                PGId = pgId,
+                PGId = ResolvedPGId,
                 PGName = SelectedPGName,
                 PGLocation = SelectedPGLocation,
                 MonthlyRent = calculatedRent > 0 ? calculatedRent : 6500m,
+                Deposit = SelectedPGDeposit > 0 ? SelectedPGDeposit : 5000m,
                 FullName = fullName,
                 Phone = phone,
                 Email = email,
                 Gender = gender,
                 RoomType = roomType,
-                MoveInDate = string.IsNullOrWhiteSpace(moveInDate) ? DateTime.Today.ToString("yyyy-MM-dd") : moveInDate,
+                MoveInDate = parsedMoveIn.ToString("yyyy-MM-dd"),
                 DurationMonths = duration
             };
 
@@ -183,50 +165,107 @@ namespace pg_findar.Pages
         }
 
         // ============================================================
-        // LoadSelectedPG: loads dynamic PG details if id is passed in URL
+        // LoadSelectedPG: loads dynamic PG details from URL id or first active PG
         // ============================================================
         private void LoadSelectedPG()
         {
             string pgParam = Request.QueryString["id"] ?? Request.QueryString["pgId"];
-            int pgId = 0;
-            if (!string.IsNullOrEmpty(pgParam) && int.TryParse(pgParam, out pgId) && pgId > 0)
-            {
-                try
-                {
-                    using (SqlConnection con = new SqlConnection(DbHelper.ConnectionString))
-                    {
-                        con.Open();
-                        using (SqlCommand cmd = new SqlCommand("SELECT PGName, City, Address, MonthlyRent FROM pgs WHERE PGId = @id", con))
-                        {
-                            cmd.Parameters.AddWithValue("@id", pgId);
-                            using (SqlDataReader r = cmd.ExecuteReader())
-                            {
-                                if (r.Read())
-                                {
-                                    SelectedPGName = r["PGName"].ToString();
-                                    string city = r["City"] != DBNull.Value ? r["City"].ToString() : "Rajkot";
-                                    string addr = r["Address"] != DBNull.Value ? r["Address"].ToString() : "Gujarat";
-                                    SelectedPGLocation = city + ", " + addr;
-                                    
-                                    if (r["MonthlyRent"] != DBNull.Value)
-                                    {
-                                        BaseRentNumeric = Convert.ToDecimal(r["MonthlyRent"]);
-                                    }
-                                    SelectedPGRent = "₹" + BaseRentNumeric.ToString("N0");
+            int pgId;
+            int.TryParse(pgParam, out pgId);
 
-                                    string png = "~/images/" + SelectedPGName + ".png";
-                                    string jpg = "~/images/" + SelectedPGName + ".jpg";
-                                    if (System.IO.File.Exists(Server.MapPath(png)))
-                                        SelectedPGImage = png;
-                                    else if (System.IO.File.Exists(Server.MapPath(jpg)))
-                                        SelectedPGImage = jpg;
-                                }
-                            }
-                        }
+            try
+            {
+                DataTable dt = pgId > 0
+                    ? DbHelper.GetDataTable(
+                        "SELECT TOP 1 p.PGId, p.PGName, p.City, p.Address, p.MonthlyRent, ISNULL(p.SecurityDeposit, 5000) AS SecurityDeposit, " +
+                        "(SELECT TOP 1 img.ImageUrl FROM pgimages img WHERE img.PGId = p.PGId ORDER BY img.IsPrimary DESC, img.ImageId ASC) AS ImageUrl " +
+                        "FROM pgs p WHERE p.PGId = @id",
+                        DbHelper.Param("@id", pgId))
+                    : DbHelper.GetDataTable(
+                        "SELECT TOP 1 p.PGId, p.PGName, p.City, p.Address, p.MonthlyRent, ISNULL(p.SecurityDeposit, 5000) AS SecurityDeposit, " +
+                        "(SELECT TOP 1 img.ImageUrl FROM pgimages img WHERE img.PGId = p.PGId ORDER BY img.IsPrimary DESC, img.ImageId ASC) AS ImageUrl " +
+                        "FROM pgs p WHERE ISNULL(p.IsActive, 1) = 1 ORDER BY p.PGId ASC");
+
+                if (dt.Rows.Count == 0 && pgId > 0)
+                {
+                    dt = DbHelper.GetDataTable(
+                        "SELECT TOP 1 p.PGId, p.PGName, p.City, p.Address, p.MonthlyRent, ISNULL(p.SecurityDeposit, 5000) AS SecurityDeposit, " +
+                        "(SELECT TOP 1 img.ImageUrl FROM pgimages img WHERE img.PGId = p.PGId ORDER BY img.IsPrimary DESC, img.ImageId ASC) AS ImageUrl " +
+                        "FROM pgs p WHERE ISNULL(p.IsActive, 1) = 1 ORDER BY p.PGId ASC");
+                }
+
+                if (dt.Rows.Count == 0) return;
+
+                DataRow r = dt.Rows[0];
+                ResolvedPGId = Convert.ToInt32(r["PGId"]);
+                SelectedPGName = r["PGName"] != DBNull.Value ? r["PGName"].ToString() : SelectedPGName;
+                string city = r["City"] != DBNull.Value ? r["City"].ToString() : "Rajkot";
+                string addr = r["Address"] != DBNull.Value ? r["Address"].ToString() : "Gujarat";
+                SelectedPGLocation = string.IsNullOrEmpty(addr) ? city : city + ", " + addr;
+
+                if (r["MonthlyRent"] != DBNull.Value)
+                    BaseRentNumeric = Convert.ToDecimal(r["MonthlyRent"]);
+                if (r["SecurityDeposit"] != DBNull.Value)
+                    SelectedPGDeposit = Convert.ToDecimal(r["SecurityDeposit"]);
+
+                SelectedPGRent = "₹" + BaseRentNumeric.ToString("N0");
+                string dbImgUrl = r["ImageUrl"] != DBNull.Value ? r["ImageUrl"].ToString() : null;
+                SelectedPGImage = UiHelper.ResolvePGImage(this, SelectedPGName, dbImgUrl);
+            }
+            catch { }
+        }
+
+        private void LoadRoomsForPG(int pgId)
+        {
+            string prevSelected = ddlRoomType.SelectedValue;
+            _roomRents.Clear();
+
+            try
+            {
+                DataTable dt = DbHelper.GetDataTable(
+                    "SELECT RoomType, MonthlyRent FROM rooms WHERE PGId = @id AND ISNULL(IsAvailable, 1) = 1 ORDER BY RoomId ASC",
+                    DbHelper.Param("@id", pgId));
+
+                if (dt.Rows.Count > 0)
+                {
+                    foreach (DataRow row in dt.Rows)
+                    {
+                        string rt = row["RoomType"] != DBNull.Value ? row["RoomType"].ToString().Trim() : "";
+                        decimal rRent = row["MonthlyRent"] != DBNull.Value ? Convert.ToDecimal(row["MonthlyRent"]) : 0m;
+                        if (!string.IsNullOrEmpty(rt) && rRent > 0 && !_roomRents.ContainsKey(rt))
+                            _roomRents[rt] = rRent;
                     }
                 }
-                catch { }
             }
+            catch { }
+
+            if (_roomRents.Count == 0)
+            {
+                _roomRents["Single Occupancy"] = BaseRentNumeric;
+                _roomRents["Double Sharing"] = Math.Round(BaseRentNumeric / 2m, 0);
+                _roomRents["Triple Sharing"] = Math.Round(BaseRentNumeric / 3m, 0);
+            }
+
+            if (!IsPostBack || ddlRoomType.Items.Count == 0)
+            {
+                ddlRoomType.Items.Clear();
+                foreach (KeyValuePair<string, decimal> kvp in _roomRents)
+                    ddlRoomType.Items.Add(new ListItem(kvp.Key, kvp.Key));
+                if (!string.IsNullOrEmpty(prevSelected) && ddlRoomType.Items.FindByValue(prevSelected) != null)
+                    ddlRoomType.SelectedValue = prevSelected;
+            }
+
+            StringBuilder json = new StringBuilder("{");
+            bool first = true;
+            foreach (KeyValuePair<string, decimal> kvp in _roomRents)
+            {
+                if (!first) json.Append(",");
+                first = false;
+                json.Append("\"").Append(HttpUtility.JavaScriptStringEncode(kvp.Key)).Append("\":")
+                    .Append(kvp.Value.ToString("0", CultureInfo.InvariantCulture));
+            }
+            json.Append("}");
+            RoomRentMapJson = json.ToString();
         }
     }
 }

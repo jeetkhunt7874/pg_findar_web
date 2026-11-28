@@ -1,41 +1,54 @@
 using System;
-using System.Data.SqlClient;
+using System.Web;
 using System.Web.UI;
 using pg_findar.Data;
-using pg_findar.Models;
 using pg_findar.Helpers;
-using DbHelper = pg_findar.Data.DbHelper;
+using pg_findar.Models;
 
 namespace pg_findar.Pages
 {
-    public partial class Payment : System.Web.UI.Page
+    public partial class Payment : Page
     {
         protected BookingModel CurrentBooking { get; private set; }
+        public string SelectedPGImage { get; private set; } = "~/images/Green Nest PG.png";
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            CurrentBooking = Session["CurrentBooking"] as BookingModel;
+            DbInitializer.EnsureReady();
+            if (Session["IsLoggedIn"] == null || !(bool)Session["IsLoggedIn"])
+            {
+                Response.Redirect("~/Pages/Login.aspx?ReturnUrl=" + HttpUtility.UrlEncode(Request.RawUrl));
+                return;
+            }
 
+            CurrentBooking = Session["CurrentBooking"] as BookingModel;
             if (CurrentBooking == null)
             {
-                int duration = 1;
-                if (!string.IsNullOrEmpty(Request.QueryString["duration"]))
-                {
-                    int.TryParse(Request.QueryString["duration"], out duration);
-                    if (duration < 1) duration = 1;
-                }
-
-                CurrentBooking = new BookingModel
-                {
-                    DurationMonths = duration
-                };
-                Session["CurrentBooking"] = CurrentBooking;
+                Response.Redirect("~/Pages/Booking.aspx");
+                return;
             }
+
+            ResolveSelectedPGImage();
 
             if (!IsPostBack)
-            {
                 PopulateSummary();
+        }
+
+        private void ResolveSelectedPGImage()
+        {
+            string dbImg = null;
+            try
+            {
+                if (CurrentBooking != null && CurrentBooking.PGId > 0)
+                {
+                    dbImg = DbHelper.ScalarString(
+                        "SELECT TOP 1 ImageUrl FROM pgimages WHERE PGId = @id ORDER BY IsPrimary DESC, ImageId ASC",
+                        DbHelper.Param("@id", CurrentBooking.PGId));
+                }
             }
+            catch { }
+
+            SelectedPGImage = UiHelper.ResolvePGImage(this, CurrentBooking != null ? CurrentBooking.PGName : null, dbImg);
         }
 
         private void PopulateSummary()
@@ -48,151 +61,71 @@ namespace pg_findar.Pages
             lblTotalAmount.Text = "₹" + CurrentBooking.GrandTotal.ToString("N0");
         }
 
-        // Helper: gets current UserID from Session or database
-        private int GetCurrentUserId()
-        {
-            int userId = 0;
-            if (Session["UserID"] != null)
-            {
-                int.TryParse(Session["UserID"].ToString(), out userId);
-            }
-            if (userId == 0 && Session["UserEmail"] != null)
-            {
-                try
-                {
-                    using (SqlConnection conUser = new SqlConnection(DbHelper.ConnectionString))
-                    {
-                        conUser.Open();
-                        SqlCommand cmdUser = new SqlCommand("SELECT TOP 1 UserID FROM Users WHERE Email = @Email", conUser);
-                        cmdUser.Parameters.AddWithValue("@Email", Session["UserEmail"].ToString());
-                        object res = cmdUser.ExecuteScalar();
-                        if (res != null && res != DBNull.Value)
-                        {
-                            userId = Convert.ToInt32(res);
-                            Session["UserID"] = userId;
-                        }
-                    }
-                }
-                catch { }
-            }
-            if (userId == 0)
-            {
-                try
-                {
-                    using (SqlConnection conUser = new SqlConnection(DbHelper.ConnectionString))
-                    {
-                        conUser.Open();
-                        SqlCommand cmdUser = new SqlCommand("SELECT TOP 1 UserID FROM Users ORDER BY UserID ASC", conUser);
-                        object res = cmdUser.ExecuteScalar();
-                        if (res != null && res != DBNull.Value)
-                        {
-                            userId = Convert.ToInt32(res);
-                            Session["UserID"] = userId;
-                        }
-                    }
-                }
-                catch { }
-            }
-            if (userId == 0)
-            {
-                userId = 1;
-                Session["UserID"] = userId;
-            }
-            return userId;
-        }
-
         protected void btnConfirmPayment_Click(object sender, EventArgs e)
         {
             if (CurrentBooking == null)
             {
-                CurrentBooking = new BookingModel();
+                Response.Redirect("~/Pages/Booking.aspx");
+                return;
             }
 
-            // Generate booking reference
-            string bookingRef = "#PGF-" + DateTime.Now.Year + "-" + new Random().Next(1000, 9999);
+            string bookingRef = "#PGF-" + DateTime.Now.Year + "-" + Guid.NewGuid().ToString("N").Substring(0, 4).ToUpperInvariant();
             string paymentMethod = "Cash on Delivery (COD)";
             string transactionId = "TXN" + DateTime.Now.ToString("yyyyMMddHHmmss");
 
             CurrentBooking.BookingReference = bookingRef;
             CurrentBooking.PaymentMethod = paymentMethod;
 
-            int userId = GetCurrentUserId();
-
-            // Validate PGId exists in pgs table
+            int userId = DbHelper.ResolveUserId(Session);
             int pgId = CurrentBooking.PGId > 0 ? CurrentBooking.PGId : 1;
+
             try
             {
-                using (SqlConnection conPG = new SqlConnection(DbHelper.ConnectionString))
+                int exists = DbHelper.ScalarInt(
+                    "SELECT COUNT(*) FROM pgs WHERE PGId = @id",
+                    DbHelper.Param("@id", pgId));
+                if (exists == 0)
                 {
-                    conPG.Open();
-                    SqlCommand cmdCheck = new SqlCommand("SELECT COUNT(*) FROM pgs WHERE PGId = @id", conPG);
-                    cmdCheck.Parameters.AddWithValue("@id", pgId);
-                    int count = Convert.ToInt32(cmdCheck.ExecuteScalar());
-                    if (count == 0)
-                    {
-                        SqlCommand cmdPG = new SqlCommand("SELECT TOP 1 PGId FROM pgs ORDER BY PGId ASC", conPG);
-                        object res = cmdPG.ExecuteScalar();
-                        if (res != null && res != DBNull.Value) pgId = Convert.ToInt32(res);
-                    }
+                    int firstPg = DbHelper.ScalarInt("SELECT TOP 1 PGId FROM pgs ORDER BY PGId ASC");
+                    if (firstPg > 0) pgId = firstPg;
                 }
             }
             catch { }
 
             try
             {
-                using (SqlConnection con = new SqlConnection(DbHelper.ConnectionString))
-                {
-                    con.Open();
+                DateTime moveDate;
+                if (!DateTime.TryParse(CurrentBooking.MoveInDate, out moveDate))
+                    moveDate = DateTime.Today.AddDays(1);
 
-                    // 1. Insert into booking table (matching PG_Finder_DB schema)
-                    string insertBookingQuery = @"INSERT INTO booking 
-                        (bookingref, userid, pgid, roomtype, movedate, durationmonths, monthlyrent, totalamount, bookingstatus, bookingdate) 
-                        VALUES 
-                        (@bookingref, @userid, @pgid, @roomtype, @movedate, @durationmonths, @monthlyrent, @totalamount, 'Confirmed', GETDATE());
-                        SELECT CAST(SCOPE_IDENTITY() AS INT);";
+                int newBookingId = DbHelper.ScalarInt(
+                    "INSERT INTO booking (bookingref, userid, pgid, roomtype, movedate, durationmonths, monthlyrent, totalamount, bookingstatus, bookingdate) " +
+                    "VALUES (@ref, @u, @p, @room, @move, @dur, @rent, @amt, 'Confirmed', GETDATE()); " +
+                    "SELECT CAST(SCOPE_IDENTITY() AS INT);",
+                    DbHelper.Param("@ref", bookingRef),
+                    DbHelper.Param("@u", userId),
+                    DbHelper.Param("@p", pgId),
+                    DbHelper.Param("@room", string.IsNullOrEmpty(CurrentBooking.RoomType) ? "Single Sharing" : CurrentBooking.RoomType),
+                    DbHelper.Param("@move", moveDate),
+                    DbHelper.Param("@dur", CurrentBooking.DurationMonths > 0 ? CurrentBooking.DurationMonths : 1),
+                    DbHelper.Param("@rent", CurrentBooking.MonthlyRent),
+                    DbHelper.Param("@amt", CurrentBooking.GrandTotal));
 
-                    SqlCommand cmdBooking = new SqlCommand(insertBookingQuery, con);
-                    cmdBooking.Parameters.AddWithValue("@bookingref", bookingRef);
-                    cmdBooking.Parameters.AddWithValue("@userid", userId);
-                    cmdBooking.Parameters.AddWithValue("@pgid", pgId);
-                    cmdBooking.Parameters.AddWithValue("@roomtype", string.IsNullOrEmpty(CurrentBooking.RoomType) ? "Single Sharing" : CurrentBooking.RoomType);
+                DbHelper.Execute(
+                    "INSERT INTO payments (BookingId, UserId, PaymentMethod, TransactionId, AmountPaid, PaymentStatus, PaymentDate) " +
+                    "VALUES (@b, @u, @m, @t, @a, 'Success', GETDATE())",
+                    DbHelper.Param("@b", newBookingId),
+                    DbHelper.Param("@u", userId),
+                    DbHelper.Param("@m", paymentMethod),
+                    DbHelper.Param("@t", transactionId),
+                    DbHelper.Param("@a", CurrentBooking.GrandTotal));
 
-                    DateTime moveDate;
-                    if (!DateTime.TryParse(CurrentBooking.MoveInDate, out moveDate))
-                    {
-                        moveDate = DateTime.Today.AddDays(1);
-                    }
-                    cmdBooking.Parameters.AddWithValue("@movedate", moveDate);
-                    cmdBooking.Parameters.AddWithValue("@durationmonths", CurrentBooking.DurationMonths > 0 ? CurrentBooking.DurationMonths : 1);
-                    cmdBooking.Parameters.AddWithValue("@monthlyrent", CurrentBooking.MonthlyRent);
-                    cmdBooking.Parameters.AddWithValue("@totalamount", CurrentBooking.GrandTotal);
-
-                    int newBookingId = Convert.ToInt32(cmdBooking.ExecuteScalar());
-
-                    // 2. Insert into payments table
-                    string insertPaymentQuery = @"INSERT INTO payments 
-                        (BookingId, UserId, PaymentMethod, TransactionId, AmountPaid, PaymentStatus, PaymentDate) 
-                        VALUES 
-                        (@bookingId, @userId, @paymentMethod, @transactionId, @amountPaid, 'Success', GETDATE());";
-
-                    SqlCommand cmdPayment = new SqlCommand(insertPaymentQuery, con);
-                    cmdPayment.Parameters.AddWithValue("@bookingId", newBookingId);
-                    cmdPayment.Parameters.AddWithValue("@userId", userId);
-                    cmdPayment.Parameters.AddWithValue("@paymentMethod", paymentMethod);
-                    cmdPayment.Parameters.AddWithValue("@transactionId", transactionId);
-                    cmdPayment.Parameters.AddWithValue("@amountPaid", CurrentBooking.GrandTotal);
-                    cmdPayment.ExecuteNonQuery();
-                }
-
-                // Persist confirmed booking in session
                 Session["ConfirmedBooking"] = CurrentBooking;
-
                 UiHelper.ShowToast(this, "Booking Confirmed!", "Payment completed successfully! Reference: " + bookingRef, "success", "Confirmation.aspx");
             }
             catch (Exception ex)
             {
-                UiHelper.ShowToast(this, "Notice", "Booking recorded with note: " + ex.Message, "info", "~/Pages/Confirmation.aspx");
-                Session["ConfirmedBooking"] = CurrentBooking;
+                UiHelper.ShowToast(this, "Payment Error", "Could not confirm booking: " + ex.Message, "error");
             }
         }
     }

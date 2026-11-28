@@ -2,7 +2,7 @@
     CodeBehind="Payment.aspx.cs" Inherits="pg_findar.Pages.Payment" %>
 
 <asp:Content ID="headContent" ContentPlaceHolderID="HeadContent" runat="server">
-    <link rel="stylesheet" href="<%= ResolveUrl("~/css/booking.css?v=5") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/css/booking.css?v=7") %>" />
 </asp:Content>
 
     <asp:Content ID="mainContent" ContentPlaceHolderID="MainContent" runat="server">
@@ -52,12 +52,12 @@
                         <h3 class="selected-pg-title">Selected PG</h3>
                         <div class="selected-pg-mini">
                             <div class="selected-pg-thumb">
-                                <img src="<%= ResolveUrl("~/images/Green Nest PG.png") %>" alt="Green Nest PG" />
+                                <img src="<%= ResolveUrl(SelectedPGImage) %>" alt="<%= HttpUtility.HtmlEncode(CurrentBooking.PGName) %>" />
                             </div>
                             <div class="selected-pg-info">
-                                <h4 class="selected-pg-name">Green Nest PG</h4>
-                                <p class="selected-pg-loc"><i class="bi bi-geo-alt"></i> Rajkot, Gujarat</p>
-                                <div class="selected-pg-price">&#8377;6,500 <span>/month</span></div>
+                                <h4 class="selected-pg-name"><%= HttpUtility.HtmlEncode(CurrentBooking.PGName) %></h4>
+                                <p class="selected-pg-loc"><i class="bi bi-geo-alt"></i> <%= HttpUtility.HtmlEncode(CurrentBooking.PGLocation) %></p>
+                                <div class="selected-pg-price">&#8377;<%= CurrentBooking.MonthlyRent.ToString("N0") %> <span>/month</span></div>
                             </div>
                         </div>
                     </div>
@@ -74,7 +74,7 @@
 
                     <!-- Back Navigation Action -->
                     <div>
-                        <button type="button" class="btn-back-step" onclick="location.href='Booking.aspx';">
+                        <button type="button" class="btn-back-step" onclick="location.href='<%= ResolveUrl("~/Pages/Booking.aspx?id=" + CurrentBooking.PGId) %>';">
                             <i class="bi bi-arrow-left"></i>
                             <span>Back to Your Details</span>
                         </button>

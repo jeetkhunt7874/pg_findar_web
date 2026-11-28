@@ -1,4 +1,5 @@
 using System;
+using System.Web;
 using System.Web.UI;
 using pg_findar.Models;
 
@@ -8,6 +9,12 @@ namespace pg_findar.Pages
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session["IsLoggedIn"] == null || !(bool)Session["IsLoggedIn"])
+            {
+                Response.Redirect("~/Pages/Login.aspx?ReturnUrl=" + HttpUtility.UrlEncode(Request.RawUrl));
+                return;
+            }
+
             if (!IsPostBack)
             {
                 BookingModel booking = Session["ConfirmedBooking"] as BookingModel
@@ -15,25 +22,18 @@ namespace pg_findar.Pages
 
                 if (booking == null)
                 {
-                    int duration = 1;
-                    if (!string.IsNullOrEmpty(Request.QueryString["duration"]))
-                    {
-                        int.TryParse(Request.QueryString["duration"], out duration);
-                        if (duration < 1) duration = 1;
-                    }
-
-                    booking = new BookingModel
-                    {
-                        DurationMonths = duration
-                    };
+                    Response.Redirect("~/Pages/MyBookings.aspx");
+                    return;
                 }
 
                 // Bind server-calculated data to the UI
-                lblBookingRef.Text = booking.BookingReference;
-                lblPGName.Text = booking.PGName + ", " + booking.PGLocation;
-                lblMoveInDate.Text = booking.MoveInDate;
+                lblBookingRef.Text = Server.HtmlEncode(booking.BookingReference);
+                lblPGName.Text = Server.HtmlEncode(string.IsNullOrEmpty(booking.PGLocation)
+                    ? booking.PGName
+                    : booking.PGName + ", " + booking.PGLocation);
+                lblMoveInDate.Text = Server.HtmlEncode(booking.MoveInDate);
                 lblDuration.Text = booking.DurationMonths + (booking.DurationMonths == 1 ? " Month" : " Months");
-                lblPaymentMode.Text = booking.PaymentMethod;
+                lblPaymentMode.Text = Server.HtmlEncode(booking.PaymentMethod);
                 lblPayableAmount.Text = "₹" + booking.GrandTotal.ToString("N0");
 
                 litConfirmationSubtext.Text = string.Format(
