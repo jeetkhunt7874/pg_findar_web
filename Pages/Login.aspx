@@ -17,7 +17,15 @@
         <link rel="stylesheet"
             href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
         <!-- Login Specific Stylesheet -->
-        <link rel="stylesheet" href="../css/login.css?v=15" />
+        <link rel="stylesheet" href="../css/login.css?v=17" />
+        <!-- SweetAlert2 & Custom Popup Styling -->
+        <link rel="stylesheet" href="../css/swal-custom.css?v=1" />
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script type="text/javascript">
+            (function () {
+                document.documentElement.classList.remove("dark-theme");
+            })();
+        </script>
     </head>
 
     <body>
@@ -84,7 +92,7 @@
                     </div>
 
                     <!-- Links Row -->
-                    <div class="form-links-row" style="justify-content: flex-end;">
+                    <div class="form-links-row">
                         <a href="ForgotPassword.aspx" class="forgot-link">Forgot Password ?</a>
                     </div>
 

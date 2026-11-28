@@ -2,7 +2,7 @@
     CodeBehind="Contact.aspx.cs" Inherits="pg_findar.Pages.Contact" %>
 
         <asp:Content ID="headContent" ContentPlaceHolderID="HeadContent" runat="server">
-        <link rel="stylesheet" href="<%= ResolveUrl("~/css/contact.css?v=2") %>" />
+        <link rel="stylesheet" href="<%= ResolveUrl("~/css/contact.css?v=3") %>" />
     </asp:Content>
 
     <asp:Content ID="mainContent" ContentPlaceHolderID="MainContent" runat="server">

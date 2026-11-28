@@ -30,7 +30,10 @@ namespace pg_findar.AdminPages
         protected global::System.Web.UI.WebControls.TextBox txtLocation;
         protected global::System.Web.UI.WebControls.TextBox txtRent;
         protected global::System.Web.UI.WebControls.TextBox txtRooms;
+        protected global::System.Web.UI.WebControls.DropDownList ddlPropertyType;
+        protected global::System.Web.UI.WebControls.DropDownList ddlGender;
         protected global::System.Web.UI.WebControls.DropDownList ddlStatus;
+        protected global::System.Web.UI.WebControls.FileUpload fuImage;
         protected global::System.Web.UI.WebControls.DropDownList ddlImage;
         protected global::System.Web.UI.WebControls.Button btnCancel;
         protected global::System.Web.UI.WebControls.Button btnSave;

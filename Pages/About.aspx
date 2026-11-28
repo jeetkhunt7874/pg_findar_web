@@ -2,7 +2,7 @@
     CodeBehind="About.aspx.cs" Inherits="pg_findar.Pages.About" %>
 
 <asp:Content ID="headContent" ContentPlaceHolderID="HeadContent" runat="server">
-    <link rel="stylesheet" href="<%= ResolveUrl("~/css/about.css?v=4") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/css/about.css?v=5") %>" />
 </asp:Content>
 
 <asp:Content ID="mainContent" ContentPlaceHolderID="MainContent" runat="server">

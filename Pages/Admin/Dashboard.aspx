@@ -5,53 +5,72 @@
 
 <asp:Content ID="Content2" ContentPlaceHolderID="AdminContent" runat="server">
 
-    <!-- HEADER -->
+    <!-- HEADER: Dynamic Admin Greeting & Info -->
     <div class="page-head">
         <div>
             <h1>Dashboard</h1>
-            <p>Welcome back, Admin User. Here's what's happening today.</p>
+            <p>Welcome back, <strong><%= AdminName %></strong>. Here's what's happening today.</p>
         </div>
         <div class="head-actions">
             <a class="bell" href="<%= ResolveUrl("~/Pages/Admin/Bookings.aspx?status=Pending") %>" title="Pending approvals">
                 <i class="bi bi-bell"></i>
-                <span class="dot">3</span>
+                <asp:Label ID="lblBell" runat="server" CssClass="dot" Text="0" />
             </a>
             <div class="admin-chip">
-                <span class="avatar av-1">AU</span>
-                Admin User
+                <span class="avatar av-1"><%= AdminInitials %></span>
+                <%= AdminName %>
             </div>
         </div>
     </div>
 
-    <!-- STAT CARDS -->
+    <!-- STAT CARDS: Dynamic counts from database -->
     <div class="stat-grid cols-4">
+        <!-- Card 1: Total Users -->
         <div class="stat-card stack">
             <div class="stat-top">
                 <span class="stat-icon ic-grey"><i class="bi bi-people"></i></span>
-                <span class="growth up"><i class="bi bi-arrow-up-short"></i> +12.5%</span>
+                <asp:Label ID="lblUsersGrowth" runat="server" CssClass="growth up"><i class="bi bi-arrow-up-short"></i> +12.5%</asp:Label>
             </div>
-            <div><div class="stat-label">Total Users</div><div class="stat-value">1,248</div></div>
+            <div>
+                <div class="stat-label">Total Users</div>
+                <div class="stat-value"><asp:Literal ID="litUsers" runat="server">0</asp:Literal></div>
+            </div>
         </div>
+
+        <!-- Card 2: Total Properties -->
         <div class="stat-card stack">
             <div class="stat-top">
                 <span class="stat-icon ic-warm"><i class="bi bi-houses"></i></span>
-                <span class="growth up"><i class="bi bi-arrow-up-short"></i> +8.2%</span>
+                <asp:Label ID="lblPropertiesGrowth" runat="server" CssClass="growth up"><i class="bi bi-arrow-up-short"></i> +8.2%</asp:Label>
             </div>
-            <div><div class="stat-label">Properties</div><div class="stat-value">48</div></div>
+            <div>
+                <div class="stat-label">Properties</div>
+                <div class="stat-value"><asp:Literal ID="litProperties" runat="server">0</asp:Literal></div>
+            </div>
         </div>
+
+        <!-- Card 3: Total Bookings -->
         <div class="stat-card stack">
             <div class="stat-top">
                 <span class="stat-icon ic-grey"><i class="bi bi-journal-bookmark"></i></span>
-                <span class="growth up"><i class="bi bi-arrow-up-short"></i> +15.4%</span>
+                <asp:Label ID="lblBookingsGrowth" runat="server" CssClass="growth up"><i class="bi bi-arrow-up-short"></i> +15.4%</asp:Label>
             </div>
-            <div><div class="stat-label">Total Bookings</div><div class="stat-value">312</div></div>
+            <div>
+                <div class="stat-label">Total Bookings</div>
+                <div class="stat-value"><asp:Literal ID="litBookings" runat="server">0</asp:Literal></div>
+            </div>
         </div>
+
+        <!-- Card 4: Total Revenue -->
         <div class="stat-card stack">
             <div class="stat-top">
                 <span class="stat-icon ic-dark"><i class="bi bi-cash-stack"></i></span>
-                <span class="growth up"><i class="bi bi-arrow-up-short"></i> +22.1%</span>
+                <asp:Label ID="lblRevenueGrowth" runat="server" CssClass="growth up"><i class="bi bi-arrow-up-short"></i> +22.1%</asp:Label>
             </div>
-            <div><div class="stat-label">Total Revenue</div><div class="stat-value">&#8377;14,80,000</div></div>
+            <div>
+                <div class="stat-label">Total Revenue</div>
+                <div class="stat-value"><asp:Literal ID="litRevenue" runat="server">&#8377;0</asp:Literal></div>
+            </div>
         </div>
     </div>
 
@@ -65,54 +84,59 @@
 
             <div class="table-scroll">
                 <table class="data-table">
-                    <thead><tr><th>USER</th><th>PG NAME</th><th>DATE</th><th>AMOUNT</th><th>STATUS</th></tr></thead>
+                    <thead>
+                        <tr>
+                            <th>USER</th>
+                            <th>PG NAME</th>
+                            <th>DATE</th>
+                            <th>AMOUNT</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
                     <tbody>
-                        <tr>
-                            <td><div class="cell-user"><span class="avatar av-0">AS</span>Aarav Sharma</div></td>
-                            <td>Green Park Luxury PG</td>
-                            <td>Oct 05, 2024</td>
-                            <td class="num">&#8377;12,500</td>
-                            <td><span class="badge badge-green">Confirmed</span></td>
-                        </tr>
-                        <tr>
-                            <td><div class="cell-user"><span class="avatar av-1">PP</span>Priya Patel</div></td>
-                            <td>Sunshine Haven PG</td>
-                            <td>Oct 04, 2024</td>
-                            <td class="num">&#8377;15,000</td>
-                            <td><span class="badge badge-amber">Pending</span></td>
-                        </tr>
-                        <tr>
-                            <td><div class="cell-user"><span class="avatar av-2">RM</span>Rohan Mehta</div></td>
-                            <td>Comfort Stays Boys PG</td>
-                            <td>Oct 03, 2024</td>
-                            <td class="num">&#8377;9,800</td>
-                            <td><span class="badge badge-green">Confirmed</span></td>
-                        </tr>
-                        <tr>
-                            <td><div class="cell-user"><span class="avatar av-3">NK</span>Neha Kapoor</div></td>
-                            <td>Urban Living Girls Hostel</td>
-                            <td>Oct 02, 2024</td>
-                            <td class="num">&#8377;14,200</td>
-                            <td><span class="badge badge-red">Cancelled</span></td>
-                        </tr>
-                        <tr>
-                            <td><div class="cell-user"><span class="avatar av-4">SN</span>Suresh Nair</div></td>
-                            <td>Royal Residency PG</td>
-                            <td>Oct 01, 2024</td>
-                            <td class="num">&#8377;11,000</td>
-                            <td><span class="badge badge-green">Confirmed</span></td>
-                        </tr>
+                        <asp:Repeater ID="rptRecent" runat="server">
+                            <ItemTemplate>
+                                <tr>
+                                    <td>
+                                        <div class="cell-user">
+                                            <span class="avatar <%# GetAvatarClass(Container.ItemIndex) %>">
+                                                <%# GetInitials(Eval("UserName")) %>
+                                            </span>
+                                            <%# Eval("UserName") %>
+                                        </div>
+                                    </td>
+                                    <td><%# Eval("PropertyName") %></td>
+                                    <td><%# Eval("CreatedDate", "{0:MMM dd, yyyy}") %></td>
+                                    <td class="num">&#8377;<%# Convert.ToDecimal(Eval("Amount")).ToString("N0") %></td>
+                                    <td>
+                                        <span class="badge <%# GetStatusBadgeClass(Eval("Status")) %>">
+                                            <%# Eval("Status") %>
+                                        </span>
+                                    </td>
+                                </tr>
+                            </ItemTemplate>
+                        </asp:Repeater>
+
+                        <asp:Panel ID="pnlEmpty" runat="server" Visible="false">
+                            <tr>
+                                <td colspan="5" style="text-align: center; padding: 28px; color: #64748b;">
+                                    <i class="bi bi-inbox" style="font-size: 26px; display: block; margin-bottom: 8px; color: #94a3b8;"></i>
+                                    No bookings found yet.
+                                </td>
+                            </tr>
+                        </asp:Panel>
                     </tbody>
                 </table>
             </div>
         </section>
 
+        <!-- Quick Actions Sidebar -->
         <aside class="quick-actions">
             <h3>Quick Actions</h3>
             <div class="qa-grid">
                 <a class="qa-tile" href="<%= ResolveUrl("~/Pages/Admin/Properties.aspx?action=add") %>"><i class="bi bi-building-add"></i>Add PG</a>
                 <a class="qa-tile" href="<%= ResolveUrl("~/Pages/Admin/Users.aspx?action=add") %>"><i class="bi bi-person-plus"></i>Add User</a>
-                <a class="qa-tile" href="<%= ResolveUrl("~/Pages/Admin/Bookings.aspx") %>"><i class="bi bi-file-earmark-text"></i>Reports</a>
+                <asp:LinkButton ID="btnReports" runat="server" CssClass="qa-tile" OnClick="btnReports_Click"><i class="bi bi-file-earmark-text"></i>Reports</asp:LinkButton>
                 <a class="qa-tile" href="<%= ResolveUrl("~/Pages/Admin/Reviews.aspx") %>"><i class="bi bi-envelope"></i>Messages</a>
             </div>
         </aside>

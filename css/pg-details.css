@@ -30,30 +30,50 @@
 
 /* ===== PHOTO GALLERY ===== */
 .gallery-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1.5px solid #dceee2;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08), 0 3px 10px rgba(21, 56, 43, 0.05);
+}
+
+.gallery-container:has(.gallery-side),
+.gallery-container.has-side-gallery {
     display: grid;
     grid-template-columns: 1.4fr 0.8fr;
     gap: 14px;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+    border: none;
+    background: transparent;
 }
 
 .gallery-main {
     position: relative;
-    height: 380px;
+    width: 100%;
+    height: 400px;
     overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f8fafc;
 }
 
 .gallery-main img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
     display: block;
+    margin: 0 auto;
+    border-radius: 16px;
     transition: transform 0.4s ease;
 }
 
 .gallery-main:hover img {
-    transform: scale(1.03);
+    transform: scale(1.02);
 }
 
 .gallery-side {
@@ -350,6 +370,18 @@
     border-color: #0e3d30;
 }
 
+.btn-contact-owner.saved-wishlist {
+    background: #ecfdf5 !important;
+    color: #065f46 !important;
+    border-color: #10b981 !important;
+}
+
+.btn-contact-owner.saved-wishlist:hover {
+    background: #fef2f2 !important;
+    color: #991b1b !important;
+    border-color: #ef4444 !important;
+}
+
 .booking-phone {
     display: flex;
     align-items: center;
@@ -435,3 +467,86 @@
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
+/* ============================================================
+   THEME STYLES (Light Theme & Website-Relevant Dark Theme)
+   ============================================================ */
+
+/* LIGHT THEME */
+html.light-theme .details-page-container {
+    background-color: #f7f9f8 !important;
+}
+html.light-theme .details-card,
+html.light-theme .booking-sidebar-card {
+    background-color: #ffffff !important;
+    border-color: #e2e8f0 !important;
+}
+
+/* DARK THEME (Website-Relevant Deep Forest Teal) */
+html.dark-theme,
+html.dark-theme body {
+    background-color: #081a17 !important;
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .details-page-container {
+    background-color: #081a17 !important;
+}
+
+html.dark-theme .details-card,
+html.dark-theme .booking-sidebar-card,
+html.dark-theme .pg-details-card,
+html.dark-theme .reviews-card,
+html.dark-theme .amenities-card {
+    background-color: #0d2824 !important;
+    border: 1.5px solid #184740 !important;
+    color: #e6f7f4 !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4) !important;
+}
+
+html.dark-theme .card-title,
+html.dark-theme .property-title,
+html.dark-theme .sidebar-price-val {
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .property-location,
+html.dark-theme .property-desc,
+html.dark-theme .amenity-name,
+html.dark-theme .rule-item span,
+html.dark-theme .review-text,
+html.dark-theme .sidebar-price-sub,
+html.dark-theme .sidebar-price-unit {
+    color: #9ec7c1 !important;
+}
+
+html.dark-theme .amenity-cell {
+    background-color: #051311 !important;
+    border: 1px solid #184740 !important;
+}
+
+html.dark-theme .amenity-cell i {
+    color: #2dd4bf !important;
+}
+
+html.dark-theme .rule-item i {
+    color: #f87171 !important;
+}
+
+html.dark-theme .btn-book-now,
+html.dark-theme .btn-schedule-visit {
+    background-color: #164e4b !important;
+    color: #ffffff !important;
+}
+
+html.dark-theme .btn-book-now:hover,
+html.dark-theme .btn-schedule-visit:hover {
+    background-color: #1d6460 !important;
+}
+
+html.dark-theme .btn-save-wishlist {
+    background-color: #051311 !important;
+    border: 1.5px solid #184740 !important;
+    color: #2dd4bf !important;
+}
+

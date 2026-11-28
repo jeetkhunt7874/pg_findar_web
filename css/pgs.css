@@ -185,22 +185,24 @@
 .btn-apply-filters {
     width: 100%;
     padding: 12px;
-    background: #e2e8f0;
-    color: #374151;
+    background: #15382b;
+    color: #ffffff;
     border: none;
     border-radius: 10px;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
-    transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    margin-top: 4px;
+    transition: all 0.25s ease;
+    margin-top: 10px;
+    box-shadow: 0 4px 12px rgba(21, 56, 43, 0.2);
+    display: inline-block;
+    text-align: center;
 }
 
 .btn-apply-filters:hover {
-    background: #15382b;
-    color: #ffffff;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(21, 56, 43, 0.2);
+    background: #0d251c;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(21, 56, 43, 0.3);
 }
 
 /* ===== RIGHT CONTENT: PGs LIST ===== */
@@ -323,6 +325,31 @@
 
 .pg-horizontal-card:hover .pg-card-media img {
     transform: scale(1.05);
+}
+
+.pg-no-img-ph {
+    width: 100%;
+    height: 100%;
+    min-height: 185px;
+    background: #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    gap: 8px;
+    border-right: 1px solid #e2e8f0;
+}
+
+.pg-no-img-ph i {
+    font-size: 2.2rem;
+    color: #94a3b8;
+}
+
+.pg-no-img-ph span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #64748b;
 }
 
 .pg-rating-badge {
@@ -505,6 +532,16 @@
     box-shadow: 0 2px 8px rgba(21, 56, 43, 0.25);
 }
 
+.page-btn.disabled,
+.page-btn[disabled] {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+    border-color: #e5e7eb;
+    background: #f9fafb;
+    color: #9ca3af;
+}
+
 .page-dots {
     font-size: 14px;
     color: #6b7280;
@@ -577,3 +614,92 @@
         width: 100%;
     }
 }
+
+/* ============================================================
+   THEME STYLES (Light Theme & Website-Relevant Dark Theme)
+   ============================================================ */
+
+/* LIGHT THEME */
+html.light-theme .pgs-page-container {
+    background-color: #f7f9f8 !important;
+}
+html.light-theme .filters-card,
+html.light-theme .pg-horizontal-card {
+    background-color: #ffffff !important;
+    border-color: #e2e8f0 !important;
+}
+
+/* DARK THEME (Website-Relevant Deep Forest Teal) */
+html.dark-theme,
+html.dark-theme body {
+    background-color: #081a17 !important;
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .pgs-page-container {
+    background-color: #081a17 !important;
+}
+
+html.dark-theme .filters-card,
+html.dark-theme .pg-horizontal-card {
+    background-color: #0d2824 !important;
+    border: 1.5px solid #184740 !important;
+    color: #e6f7f4 !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4) !important;
+}
+
+html.dark-theme .filters-card:hover,
+html.dark-theme .pg-horizontal-card:hover {
+    border-color: #2dd4bf !important;
+}
+
+html.dark-theme .pg-name,
+html.dark-theme .filters-title,
+html.dark-theme .filter-group-title,
+html.dark-theme .pgs-title-group h1 {
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .pg-location,
+html.dark-theme .pg-desc,
+html.dark-theme .pgs-title-group p,
+html.dark-theme .checkbox-item label,
+html.dark-theme .price-values,
+html.dark-theme .sort-label {
+    color: #9ec7c1 !important;
+}
+
+html.dark-theme .pg-amenity-tag {
+    background-color: #051311 !important;
+    border-color: #184740 !important;
+    color: #8cb9b3 !important;
+}
+
+html.dark-theme .pg-price-val {
+    color: #34d399 !important;
+}
+
+html.dark-theme .pg-price-unit {
+    color: #8cb9b3 !important;
+}
+
+html.dark-theme .btn-details {
+    background-color: #164e4b !important;
+    color: #ffffff !important;
+}
+
+html.dark-theme .btn-details:hover {
+    background-color: #1d6460 !important;
+}
+
+html.dark-theme .sort-select,
+html.dark-theme .location-select {
+    background-color: #051311 !important;
+    border-color: #184740 !important;
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .filter-divider {
+    border-color: #184740 !important;
+}
+

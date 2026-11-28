@@ -380,3 +380,140 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* ============================================================
+   THEME STYLES (Light Theme & Website-Relevant Dark Theme)
+   ============================================================ */
+
+/* LIGHT THEME */
+html.light-theme .contact-hero {
+    background: linear-gradient(180deg, #ebf3ee 0%, #f7f9f8 100%) !important;
+}
+html.light-theme .contact-content {
+    background-color: #ffffff !important;
+}
+html.light-theme .contact-form-section,
+html.light-theme .contact-info-card {
+    background-color: #ffffff !important;
+    border-color: #eef2f0 !important;
+    color: #1e293b !important;
+}
+
+/* DARK THEME (Website-Relevant Deep Forest Teal) */
+html.dark-theme,
+html.dark-theme body {
+    background-color: #081a17 !important;
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .contact-hero {
+    background: linear-gradient(180deg, #051311 0%, #0a211e 100%) !important;
+    border-bottom: 1px solid #143d37 !important;
+}
+
+html.dark-theme .contact-hero-badge {
+    background-color: #0d2824 !important;
+    border: 1px solid #184740 !important;
+    color: #2dd4bf !important;
+}
+
+html.dark-theme .contact-hero h1 {
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .contact-hero p {
+    color: #9ec7c1 !important;
+}
+
+html.dark-theme .contact-content,
+html.dark-theme .faq-section {
+    background-color: #081a17 !important;
+}
+
+html.dark-theme .contact-form-section {
+    background-color: #0d2824 !important;
+    border: 1.5px solid #184740 !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4) !important;
+}
+
+html.dark-theme .contact-form-section h2 {
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .contact-form-section h2::after {
+    background-color: #2dd4bf !important;
+}
+
+html.dark-theme .form-group label {
+    color: #9ec7c1 !important;
+}
+
+html.dark-theme .form-group input,
+html.dark-theme .form-group textarea {
+    background-color: #051311 !important;
+    border: 1.5px solid #184740 !important;
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .form-group input:focus,
+html.dark-theme .form-group textarea:focus {
+    border-color: #2dd4bf !important;
+    box-shadow: 0 0 0 3.5px rgba(45, 212, 191, 0.15) !important;
+}
+
+html.dark-theme .form-group input::placeholder,
+html.dark-theme .form-group textarea::placeholder {
+    color: #5d8a83 !important;
+}
+
+html.dark-theme .btn-submit {
+    background-color: #164e4b !important;
+    color: #ffffff !important;
+}
+
+html.dark-theme .btn-submit:hover {
+    background-color: #1d6460 !important;
+}
+
+html.dark-theme .contact-info-section h2 {
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .contact-info-section h2::after {
+    background-color: #2dd4bf !important;
+}
+
+html.dark-theme .contact-info-card {
+    background-color: #0d2824 !important;
+    border: 1.5px solid #184740 !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3) !important;
+}
+
+html.dark-theme .contact-info-card:hover {
+    border-color: #2dd4bf !important;
+}
+
+html.dark-theme .contact-info-icon {
+    background-color: #051311 !important;
+    color: #2dd4bf !important;
+    border: 1px solid #184740 !important;
+}
+
+html.dark-theme .contact-info-card:hover .contact-info-icon {
+    background-color: #164e4b !important;
+    color: #ffffff !important;
+}
+
+html.dark-theme .contact-info-content h3 {
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .contact-info-content p,
+html.dark-theme .contact-info-content p a {
+    color: #9ec7c1 !important;
+}
+
+html.dark-theme .contact-info-content p a:hover {
+    color: #2dd4bf !important;
+}
+

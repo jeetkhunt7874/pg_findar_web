@@ -1,7 +1,6 @@
 <%@ Page Title="My Profile - PG Finder" Language="C#" MasterPageFile="~/MasterPages/User.Master" AutoEventWireup="true" CodeBehind="Profile.aspx.cs" Inherits="pg_findar.Pages.Profile" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
-    <link rel="stylesheet" href="<%= ResolveUrl("~/css/profile.css?v=1") %>" />
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="UserContent" runat="server">
@@ -22,27 +21,76 @@
     <div class="profile-hero-card">
         <div class="hero-left">
             <div class="avatar-wrapper">
-                <img src="<%= ResolveUrl("~/images/user-avatar.jpg") %>" alt="Profile Photo" class="hero-avatar" />
-                <div class="avatar-edit-badge" title="Change Avatar" onclick="alert('Select image to change avatar');">
+                <!-- Profile picture — shows saved photo from database -->
+                <asp:Image ID="imgAvatar" runat="server" AlternateText="Profile Photo" CssClass="hero-avatar"
+                     style="cursor:pointer;" title="Click to change photo" />
+
+                <!-- Small pencil badge on the avatar -->
+                <div class="avatar-edit-badge" title="Change Photo"
+                     onclick="document.getElementById('<%= fuPhoto.ClientID %>').click();"
+                     style="cursor:pointer;">
                     <i class="bi bi-pencil-fill"></i>
                 </div>
             </div>
             <div class="hero-info">
-                <h2><asp:Label ID="lblDisplayName" runat="server">Rahul Mehta</asp:Label></h2>
+                <h2><asp:Label ID="lblDisplayName" runat="server">User</asp:Label></h2>
                 <div class="hero-meta">
                     <i class="bi bi-envelope"></i>
-                    <span><asp:Label ID="lblDisplayEmail" runat="server">rahulmehta@gmail.com</asp:Label></span>
+                    <span><asp:Label ID="lblDisplayEmail" runat="server"></asp:Label></span>
                 </div>
                 <div class="hero-meta">
                     <i class="bi bi-telephone"></i>
-                    <span><asp:Label ID="lblDisplayPhone" runat="server">9876543210</asp:Label></span>
+                    <span><asp:Label ID="lblDisplayPhone" runat="server"></asp:Label></span>
                 </div>
             </div>
         </div>
         <div class="hero-right">
-            <button type="button" class="btn-outline-teal" onclick="alert('Viewing Public Profile');">View Public Profile</button>
-            <button type="button" class="btn-solid-teal" onclick="alert('Edit Profile Photo');">Edit Profile Photo</button>
+            <!-- Edit Profile Photo button → opens file browser -->
+            <button type="button" class="btn-solid-teal"
+                    onclick="document.getElementById('<%= fuPhoto.ClientID %>').click();">
+                <i class="bi bi-camera"></i> Edit Profile Photo
+            </button>
         </div>
+    </div>
+
+    <%-- ASP.NET FileUpload control (hidden) + hidden button to trigger server upload --%>
+    <%-- When user picks a file → JavaScript auto-clicks the hidden upload button → server saves it --%>
+    <asp:FileUpload ID="fuPhoto" runat="server" style="display:none;" accept="image/*" />
+    <asp:Button ID="btnUploadPhoto" runat="server" Text="Upload" style="display:none;"
+                OnClick="btnUploadPhoto_Click" />
+
+    <!-- PROFILE STATS ROW: SAVED PGS, BOOKINGS, REVIEWS -->
+    <div class="profile-stats-grid">
+        <a href="<%= ResolveUrl("~/Pages/SavedPGs.aspx") %>" class="profile-stat-card">
+            <div class="profile-stat-icon stat-saved">
+                <i class="bi bi-heart-fill"></i>
+            </div>
+            <div>
+                <div class="profile-stat-count"><asp:Label ID="lblSavedCount" runat="server" Text="0"></asp:Label></div>
+                <div class="profile-stat-label">Saved PGs (Wishlist)</div>
+                <div class="profile-stat-sub"><asp:Label ID="lblSavedNames" runat="server" Text=""></asp:Label></div>
+            </div>
+        </a>
+
+        <a href="<%= ResolveUrl("~/Pages/MyBookings.aspx") %>" class="profile-stat-card">
+            <div class="profile-stat-icon stat-bookings">
+                <i class="bi bi-calendar-check-fill"></i>
+            </div>
+            <div>
+                <div class="profile-stat-count"><asp:Label ID="lblBookingsCount" runat="server" Text="0"></asp:Label></div>
+                <div class="profile-stat-label">My Bookings</div>
+            </div>
+        </a>
+
+        <a href="<%= ResolveUrl("~/Pages/Reviews.aspx") %>" class="profile-stat-card">
+            <div class="profile-stat-icon stat-reviews">
+                <i class="bi bi-star-fill"></i>
+            </div>
+            <div>
+                <div class="profile-stat-count"><asp:Label ID="lblReviewsCount" runat="server" Text="0"></asp:Label></div>
+                <div class="profile-stat-label">My Reviews</div>
+            </div>
+        </a>
     </div>
 
     <!-- TWO COLUMNS GRID -->
@@ -281,5 +329,46 @@
                 icon.className = 'bi bi-circle';
             }
         }
+
+        // -------------------------------------------------------
+        // When user selects a photo → show preview then auto-upload to server
+        // -------------------------------------------------------
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // Get the ASP.NET FileUpload control by its ClientID
+            var fuInput = document.getElementById('<%= fuPhoto.ClientID %>');
+            var uploadBtn = document.getElementById('<%= btnUploadPhoto.ClientID %>');
+
+            if (fuInput) {
+                fuInput.addEventListener("change", function () {
+
+                    if (!fuInput.files || !fuInput.files[0]) return;
+
+                    var file = fuInput.files[0];
+
+                    // Only allow image files
+                    if (!file.type.startsWith("image/")) {
+                        alert("Please select an image file (jpg, png, gif, etc.)");
+                        return;
+                    }
+
+                    // Step 1: Show a live preview on screen immediately
+                    var reader = new FileReader();
+                    reader.onload = function (e) {
+                        var avatar = document.getElementById('<%= imgAvatar.ClientID %>');
+                        if (avatar) {
+                            avatar.src = e.target.result; // show selected photo right away
+                        }
+                    };
+                    reader.readAsDataURL(file);
+
+                    // Step 2: Auto-click the hidden upload button to send photo to server
+                    // This triggers a postback → C# code saves the file permanently
+                    if (uploadBtn) {
+                        uploadBtn.click();
+                    }
+                });
+            }
+        });
     </script>
 </asp:Content>

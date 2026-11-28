@@ -11,10 +11,25 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="<%= ResolveUrl("~/css/admin.css?v=1") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/css/swal-custom.css?v=1") %>" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="text/javascript">
+        // Apply saved theme (light-theme or dark-theme) immediately on load across all pages
+        (function () {
+            var theme = localStorage.getItem("pg_theme");
+            if (theme === "dark") {
+                document.documentElement.classList.remove("light-theme");
+                document.documentElement.classList.add("dark-theme");
+            } else {
+                document.documentElement.classList.remove("dark-theme");
+                document.documentElement.classList.add("light-theme");
+            }
+        })();
+    </script>
     <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
 </head>
 <body>
-    <form id="form1" runat="server">
+    <form id="form1" runat="server" enctype="multipart/form-data">
         <div class="admin-shell">
 
             <!-- ============ SIDEBAR ============ -->
@@ -103,6 +118,77 @@
             document.addEventListener("keydown", function (e) {
                 if (e.key === "Escape") { closeMenus(); closeLogout(); }
             });
+        </script>
+        <!-- Professional Confirmation Dialog Wrapper for Delete Actions -->
+        <script>
+            function confirmDelete(btn, message) {
+                if (btn && btn.dataset && btn.dataset.confirmed === "true") {
+                    btn.dataset.confirmed = "";
+                    return true;
+                }
+
+                if (typeof Swal !== 'undefined') {
+                    Swal.fire({
+                        title: 'Are you sure?',
+                        text: message || 'Are you sure you want to delete this user?',
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#e11d48',
+                        cancelButtonColor: '#64748b',
+                        confirmButtonText: '<i class="bi bi-trash"></i> Yes, Delete',
+                        cancelButtonText: 'Cancel',
+                        reverseButtons: true,
+                        customClass: {
+                            popup: 'pg-swal-popup',
+                            confirmButton: 'swal2-danger'
+                        }
+                    }).then(function (result) {
+                        if (result.isConfirmed) {
+                            if (btn && btn.dataset) {
+                                btn.dataset.confirmed = "true";
+                            }
+                            if (btn && btn.href && btn.href.indexOf("javascript:") === 0) {
+                                var js = btn.href.substring(11);
+                                try {
+                                    eval(js);
+                                    return;
+                                } catch (e) { }
+                            }
+                            if (btn && typeof btn.click === "function") {
+                                btn.click();
+                            }
+                        }
+                    });
+                    return false;
+                }
+
+                return confirm(message || 'Are you sure you want to delete this user?');
+            }
+        </script>
+        <!-- Professional Popup Wrapper for all alert() calls -->
+        <script>
+            (function () {
+                var origAlert = window.alert;
+                window.alert = function (msg) {
+                    if (typeof Swal !== 'undefined') {
+                        var isSuccess = /success|thank|saved|completed|confirmed/i.test(msg);
+                        var isError = /error|invalid|fail|incorrect|already/i.test(msg);
+                        var icon = isSuccess ? 'success' : (isError ? 'error' : 'info');
+                        var title = isSuccess ? 'Success' : (isError ? 'Notice' : 'Admin Panel');
+                        var btnColor = isError ? '#e11d48' : '#164e4b';
+                        Swal.fire({
+                            title: title,
+                            text: msg,
+                            icon: icon,
+                            confirmButtonColor: btnColor,
+                            confirmButtonText: 'OK',
+                            customClass: { popup: 'pg-swal-popup' }
+                        });
+                    } else {
+                        origAlert(msg);
+                    }
+                };
+            })();
         </script>
     </form>
 </body>

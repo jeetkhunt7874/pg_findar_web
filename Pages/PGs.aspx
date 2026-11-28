@@ -1,7 +1,7 @@
 <%@ Page Title="PGs" Language="C#" MasterPageFile="~/MasterPages/Site.Master" AutoEventWireup="true" CodeBehind="PGs.aspx.cs" Inherits="pg_findar.Pages.PGs" %>
 
 <asp:Content ID="headContent" ContentPlaceHolderID="HeadContent" runat="server">
-    <link rel="stylesheet" href="<%= ResolveUrl("~/css/pgs.css?v=1") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/css/pgs.css?v=2") %>" />
 </asp:Content>
 
 <asp:Content ID="mainContent" ContentPlaceHolderID="MainContent" runat="server">
@@ -11,15 +11,16 @@
             <aside class="filters-card">
                 <div class="filters-header">
                     <h3>Filters</h3>
-                    <button type="button" class="btn-clear-all" onclick="resetFilters()">Clear All</button>
+                    <asp:LinkButton ID="btnClearAll" runat="server" CssClass="btn-clear-all" Text="Clear All" OnClick="btnClearAll_Click" CausesValidation="false" />
                 </div>
 
                 <!-- Location -->
                 <div class="filter-group">
                     <label class="filter-label" for="ddlFilterLocation">Location</label>
                     <div class="location-select-wrap">
-                        <asp:DropDownList ID="ddlFilterLocation" runat="server" CssClass="location-select">
-                            <asp:ListItem Value="Rajkot" Selected="True">Rajkot</asp:ListItem>
+                        <asp:DropDownList ID="ddlFilterLocation" runat="server" CssClass="location-select" AutoPostBack="true" OnSelectedIndexChanged="ddlFilterLocation_SelectedIndexChanged">
+                            <asp:ListItem Value="All" Selected="True">All Locations</asp:ListItem>
+                            <asp:ListItem Value="Rajkot">Rajkot</asp:ListItem>
                             <asp:ListItem Value="Ahmedabad">Ahmedabad</asp:ListItem>
                             <asp:ListItem Value="Surat">Surat</asp:ListItem>
                             <asp:ListItem Value="Vadodara">Vadodara</asp:ListItem>
@@ -33,51 +34,56 @@
 
                 <!-- Price Range -->
                 <div class="filter-group">
-                    <label class="filter-label">Price Range</label>
+                    <label class="filter-label">Max Budget (&#8377;)</label>
                     <div class="price-slider-wrap">
-                        <input type="range" id="priceRange" class="price-slider" min="3000" max="10000" step="500" value="7000" oninput="updatePriceLabel(this.value)">
+                        <asp:HiddenField ID="hfMaxPrice" runat="server" Value="15000" />
+                        <input type="range" id="priceRange" class="price-slider" min="3000" max="15000" step="500" value="15000" oninput="updatePriceLabel(this.value)">
                         <div class="price-values">
-                            <span>&#8377;3000</span>
-                            <span id="priceDisplay">&#8377;7000</span>
-                            <span>&#8377;10000+</span>
+                            <span>&#8377;3,000</span>
+                            <span id="priceDisplay" style="color:#15803d; font-weight:700;">&#8377;15,000</span>
+                            <span>&#8377;15,000+</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Gender -->
                 <div class="filter-group">
-                    <label class="filter-label">Gender</label>
+                    <label class="filter-label">Gender / Suitable For</label>
                     <div class="checkbox-list">
                         <label class="custom-checkbox">
-                            <input type="checkbox" name="gender" value="boys">
+                            <input type="checkbox" id="chkGenderAll" runat="server" onclick="onGenderChange('all')" checked />
+                            <span>All / Unisex (Co-ed)</span>
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="chkGenderBoys" runat="server" onclick="onGenderChange('boys')" />
                             <span>Boys</span>
                         </label>
                         <label class="custom-checkbox">
-                            <input type="checkbox" name="gender" value="girls">
+                            <input type="checkbox" id="chkGenderGirls" runat="server" onclick="onGenderChange('girls')" />
                             <span>Girls</span>
-                        </label>
-                        <label class="custom-checkbox">
-                            <input type="checkbox" name="gender" value="all" checked>
-                            <span>All</span>
                         </label>
                     </div>
                 </div>
 
-                <!-- Room Type -->
+                <!-- Property / Accommodation Type -->
                 <div class="filter-group">
-                    <label class="filter-label">Room Type</label>
+                    <label class="filter-label">Property Type</label>
                     <div class="checkbox-list">
                         <label class="custom-checkbox">
-                            <input type="checkbox" name="roomType" value="single">
-                            <span>Single</span>
+                            <input type="checkbox" id="chkTypePG" runat="server" checked />
+                            <span>PG (Paying Guest)</span>
                         </label>
                         <label class="custom-checkbox">
-                            <input type="checkbox" name="roomType" value="double">
-                            <span>Double</span>
+                            <input type="checkbox" id="chkTypeHostel" runat="server" checked />
+                            <span>Hostel</span>
                         </label>
                         <label class="custom-checkbox">
-                            <input type="checkbox" name="roomType" value="triple">
-                            <span>Triple</span>
+                            <input type="checkbox" id="chkTypeRoom" runat="server" checked />
+                            <span>Room</span>
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="chkTypeApartment" runat="server" checked />
+                            <span>Apartment / Flat</span>
                         </label>
                     </div>
                 </div>
@@ -87,14 +93,14 @@
                     <label class="filter-label">Food</label>
                     <div class="checkbox-list">
                         <label class="custom-checkbox">
-                            <input type="checkbox" name="food" value="available">
-                            <span>Available</span>
+                            <input type="checkbox" id="chkFood" runat="server" />
+                            <span>Food Included</span>
                         </label>
                     </div>
                 </div>
 
                 <!-- Apply Filters Button -->
-                <button type="button" class="btn-apply-filters" onclick="applyFilters()">Apply Filters</button>
+                <asp:Button ID="btnApplyFilters" runat="server" Text="Apply Filters" CssClass="btn-apply-filters" OnClick="btnApplyFilters_Click" />
             </aside>
 
             <!-- RIGHT MAIN CONTENT: PGs LIST -->
@@ -103,134 +109,99 @@
                 <div class="pgs-header-row">
                     <div class="pgs-title-group">
                         <h1>PGs</h1>
-                        <p>120+ PGs found</p>
+                        <p><asp:Literal ID="litPGCount" runat="server">4 PGs found</asp:Literal></p>
                     </div>
                     <div class="pgs-sort-wrap">
                         <label for="ddlSort">Sort by:</label>
                         <div class="sort-select-box">
-                            <select id="ddlSort" class="sort-select">
-                                <option value="popularity" selected>Popularity</option>
-                                <option value="price-low">Price: Low to High</option>
-                                <option value="price-high">Price: High to Low</option>
-                                <option value="rating">Rating</option>
-                            </select>
+                            <asp:DropDownList ID="ddlSort" runat="server" CssClass="sort-select" AutoPostBack="true" OnSelectedIndexChanged="ddlSort_SelectedIndexChanged">
+                                <asp:ListItem Value="popularity" Selected="True">Popularity</asp:ListItem>
+                                <asp:ListItem Value="price-low">Price: Low to High</asp:ListItem>
+                                <asp:ListItem Value="price-high">Price: High to Low</asp:ListItem>
+                                <asp:ListItem Value="rating">Rating</asp:ListItem>
+                            </asp:DropDownList>
                             <i class="bi bi-chevron-down"></i>
                         </div>
                     </div>
                 </div>
 
+                <!-- Status / Error Alert -->
+                <asp:Label ID="lblError" runat="server" Visible="false" CssClass="alert-box alert-danger" style="margin-bottom:20px; display:block; padding:12px 16px; border-radius:8px; background:#fee2e2; color:#991b1b; border:1px solid #f87171;"></asp:Label>
+
                 <!-- PGs Horizontal Cards List -->
                 <div class="pgs-list">
-                    <!-- PG Card 1: Green Nest PG -->
-                    <div class="pg-horizontal-card">
-                        <div class="pg-card-media">
-                            <span class="pg-rating-badge"><i class="bi bi-star-fill"></i> 4.5 (128)</span>
-                            <img src="<%= ResolveUrl("~/images/Green Nest PG.png") %>" alt="Green Nest PG" />
-                        </div>
-                        <div class="pg-card-details">
-                            <div>
-                                <div class="pg-card-top-row">
-                                    <h3 class="pg-card-title">Green Nest PG</h3>
-                                    <div class="pg-card-price">&#8377;6,500<span class="price-period">/month</span></div>
+                    <asp:Repeater ID="rptPGs" runat="server" OnItemCommand="rptPGs_ItemCommand">
+                        <ItemTemplate>
+                            <div class="pg-horizontal-card">
+                                <div class="pg-card-media">
+                                    <span class="pg-rating-badge"><i class="bi bi-star-fill"></i> <%# Eval("Rating") %></span>
+                                    <img src='<%# GetPGImage(Eval("Name")) %>' alt='<%# HttpUtility.HtmlEncode(Convert.ToString(Eval("Name"))) %>' onerror="this.src='<%= ResolveUrl("~/images/Green Nest PG.png") %>'" />
                                 </div>
-                                <p class="pg-card-location"><i class="bi bi-geo-alt"></i> Rajkot, Gujarat &bull; 1.2 km away</p>
-                            </div>
-                            <div class="pg-amenities">
-                                <span class="amenity-item"><i class="bi bi-wifi"></i> WiFi</span>
-                                <span class="amenity-item"><i class="bi bi-cup-hot"></i> Food</span>
-                                <span class="amenity-item"><i class="bi bi-snow"></i> AC</span>
-                            </div>
-                            <div class="pg-card-bottom-row">
-                                <button type="button" class="btn-details" onclick="location.href='PGDetails.aspx';">View Details</button>
-                            </div>
-                        </div>
-                    </div>
+                                <div class="pg-card-details">
+                                    <div>
+                                        <div class="pg-card-top-row">
+                                            <div>
+                                                <h3 class="pg-card-title"><%#: Eval("Name") %></h3>
+                                                <div style="margin-top:4px; display:flex; gap:6px; align-items:center;">
+                                                    <span style="font-size:11.5px; font-weight:600; background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; border-radius:12px; padding:2px 8px;"><i class="bi bi-building"></i> <%#: Eval("PropertyType") %></span>
+                                                    <span style="font-size:11.5px; font-weight:600; background:#f0f9ff; color:#0369a1; border:1px solid #bae6fd; border-radius:12px; padding:2px 8px;"><i class="bi bi-people"></i> For <%#: Eval("Gender") %></span>
+                                                </div>
+                                            </div>
+                                            <div class="pg-card-price">&#8377;<%# Convert.ToDecimal(Eval("Rent")).ToString("N0") %><span class="price-period">/month</span></div>
+                                        </div>
+                                        <p class="pg-card-location"><i class="bi bi-geo-alt"></i> <%#: Eval("Location") %></p>
+                                    </div>
+                                    <div class="pg-amenities">
+                                        <span class="amenity-item"><i class="bi bi-wifi"></i> WiFi</span>
+                                        <span class="amenity-item"><i class="bi bi-cup-hot"></i> Food</span>
+                                        <span class="amenity-item"><i class="bi bi-snow"></i> AC</span>
+                                    </div>
+                                    <div class="pg-card-bottom-row" style="display:flex; justify-content:space-between; align-items:center;">
+                                        <a href='<%# "PGDetails.aspx?id=" + Eval("Id") %>' class="btn-details" style="display:inline-block; text-align:center; text-decoration:none;">View Details</a>
 
-                    <!-- PG Card 2: Comfort Living PG -->
-                    <div class="pg-horizontal-card">
-                        <div class="pg-card-media">
-                            <span class="pg-rating-badge"><i class="bi bi-star-fill"></i> 4.6 (98)</span>
-                            <img src="<%= ResolveUrl("~/images/Comfort Living PG.png") %>" alt="Comfort Living PG" />
-                        </div>
-                        <div class="pg-card-details">
-                            <div>
-                                <div class="pg-card-top-row">
-                                    <h3 class="pg-card-title">Comfort Living PG</h3>
-                                    <div class="pg-card-price">&#8377;7,000<span class="price-period">/month</span></div>
+                                        <!-- Wishlist / Heart (Like) button: saves directly to database -->
+                                        <asp:LinkButton ID="btnToggleLike" runat="server"
+                                            CommandName="ToggleLike"
+                                            CommandArgument='<%# Eval("Id") %>'
+                                            CssClass="btn-heart-toggle"
+                                            title='<%# (bool)Eval("IsSaved") ? "Saved in Favorites (Click to remove)" : "Save to Favorites" %>'
+                                            style="background:none; border:none; cursor:pointer; font-size:20px; padding:4px 8px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                                            <i class='<%# (bool)Eval("IsSaved") ? "bi bi-suit-heart-fill" : "bi bi-suit-heart" %>'
+                                               style='<%# (bool)Eval("IsSaved") ? "color:#e11d48;" : "color:#9ca3af;" %>'></i>
+                                            <span style='<%# (bool)Eval("IsSaved") ? "font-size:12.5px; font-weight:700; color:#e11d48;" : "font-size:12.5px; font-weight:600; color:#6b7280;" %>'>
+                                                <%# (bool)Eval("IsSaved") ? "Saved" : "Save" %>
+                                            </span>
+                                        </asp:LinkButton>
+                                    </div>
                                 </div>
-                                <p class="pg-card-location"><i class="bi bi-geo-alt"></i> Rajkot, Gujarat &bull; 1.5 km away</p>
                             </div>
-                            <div class="pg-amenities">
-                                <span class="amenity-item"><i class="bi bi-wifi"></i> WiFi</span>
-                                <span class="amenity-item"><i class="bi bi-cup-hot"></i> Food</span>
-                                <span class="amenity-item"><i class="bi bi-basket"></i> Laundry</span>
-                            </div>
-                            <div class="pg-card-bottom-row">
-                                <button type="button" class="btn-details" onclick="location.href='PGDetails.aspx';">View Details</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- PG Card 3: Shree Ganesh PG -->
-                    <div class="pg-horizontal-card">
-                        <div class="pg-card-media">
-                            <span class="pg-rating-badge"><i class="bi bi-star-fill"></i> 4.3 (85)</span>
-                            <img src="<%= ResolveUrl("~/images/Shree Ganesh PG.png") %>" alt="Shree Ganesh PG" />
-                        </div>
-                        <div class="pg-card-details">
-                            <div>
-                                <div class="pg-card-top-row">
-                                    <h3 class="pg-card-title">Shree Ganesh PG</h3>
-                                    <div class="pg-card-price">&#8377;5,500<span class="price-period">/month</span></div>
-                                </div>
-                                <p class="pg-card-location"><i class="bi bi-geo-alt"></i> Rajkot, Gujarat &bull; 1.7 km away</p>
-                            </div>
-                            <div class="pg-amenities">
-                                <span class="amenity-item"><i class="bi bi-wifi"></i> WiFi</span>
-                                <span class="amenity-item"><i class="bi bi-snow"></i> AC</span>
-                            </div>
-                            <div class="pg-card-bottom-row">
-                                <button type="button" class="btn-details" onclick="location.href='PGDetails.aspx';">View Details</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- PG Card 4: Sai Krupa PG -->
-                    <div class="pg-horizontal-card">
-                        <div class="pg-card-media">
-                            <span class="pg-rating-badge"><i class="bi bi-star-fill"></i> 4.2 (66)</span>
-                            <img src="<%= ResolveUrl("~/images/Sai Krupa PG.png") %>" alt="Sai Krupa PG" />
-                        </div>
-                        <div class="pg-card-details">
-                            <div>
-                                <div class="pg-card-top-row">
-                                    <h3 class="pg-card-title">Sai Krupa PG</h3>
-                                    <div class="pg-card-price">&#8377;4,800<span class="price-period">/month</span></div>
-                                </div>
-                                <p class="pg-card-location"><i class="bi bi-geo-alt"></i> Rajkot, Gujarat &bull; 2.0 km away</p>
-                            </div>
-                            <div class="pg-amenities">
-                                <span class="amenity-item"><i class="bi bi-wifi"></i> WiFi</span>
-                                <span class="amenity-item"><i class="bi bi-cup-hot"></i> Food</span>
-                                <span class="amenity-item"><i class="bi bi-snow"></i> AC</span>
-                            </div>
-                            <div class="pg-card-bottom-row">
-                                <button type="button" class="btn-details" onclick="location.href='PGDetails.aspx';">View Details</button>
-                            </div>
-                        </div>
-                    </div>
+                        </ItemTemplate>
+                    </asp:Repeater>
+                    <asp:Panel ID="pnlNoPGs" runat="server" Visible="false" style="padding:60px 20px; text-align:center; color:#6b7280; width:100%;">
+                        <i class="bi bi-building-x" style="font-size:3rem; display:block; margin-bottom:12px; color:#9ca3af;"></i>
+                        <h3 style="font-size:1.25rem; font-weight:600; color:#374151; margin-bottom:6px;">No PGs Found</h3>
+                        <p style="font-size:0.95rem;">There are currently no active PG listings matching this criteria.</p>
+                    </asp:Panel>
                 </div>
 
-                <!-- Pagination Controls -->
-                <div class="pgs-pagination">
-                    <a href="javascript:void(0)" class="page-btn" aria-label="Previous Page"><i class="bi bi-chevron-left"></i></a>
-                    <a href="javascript:void(0)" class="page-btn active">1</a>
-                    <a href="javascript:void(0)" class="page-btn">2</a>
-                    <a href="javascript:void(0)" class="page-btn">3</a>
-                    <span class="page-dots">...</span>
-                    <a href="javascript:void(0)" class="page-btn">12</a>
-                    <a href="javascript:void(0)" class="page-btn" aria-label="Next Page"><i class="bi bi-chevron-right"></i></a>
-                </div>
+                <!-- Pagination Controls (Dynamic: Only shown when multiple pages exist) -->
+                <asp:Panel ID="pnlPagination" runat="server" CssClass="pgs-pagination" Visible="false">
+                    <asp:LinkButton ID="btnPrevPage" runat="server" CssClass="page-btn" OnClick="btnPrevPage_Click" aria-label="Previous Page" CausesValidation="false">
+                        <i class="bi bi-chevron-left"></i>
+                    </asp:LinkButton>
+                    <asp:Repeater ID="rptPager" runat="server" OnItemCommand="rptPager_ItemCommand">
+                        <ItemTemplate>
+                            <asp:LinkButton ID="btnPage" runat="server" 
+                                CssClass='<%# (bool)Eval("IsActive") ? "page-btn active" : "page-btn" %>'
+                                CommandName="GoPage" 
+                                CommandArgument='<%# Eval("PageNumber") %>'
+                                CausesValidation="false"><%# Eval("PageNumber") %></asp:LinkButton>
+                        </ItemTemplate>
+                    </asp:Repeater>
+                    <asp:LinkButton ID="btnNextPage" runat="server" CssClass="page-btn" OnClick="btnNextPage_Click" aria-label="Next Page" CausesValidation="false">
+                        <i class="bi bi-chevron-right"></i>
+                    </asp:LinkButton>
+                </asp:Panel>
             </main>
         </div>
     </div>
@@ -241,31 +212,32 @@
             if (display) {
                 display.innerHTML = '&#8377;' + parseInt(val).toLocaleString();
             }
+            var hf = document.getElementById('<%= hfMaxPrice.ClientID %>');
+            if (hf) {
+                hf.value = val;
+            }
         }
 
-        function resetFilters() {
-            var locDdl = document.getElementById('<%= ddlFilterLocation.ClientID %>');
-            if (locDdl) locDdl.selectedIndex = 0;
+        function onGenderChange(selected) {
+            var chkAll = document.getElementById('<%= chkGenderAll.ClientID %>');
+            var chkBoys = document.getElementById('<%= chkGenderBoys.ClientID %>');
+            var chkGirls = document.getElementById('<%= chkGenderGirls.ClientID %>');
+
+            if (selected === 'all' && chkAll && chkAll.checked) {
+                if (chkBoys) chkBoys.checked = false;
+                if (chkGirls) chkGirls.checked = false;
+            } else if (selected !== 'all') {
+                if (chkAll) chkAll.checked = false;
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', function () {
+            var hf = document.getElementById('<%= hfMaxPrice.ClientID %>');
             var slider = document.getElementById('priceRange');
-            if (slider) {
-                slider.value = 7000;
-                updatePriceLabel(7000);
+            if (hf && slider && hf.value) {
+                slider.value = hf.value;
+                updatePriceLabel(hf.value);
             }
-            var checkboxes = document.querySelectorAll('.filters-card input[type="checkbox"]');
-            checkboxes.forEach(function (cb) {
-                cb.checked = (cb.value === 'all');
-            });
-        }
-
-        function applyFilters() {
-            var btn = document.querySelector('.btn-apply-filters');
-            if (btn) {
-                var originalText = btn.innerHTML;
-                btn.innerHTML = '<i class="bi bi-check2"></i> Filters Applied';
-                setTimeout(function () {
-                    btn.innerHTML = originalText;
-                }, 1200);
-            }
-        }
+        });
     </script>
 </asp:Content>

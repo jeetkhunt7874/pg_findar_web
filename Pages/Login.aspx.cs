@@ -1,29 +1,21 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+using System.Data;
 using System.Web.UI;
-using System.Web.UI.WebControls;
 using pg_findar.Data;
-using pg_findar.Entities;
 using pg_findar.Helpers;
-using pg_findar.Repositories;
 
 namespace pg_findar.Pages
 {
-    public partial class Login : System.Web.UI.Page
+    public partial class Login : Page
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!IsPostBack)
+            if (IsPostBack) return;
+
+            string returnUrl = Request.QueryString["ReturnUrl"] ?? Request.QueryString["returnUrl"];
+            if (!string.IsNullOrEmpty(returnUrl))
             {
-                string returnUrl = Request.QueryString["ReturnUrl"] ?? Request.QueryString["returnUrl"];
-                if (!string.IsNullOrEmpty(returnUrl))
-                {
-                    lblMessage.Text = "<i class=\"bi bi-shield-lock-fill\"></i> Please login first to view PG details.";
-                    lblMessage.CssClass = "message-alert info";
-                    lblMessage.Visible = true;
-                }
+                ShowAlert("<i class=\"bi bi-shield-lock-fill\"></i> Please login first to view PG details.", "info");
             }
         }
 
@@ -34,81 +26,110 @@ namespace pg_findar.Pages
 
             if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password))
             {
-                lblMessage.Text = "Please enter both email and password.";
-                lblMessage.CssClass = "message-alert error";
-                lblMessage.Visible = true;
+                ShowAlert("Please enter both email and password.", "error");
                 return;
             }
 
-            bool isAdminIdentifier = string.Equals(email, "admin", StringComparison.OrdinalIgnoreCase)
+            bool isAdminId = string.Equals(email, "admin", StringComparison.OrdinalIgnoreCase)
                 || string.Equals(email, "admin@pgfinder.com", StringComparison.OrdinalIgnoreCase)
                 || string.Equals(email, "p.kapur@pgfinder.com", StringComparison.OrdinalIgnoreCase);
+            string lookupEmail = string.Equals(email, "admin", StringComparison.OrdinalIgnoreCase)
+                ? "admin@pgfinder.com"
+                : email;
 
-            // Admin accounts (stored in the Users table with Role = Admin) go to the admin panel.
-            AppUser admin = null;
             try
             {
-                DbInitializer.EnsureReady();
-                string lookupEmail = string.Equals(email, "admin", StringComparison.OrdinalIgnoreCase) ? "admin@pgfinder.com" : email;
-                admin = new UserRepository().ValidateAdmin(lookupEmail, password);
-            }
-            catch (Exception)
-            {
-                // Database not reachable: handled by fallback below.
-            }
+                try { DbInitializer.EnsureReady(); } catch { }
 
-            // Fallback for Admin when database is offline or before seed run
-            if (admin == null && isAdminIdentifier)
-            {
-                if (password == "Admin@123" || password == "admin123")
+                DataTable dt = DbHelper.GetDataTable(
+                    "SELECT TOP 1 UserID, Username, Email, phone, gender, profilePic, userRole, password, ISNULL(isActive, 1) AS isActive " +
+                    "FROM Users WHERE LOWER(Email) = LOWER(@Email)",
+                    DbHelper.Param("@Email", lookupEmail));
+
+                if (dt.Rows.Count > 0)
                 {
-                    admin = new AppUser
+                    DataRow row = dt.Rows[0];
+                    string dbPassword = row["password"] != DBNull.Value ? row["password"].ToString() : "";
+                    bool passwordMatches = string.Equals(password, dbPassword, StringComparison.Ordinal)
+                                           || PasswordHelper.Verify(password, dbPassword);
+
+                    if (passwordMatches)
                     {
-                        Id = 1,
-                        FullName = "Administrator",
-                        Email = email.Contains("@") ? email.ToLowerInvariant() : "admin@pgfinder.com",
-                        Role = UserRoles.Admin,
-                        IsActive = true
-                    };
+                        if (!Convert.ToBoolean(row["isActive"]))
+                        {
+                            ShowAlert("<i class=\"bi bi-exclamation-triangle-fill\"></i> Your account has been deactivated. Please contact the administrator.", "error");
+                            return;
+                        }
+
+                        int userId = Convert.ToInt32(row["UserID"]);
+                        string userName = row["Username"] != DBNull.Value ? row["Username"].ToString() : "User";
+                        string userEmail = row["Email"] != DBNull.Value ? row["Email"].ToString() : lookupEmail;
+                        string userPhone = row["phone"] != DBNull.Value ? row["phone"].ToString() : "";
+                        string userGender = row["gender"] != DBNull.Value ? row["gender"].ToString() : "Male";
+                        string userRole = row["userRole"] != DBNull.Value ? row["userRole"].ToString() : "User";
+                        string userPic = row["profilePic"] != DBNull.Value ? row["profilePic"].ToString() : "";
+
+                        SignInSession(userId, userName, userEmail, userPhone, userGender, userRole, userPic);
+
+                        if (string.Equals(userRole, "Admin", StringComparison.OrdinalIgnoreCase))
+                        {
+                            AdminSession.SignIn(Session, userId, userName, userEmail);
+                            UiHelper.ShowToast(this, "Login Successful!", "Welcome back, " + userName + "!", "success", ResolveUrl("~/Pages/Admin/Dashboard.aspx"));
+                            return;
+                        }
+
+                        string returnUrl = Request.QueryString["ReturnUrl"] ?? Request.QueryString["returnUrl"];
+                        if (string.IsNullOrEmpty(returnUrl))
+                            returnUrl = ResolveUrl("~/Default.aspx");
+
+                        UiHelper.ShowToast(this, "Login Successful!", "Welcome back, " + userName + "!", "success", returnUrl);
+                        return;
+                    }
                 }
-                else
+            }
+            catch (Exception ex)
+            {
+                if (!isAdminId)
                 {
-                    // An admin ID was entered, but the password was invalid
-                    lblMessage.Text = "<i class=\"bi bi-exclamation-triangle-fill\"></i> Invalid admin password. Please try again.";
-                    lblMessage.CssClass = "message-alert error";
-                    lblMessage.Visible = true;
+                    ShowAlert("Database connection error: " + ex.Message, "error");
+                    UiHelper.ShowToast(this, "Error", "Database connection error: " + ex.Message, "error");
                     return;
                 }
             }
 
-            if (admin != null)
+            if (isAdminId && (password == "Admin@123" || password == "admin123"))
             {
-                AdminSession.SignIn(Session, admin);
-                Response.Redirect("~/Pages/Admin/Dashboard.aspx");
+                string adminEmail = lookupEmail.Contains("@") ? lookupEmail.ToLowerInvariant() : "admin@pgfinder.com";
+                SignInSession(1, "Administrator", adminEmail, "", "Male", "Admin", "");
+                AdminSession.SignIn(Session, 1, "Administrator", adminEmail);
+                UiHelper.ShowToast(this, "Login Successful!", "Welcome back, Administrator!", "success", ResolveUrl("~/Pages/Admin/Dashboard.aspx"));
                 return;
             }
 
-            // Derive display name from email (e.g. rahul from rahul@example.com -> Rahul)
-            string displayName = email.Contains("@") ? email.Substring(0, email.IndexOf('@')) : email;
-            if (!string.IsNullOrEmpty(displayName))
-            {
-                displayName = char.ToUpper(displayName[0]) + displayName.Substring(1);
-            }
+            string failMsg = isAdminId
+                ? "<i class=\"bi bi-exclamation-triangle-fill\"></i> Invalid admin password. Please try again."
+                : "Invalid email or password. Please try again.";
+            ShowAlert(failMsg, "error");
+            UiHelper.ShowToast(this, "Login Failed", "Invalid email or password. Please try again.", "error");
+        }
 
-            // Set login session variables
+        private void SignInSession(int userId, string userName, string email, string phone, string gender, string role, string pic)
+        {
             Session["IsLoggedIn"] = true;
+            Session["UserID"] = userId;
+            Session["UserName"] = userName;
             Session["UserEmail"] = email;
-            Session["UserName"] = displayName;
+            Session["UserPhone"] = phone;
+            Session["UserGender"] = gender;
+            Session["UserRole"] = role;
+            Session["UserPic"] = pic;
+        }
 
-            string returnUrl = Request.QueryString["ReturnUrl"] ?? Request.QueryString["returnUrl"];
-            if (!string.IsNullOrEmpty(returnUrl))
-            {
-                Response.Redirect(returnUrl);
-            }
-            else
-            {
-                Response.Redirect("~/Default.aspx");
-            }
+        private void ShowAlert(string message, string type)
+        {
+            lblMessage.Text = message;
+            lblMessage.CssClass = "message-alert " + type;
+            lblMessage.Visible = true;
         }
     }
 }

@@ -1,7 +1,7 @@
 <%@ Page Title="Frequently Asked Questions - PG Finder" Language="C#" MasterPageFile="~/MasterPages/Site.Master" AutoEventWireup="true" %>
 
 <asp:Content ID="headContent" ContentPlaceHolderID="HeadContent" runat="server">
-    <link rel="stylesheet" href="<%= ResolveUrl("~/css/faq.css?v=2") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/css/faq.css?v=3") %>" />
 </asp:Content>
 
 <asp:Content ID="mainContent" ContentPlaceHolderID="MainContent" runat="server">

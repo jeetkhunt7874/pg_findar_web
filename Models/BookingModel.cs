@@ -6,6 +6,7 @@ namespace pg_findar.Models
     public class BookingModel
     {
         public string BookingReference { get; set; } = "#PGF-" + DateTime.Now.Year + "-" + new Random().Next(1000, 9999);
+        public int PGId { get; set; } = 1;
         public string PGName { get; set; } = "Green Nest PG";
         public string PGLocation { get; set; } = "Rajkot, Gujarat";
         public decimal MonthlyRent { get; set; } = 6500m;

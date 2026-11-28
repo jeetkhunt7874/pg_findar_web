@@ -16,7 +16,22 @@
         <link rel="stylesheet"
             href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
         <!-- Register Stylesheet -->
-        <link rel="stylesheet" href="../css/register.css?v=4" />
+        <link rel="stylesheet" href="../css/register.css?v=5" />
+        <!-- SweetAlert2 & Custom Popup Styling -->
+        <link rel="stylesheet" href="../css/swal-custom.css?v=1" />
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script type="text/javascript">
+            (function () {
+                var theme = localStorage.getItem("pg_theme");
+                if (theme === "dark") {
+                    document.documentElement.classList.remove("light-theme");
+                    document.documentElement.classList.add("dark-theme");
+                } else {
+                    document.documentElement.classList.remove("dark-theme");
+                    document.documentElement.classList.add("light-theme");
+                }
+            })();
+        </script>
     </head>
 
     <body>

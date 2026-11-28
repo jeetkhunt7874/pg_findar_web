@@ -92,85 +92,29 @@
                 </div>
 
                 <div class="pgs-grid">
-                    <!-- PG Card 1 -->
-                    <div class="pg-card">
-                        <span class="pg-badge"><i class="bi bi-patch-check-fill"></i> Verified</span>
-                        <img src="images/Green Nest PG.png" alt="Green Nest PG">
-                        <div class="pg-card-body">
-                            <h3>Green Nest PG</h3>
-                            <p class="location"><i class="bi bi-geo-alt-fill"></i> Rajkot</p>
-                            <p class="price"><i class="bi bi-currency-rupee"></i>5,000 /month</p>
-                            <div class="rating">
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-fill"></i> 4.8
+                    <asp:Repeater ID="rptPopularPGs" runat="server">
+                        <ItemTemplate>
+                            <div class="pg-card">
+                                <span class="pg-badge"><i class="bi bi-patch-check-fill"></i> Verified</span>
+                                <%# (bool)Eval("HasImage")
+                                    ? "<img src=\"" + ResolveUrl(Convert.ToString(Eval("ImageUrl"))) + "\" alt=\"" + HttpUtility.HtmlEncode(Convert.ToString(Eval("Name"))) + "\" />"
+                                    : "<div class=\"pg-card-no-img-ph\"><i class=\"bi bi-image\"></i><span>No photo</span></div>" %>
+                                <div class="pg-card-body">
+                                    <h3><%#: Eval("Name") %></h3>
+                                    <p class="location"><i class="bi bi-geo-alt-fill"></i> <%#: Eval("Location") %></p>
+                                    <p class="price"><i class="bi bi-currency-rupee"></i><%# Convert.ToDecimal(Eval("Rent")).ToString("N0") %> /month</p>
+                                    <div class="rating">
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i> <%# Eval("Rating") %>
+                                    </div>
+                                </div>
+                                <a href='<%# "Pages/PGDetails.aspx?id=" + Eval("Id") %>' class="btn-view" style="display:inline-block; text-align:center; text-decoration:none;">View</a>
                             </div>
-                        </div>
-                        <button type="button" class="btn-view"
-                            onclick="location.href='Pages/PGDetails.aspx';">View</button>
-                    </div>
-
-                    <!-- PG Card 2 -->
-                    <div class="pg-card">
-                        <span class="pg-badge featured"><i class="bi bi-lightning-fill"></i> Trending</span>
-                        <img src="images/Comfort Living PG.png" alt="Comfort Living PG">
-                        <div class="pg-card-body">
-                            <h3>Comfort Living PG</h3>
-                            <p class="location"><i class="bi bi-geo-alt-fill"></i> Rajkot</p>
-                            <p class="price"><i class="bi bi-currency-rupee"></i>6,000 /month</p>
-                            <div class="rating">
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-fill"></i> 4.9
-                            </div>
-                        </div>
-                        <button type="button" class="btn-view"
-                            onclick="location.href='Pages/PGDetails.aspx';">View</button>
-                    </div>
-
-                    <!-- PG Card 3 -->
-                    <div class="pg-card">
-                        <span class="pg-badge"><i class="bi bi-patch-check-fill"></i> Verified</span>
-                        <img src="images/Shree Ganesh PG.png" alt="Shree Ganesh PG">
-                        <div class="pg-card-body">
-                            <h3>Shree Ganesh PG</h3>
-                            <p class="location"><i class="bi bi-geo-alt-fill"></i> Rajkot</p>
-                            <p class="price"><i class="bi bi-currency-rupee"></i>4,500 /month</p>
-                            <div class="rating">
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-half"></i> 4.6
-                            </div>
-                        </div>
-                        <button type="button" class="btn-view"
-                            onclick="location.href='Pages/PGDetails.aspx';">View</button>
-                    </div>
-
-                    <!-- PG Card 4 -->
-                    <div class="pg-card">
-                        <span class="pg-badge popular"><i class="bi bi-star-fill"></i> Top Rated</span>
-                        <img src="images/Sai Krupa PG.png" alt="Sai Krupa PG">
-                        <div class="pg-card-body">
-                            <h3>Sai Krupa PG</h3>
-                            <p class="location"><i class="bi bi-geo-alt-fill"></i> Rajkot</p>
-                            <p class="price"><i class="bi bi-currency-rupee"></i>5,500 /month</p>
-                            <div class="rating">
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-half"></i> 4.7
-                            </div>
-                        </div>
-                        <button type="button" class="btn-view"
-                            onclick="location.href='Pages/PGDetails.aspx';">View</button>
-                    </div>
+                        </ItemTemplate>
+                    </asp:Repeater>
                 </div>
             </div>
         </section>

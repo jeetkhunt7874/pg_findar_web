@@ -9,7 +9,22 @@
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <!-- User Panel CSS -->
-    <link rel="stylesheet" href="<%= ResolveUrl("~/css/user-panel.css?v=19") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/css/user-panel.css?v=23") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/css/swal-custom.css?v=1") %>" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="text/javascript">
+        // Apply saved theme (light-theme or dark-theme) immediately on load across all pages
+        (function () {
+            var theme = localStorage.getItem("pg_theme");
+            if (theme === "dark") {
+                document.documentElement.classList.remove("light-theme");
+                document.documentElement.classList.add("dark-theme");
+            } else {
+                document.documentElement.classList.remove("dark-theme");
+                document.documentElement.classList.add("light-theme");
+            }
+        })();
+    </script>
     <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
 </head>
 <body>
@@ -166,6 +181,31 @@
                     closeLogoutModal();
                 }
             });
+        </script>
+        <!-- Professional Popup Wrapper for all alert() calls -->
+        <script>
+            (function () {
+                var origAlert = window.alert;
+                window.alert = function (msg) {
+                    if (typeof Swal !== 'undefined') {
+                        var isSuccess = /success|thank|saved|completed|confirmed/i.test(msg);
+                        var isError = /error|invalid|fail|incorrect|already/i.test(msg);
+                        var icon = isSuccess ? 'success' : (isError ? 'error' : 'info');
+                        var title = isSuccess ? 'Success' : (isError ? 'Notice' : 'PG Finder');
+                        var btnColor = isError ? '#e11d48' : '#164e4b';
+                        Swal.fire({
+                            title: title,
+                            text: msg,
+                            icon: icon,
+                            confirmButtonColor: btnColor,
+                            confirmButtonText: 'OK',
+                            customClass: { popup: 'pg-swal-popup' }
+                        });
+                    } else {
+                        origAlert(msg);
+                    }
+                };
+            })();
         </script>
     </form>
 </body>
