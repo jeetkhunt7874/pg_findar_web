@@ -191,34 +191,13 @@
                 </article>
             </div>
 
-            <!-- NEWSLETTER / SUBSCRIBE CTA -->
-            <div class="blog-cta-card">
-                <div class="blog-cta-content">
-                    <h3>Stay updated with student living tips</h3>
-                    <p>Get the latest city guides, budget hacks, and PG recommendations delivered straight to your inbox.</p>
-                </div>
-                <div class="blog-cta-action">
-                    <input type="email" id="txtNewsletterEmail" class="blog-cta-input" placeholder="Enter your email address" />
-                    <button type="button" class="btn-blog-subscribe" onclick="handleNewsletterSubscribe()">Subscribe</button>
-                </div>
-            </div>
+            <!-- NEWSLETTER CTA REMOVED AS REQUESTED -->
         </div>
     </section>
 
     <script>
         function showArticleNotice(title) {
             alert('Opening article: "' + title + '"\nFull reading mode is coming soon!');
-        }
-
-        function handleNewsletterSubscribe() {
-            var emailInput = document.getElementById('txtNewsletterEmail');
-            var email = emailInput ? emailInput.value.trim() : '';
-            if (!email || email.indexOf('@') === -1) {
-                alert('Please enter a valid email address.');
-                return;
-            }
-            alert('Thank you for subscribing to PG Finder stories & tips!');
-            if (emailInput) emailInput.value = '';
         }
 
         // Highlight active navigation tab for Blog

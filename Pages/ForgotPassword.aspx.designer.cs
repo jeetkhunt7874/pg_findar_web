@@ -8,26 +8,25 @@ namespace pg_findar.Pages
 {
     public partial class ForgotPassword
     {
-        /// <summary>
-        /// form1 control.
-        /// </summary>
         protected global::System.Web.UI.HtmlControls.HtmlForm form1;
-
-        /// <summary>
-        /// txtEmail control.
-        /// </summary>
+        protected global::System.Web.UI.WebControls.Panel pnlStepEmail;
         protected global::System.Web.UI.WebControls.TextBox txtEmail;
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvEmail;
         protected global::System.Web.UI.WebControls.RegularExpressionValidator revEmail;
-
-        /// <summary>
-        /// btnSendLink control.
-        /// </summary>
-        protected global::System.Web.UI.WebControls.Button btnSendLink;
-
-        /// <summary>
-        /// lblMessage control.
-        /// </summary>
+        protected global::System.Web.UI.WebControls.Button btnSendCode;
+        protected global::System.Web.UI.WebControls.Panel pnlStepVerify;
+        protected global::System.Web.UI.WebControls.Literal litCodeNotice;
+        protected global::System.Web.UI.WebControls.TextBox txtCode;
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvCode;
+        protected global::System.Web.UI.WebControls.RegularExpressionValidator revCode;
+        protected global::System.Web.UI.WebControls.TextBox txtNewPassword;
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvNewPassword;
+        protected global::System.Web.UI.WebControls.TextBox txtConfirmPassword;
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvConfirmPassword;
+        protected global::System.Web.UI.WebControls.CompareValidator cvConfirmPassword;
+        protected global::System.Web.UI.WebControls.LinkButton btnResendCode;
+        protected global::System.Web.UI.WebControls.LinkButton lnkChangeEmail;
+        protected global::System.Web.UI.WebControls.Button btnResetPassword;
         protected global::System.Web.UI.WebControls.Label lblMessage;
     }
 }

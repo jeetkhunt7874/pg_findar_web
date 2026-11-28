@@ -206,6 +206,170 @@
     align-items: flex-start;
 }
 
+.review-item-clickable {
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #eef2f7;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.review-item-clickable:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    transform: translateY(-1px);
+}
+
+.no-photo-card {
+    padding: 32px 20px;
+    text-align: center;
+    color: #6b7280;
+    background: #f8fafc;
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 16px;
+    margin-bottom: 24px;
+}
+
+.no-photo-card i {
+    font-size: 2.8rem;
+    display: block;
+    margin-bottom: 8px;
+    color: #94a3b8;
+}
+
+.no-photo-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.no-photo-sub {
+    margin: 4px 0 0;
+    font-size: 0.875rem;
+    color: #94a3b8;
+}
+
+.no-reviews-box {
+    padding: 24px 16px;
+    text-align: center;
+    color: #6b7280;
+    background: #f8fafc;
+    border: 1px dashed #d1d5db;
+    border-radius: 12px;
+}
+
+.no-reviews-box i {
+    font-size: 26px;
+    color: #9ca3af;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.no-reviews-box p {
+    margin: 0;
+    font-size: 13.5px;
+}
+
+/* Avatar Color Variants */
+.av-0 { background: #1e3a34; }
+.av-1 { background: #ea580c; }
+.av-2 { background: #2563eb; }
+.av-3 { background: #7c3aed; }
+.av-4 { background: #0d9488; }
+.av-5 { background: #db2777; }
+
+/* All Reviews Dialog Modal */
+.reviews-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.reviews-modal-backdrop.open {
+    display: flex;
+}
+
+.reviews-modal-dialog {
+    background: #ffffff;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 640px;
+    max-height: 82vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.28);
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+}
+
+.reviews-modal-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.reviews-modal-header h3 {
+    margin: 0 0 4px 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.reviews-modal-sub {
+    margin: 0;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.reviews-modal-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    background: #f8fafc;
+    color: #4b5563;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+}
+
+.reviews-modal-close:hover {
+    background: #fee2e2;
+    color: #dc2626;
+    border-color: #fecaca;
+}
+
+.reviews-modal-body {
+    padding: 20px 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.modal-review-item {
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.modal-review-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
 .review-avatar {
     width: 44px;
     height: 44px;
@@ -494,59 +658,104 @@ html.dark-theme .details-page-container {
 }
 
 html.dark-theme .details-card,
-html.dark-theme .booking-sidebar-card,
-html.dark-theme .pg-details-card,
+html.dark-theme .booking-card,
+html.dark-theme .rules-card,
+html.dark-theme .about-card,
 html.dark-theme .reviews-card,
-html.dark-theme .amenities-card {
+html.dark-theme .amenities-card,
+html.dark-theme .no-photo-card {
     background-color: #0d2824 !important;
     border: 1.5px solid #184740 !important;
     color: #e6f7f4 !important;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4) !important;
 }
 
-html.dark-theme .card-title,
-html.dark-theme .property-title,
-html.dark-theme .sidebar-price-val {
+html.dark-theme .details-card h3,
+html.dark-theme .booking-title,
+html.dark-theme .booking-rating strong,
+html.dark-theme .booking-price,
+html.dark-theme .booking-phone,
+html.dark-theme .reviewer-name,
+html.dark-theme .no-photo-title,
+html.dark-theme .reviews-modal-header h3 {
     color: #e6f7f4 !important;
 }
 
-html.dark-theme .property-location,
-html.dark-theme .property-desc,
-html.dark-theme .amenity-name,
+html.dark-theme .about-card p,
+html.dark-theme .booking-rating,
+html.dark-theme .booking-location,
+html.dark-theme .booking-price .price-period,
+html.dark-theme .amenity-cell span,
+html.dark-theme .rule-item,
 html.dark-theme .rule-item span,
-html.dark-theme .review-text,
-html.dark-theme .sidebar-price-sub,
-html.dark-theme .sidebar-price-unit {
+html.dark-theme .review-date,
+html.dark-theme .review-comment,
+html.dark-theme .no-photo-sub,
+html.dark-theme .no-reviews-box,
+html.dark-theme .no-reviews-box p,
+html.dark-theme .reviews-modal-sub {
     color: #9ec7c1 !important;
 }
 
-html.dark-theme .amenity-cell {
+html.dark-theme .booking-phone {
+    border-top-color: #184740 !important;
+}
+
+html.dark-theme .booking-location i,
+html.dark-theme .booking-phone i,
+html.dark-theme .view-all-reviews {
+    color: #2dd4bf !important;
+}
+
+html.dark-theme .amenity-cell,
+html.dark-theme .review-item-clickable,
+html.dark-theme .no-reviews-box {
     background-color: #051311 !important;
-    border: 1px solid #184740 !important;
+    border-color: #184740 !important;
+}
+
+html.dark-theme .review-item-clickable:hover {
+    border-color: #2dd4bf !important;
 }
 
 html.dark-theme .amenity-cell i {
     color: #2dd4bf !important;
 }
 
-html.dark-theme .rule-item i {
-    color: #f87171 !important;
-}
-
-html.dark-theme .btn-book-now,
-html.dark-theme .btn-schedule-visit {
+html.dark-theme .btn-book-now {
     background-color: #164e4b !important;
     color: #ffffff !important;
 }
 
-html.dark-theme .btn-book-now:hover,
-html.dark-theme .btn-schedule-visit:hover {
+html.dark-theme .btn-book-now:hover {
     background-color: #1d6460 !important;
 }
 
-html.dark-theme .btn-save-wishlist {
+html.dark-theme .btn-contact-owner {
     background-color: #051311 !important;
     border: 1.5px solid #184740 !important;
     color: #2dd4bf !important;
+}
+
+html.dark-theme .btn-contact-owner.saved-wishlist {
+    background-color: #062b23 !important;
+    border-color: #10b981 !important;
+    color: #34d399 !important;
+}
+
+html.dark-theme .reviews-modal-dialog {
+    background-color: #0d2824 !important;
+    border-color: #184740 !important;
+}
+
+html.dark-theme .reviews-modal-header,
+html.dark-theme .modal-review-item {
+    border-color: #184740 !important;
+}
+
+html.dark-theme .reviews-modal-close {
+    background-color: #051311 !important;
+    border-color: #184740 !important;
+    color: #9ec7c1 !important;
 }
 

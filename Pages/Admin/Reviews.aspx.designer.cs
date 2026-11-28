@@ -13,5 +13,8 @@ namespace pg_findar.AdminPages
         protected global::System.Web.UI.WebControls.Repeater rptReviews;
         protected global::System.Web.UI.WebControls.Panel pnlEmpty;
         protected global::pg_findar.Controls.Pager pager;
+        protected global::System.Web.UI.WebControls.Literal litMsgCount;
+        protected global::System.Web.UI.WebControls.Repeater rptMessages;
+        protected global::System.Web.UI.WebControls.Panel pnlEmptyMessages;
     }
 }

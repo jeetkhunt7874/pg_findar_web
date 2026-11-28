@@ -1,0 +1,8 @@
+<!--
+  Optional per-laptop connection string override (copy this file as "local.config").
+  "local.config" is ignored by Git so each laptop can keep its own SQL Server settings
+  without changing Web.config or causing Git conflicts.
+-->
+<appSettings>
+    <add key="PgFindarDB" value="Data Source=.\SQLEXPRESS;Initial Catalog=PG_Finder_DB;Integrated Security=True;" />
+</appSettings>

@@ -2,6 +2,7 @@ namespace pg_findar.Pages
 {
     public partial class PGs
     {
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl pnlFilters;
         protected global::System.Web.UI.WebControls.LinkButton btnClearAll;
         protected global::System.Web.UI.WebControls.DropDownList ddlFilterLocation;
         protected global::System.Web.UI.WebControls.HiddenField hfMaxPrice;

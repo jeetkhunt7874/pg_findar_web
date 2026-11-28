@@ -13,6 +13,10 @@
     align-items: start;
 }
 
+.pgs-layout.no-filters {
+    grid-template-columns: 1fr;
+}
+
 /* ===== LEFT SIDEBAR: FILTERS CARD ===== */
 .filters-card {
     background: #ffffff;
@@ -607,12 +611,74 @@
     }
 
     .pg-card-bottom-row {
-        justify-content: stretch;
+        justify-content: space-between;
+        gap: 10px;
     }
 
     .btn-details {
-        width: 100%;
+        flex: 1;
+        width: auto;
     }
+}
+
+.price-current {
+    color: #15803d;
+    font-weight: 700;
+}
+
+.pg-meta-pills {
+    margin-top: 4px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.pg-meta-pill {
+    font-size: 11.5px;
+    font-weight: 600;
+    border-radius: 12px;
+    padding: 2px 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.pg-type-pill {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+}
+
+.pg-gender-pill {
+    background: #f0f9ff;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+}
+
+.no-pgs-empty {
+    padding: 60px 20px;
+    text-align: center;
+    color: #6b7280;
+    width: 100%;
+}
+
+.no-pgs-empty i {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 12px;
+    color: #9ca3af;
+}
+
+.no-pgs-empty h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 6px;
+}
+
+.no-pgs-empty p {
+    font-size: 0.95rem;
 }
 
 /* ============================================================
@@ -653,53 +719,92 @@ html.dark-theme .pg-horizontal-card:hover {
     border-color: #2dd4bf !important;
 }
 
-html.dark-theme .pg-name,
-html.dark-theme .filters-title,
-html.dark-theme .filter-group-title,
+html.dark-theme .pg-card-title,
+html.dark-theme .filters-header h3,
 html.dark-theme .pgs-title-group h1 {
     color: #e6f7f4 !important;
 }
 
-html.dark-theme .pg-location,
-html.dark-theme .pg-desc,
+html.dark-theme .pg-card-location,
 html.dark-theme .pgs-title-group p,
-html.dark-theme .checkbox-item label,
+html.dark-theme .filter-label,
+html.dark-theme .custom-checkbox span,
 html.dark-theme .price-values,
-html.dark-theme .sort-label {
+html.dark-theme .pgs-sort-wrap label {
     color: #9ec7c1 !important;
 }
 
-html.dark-theme .pg-amenity-tag {
+html.dark-theme .amenity-item,
+html.dark-theme .pg-rating-badge {
     background-color: #051311 !important;
     border-color: #184740 !important;
-    color: #8cb9b3 !important;
+    color: #9ec7c1 !important;
 }
 
-html.dark-theme .pg-price-val {
+html.dark-theme .pg-card-price {
     color: #34d399 !important;
 }
 
-html.dark-theme .pg-price-unit {
+html.dark-theme .pg-card-price .price-period {
     color: #8cb9b3 !important;
 }
 
-html.dark-theme .btn-details {
+html.dark-theme .btn-details,
+html.dark-theme .btn-apply-filters {
     background-color: #164e4b !important;
     color: #ffffff !important;
 }
 
-html.dark-theme .btn-details:hover {
+html.dark-theme .btn-details:hover,
+html.dark-theme .btn-apply-filters:hover {
     background-color: #1d6460 !important;
 }
 
+html.dark-theme .btn-clear-all {
+    color: #2dd4bf !important;
+}
+
 html.dark-theme .sort-select,
-html.dark-theme .location-select {
+html.dark-theme .location-select,
+html.dark-theme .page-btn {
     background-color: #051311 !important;
     border-color: #184740 !important;
     color: #e6f7f4 !important;
 }
 
-html.dark-theme .filter-divider {
+html.dark-theme .page-btn.active {
+    background-color: #164e4b !important;
+    border-color: #2dd4bf !important;
+    color: #ffffff !important;
+}
+
+html.dark-theme .filter-group {
     border-color: #184740 !important;
+}
+
+html.dark-theme .price-current {
+    color: #34d399 !important;
+}
+
+html.dark-theme .pg-type-pill {
+    background: #062b23 !important;
+    color: #34d399 !important;
+    border-color: #104438 !important;
+}
+
+html.dark-theme .pg-gender-pill {
+    background: #06212e !important;
+    color: #38bdf8 !important;
+    border-color: #0e445e !important;
+}
+
+html.dark-theme .no-pgs-empty,
+html.dark-theme .no-pgs-empty i,
+html.dark-theme .no-pgs-empty p {
+    color: #9ec7c1 !important;
+}
+
+html.dark-theme .no-pgs-empty h3 {
+    color: #e6f7f4 !important;
 }
 

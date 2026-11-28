@@ -9,7 +9,7 @@
     <div class="page-head">
         <div>
             <h1>Dashboard</h1>
-            <p>Welcome back, <strong><%= AdminName %></strong>. Here's what's happening today.</p>
+            <p>Welcome back, <strong><%= HttpUtility.HtmlEncode(AdminName) %></strong>. Here's what's happening today.</p>
         </div>
         <div class="head-actions">
             <a class="bell" href="<%= ResolveUrl("~/Pages/Admin/Bookings.aspx?status=Pending") %>" title="Pending approvals">
@@ -17,8 +17,8 @@
                 <asp:Label ID="lblBell" runat="server" CssClass="dot" Text="0" />
             </a>
             <div class="admin-chip">
-                <span class="avatar av-1"><%= AdminInitials %></span>
-                <%= AdminName %>
+                <span class="avatar av-1"><%= HttpUtility.HtmlEncode(AdminInitials) %></span>
+                <%= HttpUtility.HtmlEncode(AdminName) %>
             </div>
         </div>
     </div>
@@ -100,31 +100,31 @@
                                     <td>
                                         <div class="cell-user">
                                             <span class="avatar <%# GetAvatarClass(Container.ItemIndex) %>">
-                                                <%# GetInitials(Eval("UserName")) %>
+                                                <%#: GetInitials(Eval("UserName")) %>
                                             </span>
-                                            <%# Eval("UserName") %>
+                                            <%#: Eval("UserName") %>
                                         </div>
                                     </td>
-                                    <td><%# Eval("PropertyName") %></td>
+                                    <td><%#: Eval("PropertyName") %></td>
                                     <td><%# Eval("CreatedDate", "{0:MMM dd, yyyy}") %></td>
                                     <td class="num">&#8377;<%# Convert.ToDecimal(Eval("Amount")).ToString("N0") %></td>
                                     <td>
                                         <span class="badge <%# GetStatusBadgeClass(Eval("Status")) %>">
-                                            <%# Eval("Status") %>
+                                            <%#: Eval("Status") %>
                                         </span>
                                     </td>
                                 </tr>
                             </ItemTemplate>
                         </asp:Repeater>
 
-                        <asp:Panel ID="pnlEmpty" runat="server" Visible="false">
+                        <asp:PlaceHolder ID="pnlEmpty" runat="server" Visible="false">
                             <tr>
                                 <td colspan="5" style="text-align: center; padding: 28px; color: #64748b;">
                                     <i class="bi bi-inbox" style="font-size: 26px; display: block; margin-bottom: 8px; color: #94a3b8;"></i>
                                     No bookings found yet.
                                 </td>
                             </tr>
-                        </asp:Panel>
+                        </asp:PlaceHolder>
                     </tbody>
                 </table>
             </div>
@@ -137,7 +137,7 @@
                 <a class="qa-tile" href="<%= ResolveUrl("~/Pages/Admin/Properties.aspx?action=add") %>"><i class="bi bi-building-add"></i>Add PG</a>
                 <a class="qa-tile" href="<%= ResolveUrl("~/Pages/Admin/Users.aspx?action=add") %>"><i class="bi bi-person-plus"></i>Add User</a>
                 <asp:LinkButton ID="btnReports" runat="server" CssClass="qa-tile" OnClick="btnReports_Click"><i class="bi bi-file-earmark-text"></i>Reports</asp:LinkButton>
-                <a class="qa-tile" href="<%= ResolveUrl("~/Pages/Admin/Reviews.aspx") %>"><i class="bi bi-envelope"></i>Messages</a>
+                <a class="qa-tile" href="<%= ResolveUrl("~/Pages/Admin/Reviews.aspx#messagesSection") %>"><i class="bi bi-envelope"></i>Messages</a>
             </div>
         </aside>
     </div>

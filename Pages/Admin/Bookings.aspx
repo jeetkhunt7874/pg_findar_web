@@ -69,21 +69,21 @@
                             <tr>
                                 <td>
                                     <div class="cell-user">
-                                        <span class="avatar <%# GetAvatarClass(Container.ItemIndex) %>"><%# GetInitials(Eval("UserName")) %></span>
+                                        <span class="avatar <%# GetAvatarClass(Container.ItemIndex) %>"><%#: GetInitials(Eval("UserName")) %></span>
                                         <div>
-                                            <%# Eval("UserName") %>
-                                            <small>B-ID: <%# Eval("BookingCode") %></small>
+                                            <%#: Eval("UserName") %>
+                                            <small>B-ID: <%#: Eval("BookingCode") %></small>
                                         </div>
                                     </div>
                                 </td>
                                 <td class="stack">
-                                    <%# Eval("PropertyName") %>
-                                    <small><%# Eval("RoomType") %></small>
+                                    <%#: Eval("PropertyName") %>
+                                    <small><%#: Eval("RoomType") %></small>
                                 </td>
                                 <td><%# Eval("MoveInDate", "{0:MMM dd, yyyy}") %></td>
                                 <td><%# Eval("DurationMonths") %> Month<%# Convert.ToInt32(Eval("DurationMonths")) == 1 ? "" : "s" %></td>
                                 <td class="num">&#8377;<%# Convert.ToDecimal(Eval("Amount")).ToString("N0") %></td>
-                                <td><span class="badge <%# GetStatusBadgeClass(Eval("Status")) %>"><%# Eval("Status") %></span></td>
+                                <td><span class="badge <%# GetStatusBadgeClass(Eval("Status")) %>"><%#: Eval("Status") %></span></td>
                                 <td class="actions">
                                     <asp:LinkButton ID="btnViewRow" runat="server" CssClass="icon-btn" CommandName="ViewRow" CommandArgument='<%# Eval("Id") %>' title="View details">
                                         <i class="bi bi-eye"></i>
@@ -110,14 +110,14 @@
                         </ItemTemplate>
                     </asp:Repeater>
 
-                    <asp:Panel ID="pnlEmpty" runat="server" Visible="false">
+                    <asp:PlaceHolder ID="pnlEmpty" runat="server" Visible="false">
                         <tr>
                             <td colspan="7" style="text-align: center; padding: 36px; color: #64748b;">
                                 <i class="bi bi-journal-x" style="font-size: 32px; display: block; margin-bottom: 8px; color: #94a3b8;"></i>
                                 No bookings found matching your criteria.
                             </td>
                         </tr>
-                    </asp:Panel>
+                    </asp:PlaceHolder>
                 </tbody>
             </table>
         </div>
@@ -195,15 +195,15 @@
             <asp:Label ID="lblModalError" runat="server" CssClass="message-alert error" Visible="false" style="margin-bottom:12px; display:block;" />
             <div class="form-grid">
                 <div class="form-field">
-                    <label for="ddlUser">Tenant</label>
+                    <label for="<%= ddlUser.ClientID %>">Tenant</label>
                     <asp:DropDownList ID="ddlUser" runat="server" CssClass="select-sm" />
                 </div>
                 <div class="form-field">
-                    <label for="ddlProperty">Property</label>
+                    <label for="<%= ddlProperty.ClientID %>">Property</label>
                     <asp:DropDownList ID="ddlProperty" runat="server" CssClass="select-sm" />
                 </div>
                 <div class="form-field">
-                    <label for="ddlRoom">Room type</label>
+                    <label for="<%= ddlRoom.ClientID %>">Room type</label>
                     <asp:DropDownList ID="ddlRoom" runat="server" CssClass="select-sm">
                         <asp:ListItem Value="Single Occupancy" Selected="True">Single Occupancy</asp:ListItem>
                         <asp:ListItem Value="Double Sharing">Double Sharing</asp:ListItem>
@@ -211,11 +211,11 @@
                     </asp:DropDownList>
                 </div>
                 <div class="form-field">
-                    <label for="txtMoveIn">Move-in date</label>
+                    <label for="<%= txtMoveIn.ClientID %>">Move-in date</label>
                     <asp:TextBox ID="txtMoveIn" runat="server" TextMode="Date" CssClass="form-input" />
                 </div>
                 <div class="form-field">
-                    <label for="ddlDuration">Duration (months)</label>
+                    <label for="<%= ddlDuration.ClientID %>">Duration (months)</label>
                     <asp:DropDownList ID="ddlDuration" runat="server" CssClass="select-sm">
                         <asp:ListItem Value="1">1 Month</asp:ListItem>
                         <asp:ListItem Value="3">3 Months</asp:ListItem>
@@ -224,11 +224,11 @@
                     </asp:DropDownList>
                 </div>
                 <div class="form-field">
-                    <label for="txtAmount">Total amount (&#8377;)</label>
+                    <label for="<%= txtAmount.ClientID %>">Total amount (&#8377;)</label>
                     <asp:TextBox ID="txtAmount" runat="server" TextMode="Number" CssClass="form-input" placeholder="e.g. 6500" />
                 </div>
                 <div class="form-field full">
-                    <label for="ddlStatus">Status</label>
+                    <label for="<%= ddlStatus.ClientID %>">Status</label>
                     <asp:DropDownList ID="ddlStatus" runat="server" CssClass="select-sm">
                         <asp:ListItem Value="Confirmed" Selected="True">Confirmed</asp:ListItem>
                         <asp:ListItem Value="Pending">Pending</asp:ListItem>

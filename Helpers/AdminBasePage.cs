@@ -1,34 +1,27 @@
 using System;
-using System.Collections.Generic;
+using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
 namespace pg_findar.Helpers
 {
-    /// <summary>
-    /// Base class for Admin pages (UI-only mode).
-    /// Centralises common UI properties without backend database or authentication dependencies.
-    /// </summary>
-    public abstract class AdminBasePage : Page
+    public class AdminBasePage : Page
     {
-        protected virtual void LoadData()
-        {
-            // Pure UI mode - static presentation
-        }
-
-        protected override void OnInit(EventArgs e)
-        {
-            base.OnInit(e);
-        }
-
         protected override void OnLoad(EventArgs e)
         {
-            base.OnLoad(e);
-        }
+            bool isLoggedIn = Session != null && Session["IsLoggedIn"] is bool && (bool)Session["IsLoggedIn"];
+            bool isAdmin = Session != null && (
+                (Session[AdminSession.KeyIsAdmin] is bool && (bool)Session[AdminSession.KeyIsAdmin]) ||
+                string.Equals(Session["UserRole"] as string, "Admin", StringComparison.OrdinalIgnoreCase));
 
-        protected int AdminId
-        {
-            get { return 1; }
+            if (!isLoggedIn || !isAdmin)
+            {
+                string returnUrl = Request != null ? HttpUtility.UrlEncode(Request.RawUrl) : string.Empty;
+                Response.Redirect("~/Pages/Login.aspx?ReturnUrl=" + returnUrl);
+                return;
+            }
+
+            base.OnLoad(e);
         }
 
         public string AdminName
@@ -53,11 +46,7 @@ namespace pg_findar.Helpers
             set { ViewState["EditingId"] = value; }
         }
 
-        protected void Flash(string message, bool success)
-        {
-        }
-
-        protected static void FillList(DropDownList list, IEnumerable<string> values, string allLabel)
+        protected static void FillList(DropDownList list, string[] values, string allLabel)
         {
             list.Items.Clear();
             if (allLabel != null) list.Items.Add(new ListItem(allLabel, string.Empty));

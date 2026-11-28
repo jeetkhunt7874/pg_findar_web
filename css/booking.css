@@ -774,42 +774,130 @@ html.dark-theme .booking-page-container {
 
 html.dark-theme .booking-main-card,
 html.dark-theme .booking-summary-card,
-html.dark-theme .booking-card {
+html.dark-theme .booking-card,
+html.dark-theme .confirmation-card {
     background-color: #0d2824 !important;
     border: 1.5px solid #184740 !important;
     color: #e6f7f4 !important;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4) !important;
 }
 
-html.dark-theme .booking-section-title,
-html.dark-theme .step-title,
-html.dark-theme .summary-title {
+html.dark-theme .booking-main-title,
+html.dark-theme .section-heading,
+html.dark-theme .selected-pg-title,
+html.dark-theme .selected-pg-name,
+html.dark-theme .payment-section-title,
+html.dark-theme .summary-title,
+html.dark-theme .summary-total-row,
+html.dark-theme .total-amount,
+html.dark-theme .confirmation-heading,
+html.dark-theme .modal-info-row strong,
+html.dark-theme .highlight-total,
+html.dark-theme .selected-pg-price {
     color: #e6f7f4 !important;
 }
 
-html.dark-theme .booking-section-desc,
+html.dark-theme .selected-pg-loc,
+html.dark-theme .selected-pg-price span,
 html.dark-theme .step-label,
+html.dark-theme .summary-row,
 html.dark-theme .summary-row span,
-html.dark-theme .field-label {
+html.dark-theme .form-field label,
+html.dark-theme .confirmation-subtext,
+html.dark-theme .modal-info-row span,
+html.dark-theme .secure-note {
     color: #9ec7c1 !important;
+}
+
+html.dark-theme .confirmation-info-box,
+html.dark-theme .selected-pg-mini,
+html.dark-theme .payment-method-pill,
+html.dark-theme .readonly-display,
+html.dark-theme .deposit-alert-box {
+    background-color: #051311 !important;
+    border-color: #184740 !important;
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .modal-info-row,
+html.dark-theme .summary-divider {
+    border-color: #184740 !important;
 }
 
 html.dark-theme .form-control,
 html.dark-theme .form-select,
-html.dark-theme .form-input {
+html.dark-theme .form-input,
+html.dark-theme .form-input[readonly],
+html.dark-theme .form-select:disabled {
     background-color: #051311 !important;
     border: 1.5px solid #184740 !important;
     color: #e6f7f4 !important;
+    color-scheme: dark;
 }
 
 html.dark-theme .btn-booking-next,
-html.dark-theme .btn-booking-submit {
+html.dark-theme .btn-booking-submit,
+html.dark-theme .btn-proceed-pay {
     background-color: #164e4b !important;
     color: #ffffff !important;
 }
 
 html.dark-theme .btn-booking-next:hover,
-html.dark-theme .btn-booking-submit:hover {
+html.dark-theme .btn-booking-submit:hover,
+html.dark-theme .btn-proceed-pay:hover {
     background-color: #1d6460 !important;
+}
+
+.field-profile-hint {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: normal;
+}
+
+.rent-unit-hint {
+    font-size: 12px;
+    font-weight: normal;
+    color: #64748b;
+}
+
+.readonly-input {
+    background-color: #f8fafc;
+    color: #334155;
+    cursor: not-allowed;
+    border-color: #e2e8f0;
+}
+
+html.dark-theme .btn-back-step,
+html.dark-theme .btn-secondary-link {
+    background-color: #051311 !important;
+    border: 1.5px solid #184740 !important;
+    color: #2dd4bf !important;
+}
+
+html.dark-theme .btn-back-step:hover,
+html.dark-theme .btn-secondary-link:hover {
+    background-color: #11332e !important;
+    border-color: #2dd4bf !important;
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .step-guide-box {
+    background: #062b23 !important;
+    border-color: #104438 !important;
+    color: #34d399 !important;
+}
+
+html.dark-theme .field-profile-hint,
+html.dark-theme .rent-unit-hint {
+    color: #9ec7c1 !important;
+}
+
+html.dark-theme .booking-id-tag {
+    background: #062b23 !important;
+    color: #34d399 !important;
+}
+
+html.dark-theme .highlight-row {
+    border-top-color: #184740 !important;
 }
 

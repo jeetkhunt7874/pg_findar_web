@@ -258,8 +258,49 @@
 /* ------------------------------------------------------------
    RESPONSIVE DESIGN FOR SETTINGS
    ------------------------------------------------------------ */
+.settings-appearance-label {
+    font-size: 13px;
+    color: #475569;
+    font-weight: 500;
+}
+
+.switch-status-text {
+    color: #64748b;
+}
+
 @media (max-width: 1024px) {
     .settings-grid {
         grid-template-columns: 1fr;
     }
+}
+
+html.dark-theme .settings-top-header h1,
+html.dark-theme .settings-card-title,
+html.dark-theme .settings-item-title {
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .settings-top-header p,
+html.dark-theme .settings-item-desc,
+html.dark-theme .settings-appearance-label,
+html.dark-theme .danger-checkbox-text {
+    color: #9ec7c1 !important;
+}
+
+html.dark-theme .settings-card {
+    background-color: #0d2824 !important;
+    border-color: #184740 !important;
+}
+
+html.dark-theme .settings-card-header {
+    border-bottom-color: #184740 !important;
+}
+
+html.dark-theme .settings-card-danger .settings-card-title,
+html.dark-theme .danger-warning-title {
+    color: #fca5a5 !important;
+}
+
+html.dark-theme .danger-warning-desc {
+    color: #fecaca !important;
 }

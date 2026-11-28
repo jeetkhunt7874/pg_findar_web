@@ -1,7 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using pg_findar.Helpers;
 
 namespace pg_findar.Controls
 {
@@ -11,7 +11,15 @@ namespace pg_findar.Controls
         public PageChangedEventArgs(int pageIndex) { PageIndex = pageIndex; }
     }
 
-    /// <summary>Reusable "Showing 1 to 5 of 17 users  ‹ 1 2 3 … ›" bar used on every admin grid.</summary>
+    public class PagerItem
+    {
+        public string Text { get; set; }
+        public int PageIndex { get; set; }
+        public bool IsGap { get; set; }
+        public bool Enabled { get; set; }
+        public string CssClass { get; set; }
+    }
+
     public partial class Pager : UserControl
     {
         public event EventHandler<PageChangedEventArgs> PageChanged;
@@ -31,17 +39,55 @@ namespace pg_findar.Controls
             litSummary.Text = "Showing " + first + " to " + last + " of " + totalCount.ToString("N0") + " " + noun;
 
             rptPages.Visible = true;
-            rptPages.DataSource = PagerHelper.BuildItems(pageIndex, totalPages);
+            rptPages.DataSource = BuildPageItems(pageIndex, totalPages);
             rptPages.DataBind();
+        }
+
+        private static List<PagerItem> BuildPageItems(int current, int totalPages)
+        {
+            List<PagerItem> items = new List<PagerItem>();
+            items.Add(new PagerItem
+            {
+                Text = "<i class=\"bi bi-chevron-left\"></i>",
+                PageIndex = current - 1,
+                Enabled = current > 0,
+                CssClass = "pg-btn pg-arrow"
+            });
+
+            int previous = -1;
+            for (int p = 0; p < totalPages; p++)
+            {
+                bool show = totalPages <= 5 || p == 0 || p == totalPages - 1 || (p >= current - 1 && p <= current + 1);
+                if (!show) continue;
+
+                if (previous >= 0 && p - previous > 1)
+                    items.Add(new PagerItem { IsGap = true, Enabled = false, PageIndex = -1, Text = "", CssClass = "" });
+
+                items.Add(new PagerItem
+                {
+                    Text = (p + 1).ToString(),
+                    PageIndex = p,
+                    Enabled = true,
+                    CssClass = p == current ? "pg-btn current" : "pg-btn"
+                });
+                previous = p;
+            }
+
+            items.Add(new PagerItem
+            {
+                Text = "<i class=\"bi bi-chevron-right\"></i>",
+                PageIndex = current + 1,
+                Enabled = current < totalPages - 1,
+                CssClass = "pg-btn pg-arrow"
+            });
+            return items;
         }
 
         protected void rptPages_ItemCommand(object source, RepeaterCommandEventArgs e)
         {
             int index;
             if (e.CommandName == "Go" && int.TryParse(Convert.ToString(e.CommandArgument), out index) && PageChanged != null)
-            {
                 PageChanged(this, new PageChangedEventArgs(index));
-            }
         }
     }
 }

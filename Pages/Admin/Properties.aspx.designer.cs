@@ -16,7 +16,6 @@ namespace pg_findar.AdminPages
         protected global::System.Web.UI.WebControls.Literal litActive;
         protected global::System.Web.UI.WebControls.Literal litOccupied;
         protected global::System.Web.UI.WebControls.Literal litMaintenance;
-        protected global::System.Web.UI.WebControls.LinkButton btnExport;
         protected global::System.Web.UI.WebControls.DropDownList ddlStatusFilter;
         protected global::System.Web.UI.WebControls.LinkButton btnReset;
         protected global::System.Web.UI.WebControls.Repeater rptProperties;
@@ -29,9 +28,12 @@ namespace pg_findar.AdminPages
         protected global::System.Web.UI.WebControls.TextBox txtName;
         protected global::System.Web.UI.WebControls.TextBox txtLocation;
         protected global::System.Web.UI.WebControls.TextBox txtRent;
+        protected global::System.Web.UI.WebControls.TextBox txtDeposit;
         protected global::System.Web.UI.WebControls.TextBox txtRooms;
         protected global::System.Web.UI.WebControls.DropDownList ddlPropertyType;
         protected global::System.Web.UI.WebControls.DropDownList ddlGender;
+        protected global::System.Web.UI.WebControls.DropDownList ddlFoodIncluded;
+        protected global::System.Web.UI.WebControls.TextBox txtContactPhone;
         protected global::System.Web.UI.WebControls.DropDownList ddlStatus;
         protected global::System.Web.UI.WebControls.FileUpload fuImage;
         protected global::System.Web.UI.WebControls.DropDownList ddlImage;

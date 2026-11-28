@@ -18,6 +18,11 @@ namespace pg_findar.MasterPages
 
         protected void lnkLogout_Click(object sender, EventArgs e)
         {
+            if (Session != null)
+            {
+                Session.Clear();
+                Session.Abandon();
+            }
             Response.Redirect("~/Pages/Login.aspx");
         }
     }

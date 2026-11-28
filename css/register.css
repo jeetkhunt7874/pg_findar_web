@@ -465,31 +465,66 @@ html.dark-theme .terms-text {
     color: #9ec7c1 !important;
 }
 
-html.dark-theme .form-control {
+html.dark-theme .input-box {
     background-color: #051311 !important;
     border: 1.5px solid #184740 !important;
-    color: #e6f7f4 !important;
 }
 
-html.dark-theme .form-control:focus {
+html.dark-theme .input-box:focus-within {
     border-color: #2dd4bf !important;
     box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.15) !important;
 }
 
+html.dark-theme .form-control {
+    background-color: transparent !important;
+    border: none !important;
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .form-control::placeholder {
+    color: #5d8a83 !important;
+}
+
+html.dark-theme .input-box .field-icon,
 html.dark-theme .input-icon,
+html.dark-theme .btn-eye-toggle,
 html.dark-theme .btn-toggle-pass {
     color: #8cb9b3 !important;
 }
 
+html.dark-theme .btn-eye-toggle:hover {
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .terms-link,
+html.dark-theme .signin-redirect a,
+html.dark-theme .signin-prompt a {
+    color: #2dd4bf !important;
+}
+
+html.dark-theme .signin-redirect {
+    color: #9ec7c1 !important;
+}
+
+html.dark-theme .btn-signup-submit,
 html.dark-theme .btn-submit-register {
     background-color: #164e4b !important;
     color: #ffffff !important;
 }
 
+html.dark-theme .btn-signup-submit:hover,
 html.dark-theme .btn-submit-register:hover {
     background-color: #1d6460 !important;
 }
 
-html.dark-theme .signin-prompt a {
-    color: #2dd4bf !important;
+html.dark-theme .message-alert.error {
+    background: #2c0b0e !important;
+    color: #fca5a5 !important;
+    border-color: #7f1d1d !important;
+}
+
+html.dark-theme .message-alert.success {
+    background: #062b23 !important;
+    color: #34d399 !important;
+    border-color: #104438 !important;
 }

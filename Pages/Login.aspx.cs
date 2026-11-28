@@ -15,7 +15,7 @@ namespace pg_findar.Pages
             string returnUrl = Request.QueryString["ReturnUrl"] ?? Request.QueryString["returnUrl"];
             if (!string.IsNullOrEmpty(returnUrl))
             {
-                ShowAlert("<i class=\"bi bi-shield-lock-fill\"></i> Please login first to view PG details.", "info");
+                ShowAlert("<i class=\"bi bi-shield-lock-fill\"></i> Please login first to continue.", "info");
             }
         }
 
@@ -36,6 +36,7 @@ namespace pg_findar.Pages
             string lookupEmail = string.Equals(email, "admin", StringComparison.OrdinalIgnoreCase)
                 ? "admin@pgfinder.com"
                 : email;
+            bool dbUserFound = false;
 
             try
             {
@@ -48,6 +49,7 @@ namespace pg_findar.Pages
 
                 if (dt.Rows.Count > 0)
                 {
+                    dbUserFound = true;
                     DataRow row = dt.Rows[0];
                     string dbPassword = row["password"] != DBNull.Value ? row["password"].ToString() : "";
                     bool passwordMatches = string.Equals(password, dbPassword, StringComparison.Ordinal)
@@ -79,7 +81,7 @@ namespace pg_findar.Pages
                         }
 
                         string returnUrl = Request.QueryString["ReturnUrl"] ?? Request.QueryString["returnUrl"];
-                        if (string.IsNullOrEmpty(returnUrl))
+                        if (!IsSafeLocalUrl(returnUrl))
                             returnUrl = ResolveUrl("~/Default.aspx");
 
                         UiHelper.ShowToast(this, "Login Successful!", "Welcome back, " + userName + "!", "success", returnUrl);
@@ -97,7 +99,7 @@ namespace pg_findar.Pages
                 }
             }
 
-            if (isAdminId && (password == "Admin@123" || password == "admin123"))
+            if (isAdminId && !dbUserFound && (password == "Admin@123" || password == "admin123"))
             {
                 string adminEmail = lookupEmail.Contains("@") ? lookupEmail.ToLowerInvariant() : "admin@pgfinder.com";
                 SignInSession(1, "Administrator", adminEmail, "", "Male", "Admin", "");
@@ -123,6 +125,13 @@ namespace pg_findar.Pages
             Session["UserGender"] = gender;
             Session["UserRole"] = role;
             Session["UserPic"] = pic;
+        }
+
+        private static bool IsSafeLocalUrl(string url)
+        {
+            if (string.IsNullOrWhiteSpace(url)) return false;
+            return (url.StartsWith("/") && !url.StartsWith("//") && !url.StartsWith("/\\"))
+                || (!url.Contains("://") && !url.StartsWith("\\"));
         }
 
         private void ShowAlert(string message, string type)

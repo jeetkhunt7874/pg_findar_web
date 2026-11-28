@@ -364,19 +364,23 @@ html.dark-theme .faq-cta-card {
     border: 1.5px solid #184740 !important;
 }
 
+html.dark-theme .faq-cta-info h3,
 html.dark-theme .faq-cta-content h3 {
     color: #e6f7f4 !important;
 }
 
+html.dark-theme .faq-cta-info p,
 html.dark-theme .faq-cta-content p {
     color: #9ec7c1 !important;
 }
 
+html.dark-theme .btn-faq-contact,
 html.dark-theme .faq-cta-btn {
     background-color: #164e4b !important;
     color: #ffffff !important;
 }
 
+html.dark-theme .btn-faq-contact:hover,
 html.dark-theme .faq-cta-btn:hover {
     background-color: #1d6460 !important;
 }

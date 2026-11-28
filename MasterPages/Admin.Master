@@ -10,14 +10,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-    <link rel="stylesheet" href="<%= ResolveUrl("~/css/admin.css?v=1") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/css/admin.css?v=3") %>" />
     <link rel="stylesheet" href="<%= ResolveUrl("~/css/swal-custom.css?v=1") %>" />
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script type="text/javascript">
-        // Apply saved theme (light-theme or dark-theme) immediately on load across all pages
+        // Apply saved dark theme only when logged in; anonymous visitors always see default light theme
         (function () {
+            var isLoggedIn = <%= (Session != null && Session["IsLoggedIn"] != null && (bool)Session["IsLoggedIn"]) ? "true" : "false" %>;
             var theme = localStorage.getItem("pg_theme");
-            if (theme === "dark") {
+            if (isLoggedIn && theme === "dark") {
                 document.documentElement.classList.remove("light-theme");
                 document.documentElement.classList.add("dark-theme");
             } else {

@@ -2,7 +2,7 @@
     CodeBehind="Confirmation.aspx.cs" Inherits="pg_findar.Pages.Confirmation" %>
 
     <asp:Content ID="headContent" ContentPlaceHolderID="HeadContent" runat="server">
-        <link rel="stylesheet" href="<%= ResolveUrl("~/css/booking.css?v=6") %>" />
+        <link rel="stylesheet" href="<%= ResolveUrl("~/css/booking.css?v=7") %>" />
     </asp:Content>
 
     <asp:Content ID="mainContent" ContentPlaceHolderID="MainContent" runat="server">

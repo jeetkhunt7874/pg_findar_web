@@ -122,3 +122,23 @@
     -webkit-backdrop-filter: blur(6px) !important;
     background: rgba(15, 23, 42, 0.45) !important;
 }
+
+html.dark-theme .pg-swal-popup {
+    background: #0d2824 !important;
+    border: 1.5px solid #184740 !important;
+    box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.6) !important;
+}
+
+html.dark-theme .pg-swal-popup .swal2-title {
+    color: #e6f7f4 !important;
+}
+
+html.dark-theme .pg-swal-popup .swal2-html-container {
+    color: #9ec7c1 !important;
+}
+
+html.dark-theme .pg-swal-popup .swal2-cancel {
+    background: #051311 !important;
+    color: #e6f7f4 !important;
+    border-color: #184740 !important;
+}
