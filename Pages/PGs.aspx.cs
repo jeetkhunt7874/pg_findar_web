@@ -52,6 +52,15 @@ namespace pg_findar.Pages
             set { ViewState["TotalPages"] = value; }
         }
 
+        // True if user is logged in via User Panel / Login
+        public bool IsUserLoggedIn
+        {
+            get
+            {
+                return Session["IsLoggedIn"] != null && (bool)Session["IsLoggedIn"];
+            }
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -149,9 +158,11 @@ namespace pg_findar.Pages
             }
         }
 
-        // Helper to get current UserID from Session (with DB lookup fallback)
+        // Helper to get current UserID from Session (strictly for logged in users)
         private int GetCurrentUserId()
         {
+            if (!IsUserLoggedIn) return 0;
+
             int userId = 0;
             if (Session["UserID"] != null)
             {
@@ -179,32 +190,6 @@ namespace pg_findar.Pages
                 }
                 catch { }
             }
-            if (userId == 0)
-            {
-                try
-                {
-                    string connStr = System.Configuration.ConfigurationManager.ConnectionStrings["PgFindarDB"].ConnectionString;
-                    using (SqlConnection con = new SqlConnection(connStr))
-                    {
-                        con.Open();
-                        using (SqlCommand cmd = new SqlCommand("SELECT TOP 1 UserID FROM Users ORDER BY UserID ASC", con))
-                        {
-                            object val = cmd.ExecuteScalar();
-                            if (val != null && val != DBNull.Value)
-                            {
-                                userId = Convert.ToInt32(val);
-                                Session["UserID"] = userId;
-                            }
-                        }
-                    }
-                }
-                catch { }
-            }
-            if (userId == 0)
-            {
-                userId = 1;
-                Session["UserID"] = userId;
-            }
             return userId;
         }
 
@@ -215,7 +200,19 @@ namespace pg_findar.Pages
         {
             if (e.CommandName == "ToggleLike")
             {
+                if (!IsUserLoggedIn)
+                {
+                    Response.Redirect("~/Pages/Login.aspx");
+                    return;
+                }
+
                 int userId = GetCurrentUserId();
+                if (userId <= 0)
+                {
+                    Response.Redirect("~/Pages/Login.aspx");
+                    return;
+                }
+
                 int pgId = Convert.ToInt32(e.CommandArgument);
 
                 string connStr = System.Configuration.ConfigurationManager.ConnectionStrings["PgFindarDB"].ConnectionString;

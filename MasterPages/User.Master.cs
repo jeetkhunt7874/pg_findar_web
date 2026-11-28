@@ -13,15 +13,11 @@ namespace pg_findar.MasterPages
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            // Simple check: default user session if not set so page displays smoothly
-            if (Session["UserName"] == null)
+            // If user is not logged in, redirect to login page
+            if (Session["IsLoggedIn"] == null || !(bool)Session["IsLoggedIn"])
             {
-                Session["UserName"] = "Rahul Mehta";
-                Session["UserEmail"] = "rahulmehta@gmail.com";
-                Session["UserPhone"] = "9876543210";
-                Session["UserAddress"] = "123 North Street, Rajkot, Gujarat";
-                Session["UserGender"] = "Male";
-                Session["IsLoggedIn"] = true;
+                Response.Redirect("~/Pages/Login.aspx");
+                return;
             }
 
             // Ensure UserID is set in Session for saved PGs and bookings

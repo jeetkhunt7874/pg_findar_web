@@ -26,8 +26,19 @@ namespace pg_findar.Pages
         // =====================================================================
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session["IsLoggedIn"] == null || !(bool)Session["IsLoggedIn"])
+            {
+                Response.Redirect("~/Pages/Login.aspx");
+                return;
+            }
+
             // Ensure the user session is active and user ID is resolved
             int userId = GetCurrentUserId();
+            if (userId == 0)
+            {
+                Response.Redirect("~/Pages/Login.aspx");
+                return;
+            }
 
             // Load saved PGs on first page visit (not on postback button clicks)
             if (!IsPostBack)
@@ -70,43 +81,6 @@ namespace pg_findar.Pages
                     }
                 }
                 catch { }
-            }
-
-            // 3. Fallback: get the first existing user ID from Users table
-            if (userId == 0)
-            {
-                try
-                {
-                    using (SqlConnection con = new SqlConnection(connStr))
-                    {
-                        con.Open();
-                        using (SqlCommand cmd = new SqlCommand("SELECT TOP 1 UserID FROM Users ORDER BY UserID ASC", con))
-                        {
-                            object val = cmd.ExecuteScalar();
-                            if (val != null && val != DBNull.Value)
-                            {
-                                userId = Convert.ToInt32(val);
-                                Session["UserID"] = userId;
-                            }
-                        }
-                    }
-                }
-                catch { }
-            }
-
-            // 4. Default to 1 if no user found
-            if (userId == 0)
-            {
-                userId = 1;
-                Session["UserID"] = userId;
-            }
-
-            // Keep default user details so top navbar and profile display smoothly
-            if (Session["UserName"] == null)
-            {
-                Session["UserName"] = "Rahul Mehta";
-                Session["UserEmail"] = "rahulmehta@gmail.com";
-                Session["IsLoggedIn"] = true;
             }
 
             return userId;

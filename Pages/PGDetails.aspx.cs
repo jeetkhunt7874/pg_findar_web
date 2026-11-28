@@ -123,7 +123,7 @@ namespace pg_findar.Pages
                 }
                 catch { }
             }
-            return userId > 0 ? userId : 1;
+            return userId;
         }
 
         // Check if the logged-in user already saved this PG to their wishlist

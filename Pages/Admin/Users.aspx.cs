@@ -309,8 +309,24 @@ namespace pg_findar.AdminPages
                 {
                     con.Open();
 
-                    // Optional: Clean up dependent bookings/reviews or delete user directly
-                    using (SqlCommand cmd = new SqlCommand("DELETE FROM Users WHERE UserID = @id", con))
+                    // Clean up all related records first (payments, bookings, reviews, wishlist) to avoid foreign key errors
+                    string deleteSql = @"
+                        -- 1. Delete user's payments (or payments on user's bookings)
+                        DELETE FROM payments WHERE UserId = @id OR BookingId IN (SELECT BookingId FROM booking WHERE UserId = @id);
+
+                        -- 2. Delete user's bookings
+                        DELETE FROM booking WHERE UserId = @id;
+
+                        -- 3. Delete user's reviews
+                        DELETE FROM reviews WHERE UserId = @id;
+
+                        -- 4. Delete user's saved wishlist items
+                        DELETE FROM SavedPGs WHERE UserId = @id;
+
+                        -- 5. Delete the user
+                        DELETE FROM Users WHERE UserID = @id;";
+
+                    using (SqlCommand cmd = new SqlCommand(deleteSql, con))
                     {
                         cmd.Parameters.AddWithValue("@id", userId);
                         cmd.ExecuteNonQuery();
@@ -321,9 +337,9 @@ namespace pg_findar.AdminPages
                 LoadStats();
                 LoadUsers();
             }
-            catch
+            catch (Exception ex)
             {
-                UiHelper.ShowToast(this, "Error", "Cannot delete user because they have associated bookings or reviews.", "error");
+                UiHelper.ShowToast(this, "Error", "Failed to delete user: " + ex.Message, "error");
             }
         }
 

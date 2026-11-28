@@ -159,8 +159,9 @@
                                     <div class="pg-card-bottom-row" style="display:flex; justify-content:space-between; align-items:center;">
                                         <a href='<%# "PGDetails.aspx?id=" + Eval("Id") %>' class="btn-details" style="display:inline-block; text-align:center; text-decoration:none;">View Details</a>
 
-                                        <!-- Wishlist / Heart (Like) button: saves directly to database -->
+                                        <!-- Wishlist / Heart (Like) button: only shown for logged-in users in user panel -->
                                         <asp:LinkButton ID="btnToggleLike" runat="server"
+                                            Visible='<%# IsUserLoggedIn %>'
                                             CommandName="ToggleLike"
                                             CommandArgument='<%# Eval("Id") %>'
                                             CssClass="btn-heart-toggle"
