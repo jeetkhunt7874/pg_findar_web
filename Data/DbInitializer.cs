@@ -118,6 +118,7 @@ namespace pg_findar.Data
             // name, email, phone, role, active, days ago registered
             object[][] userRows =
             {
+                new object[] { "Administrator",  "admin@pgfinder.com",       "+91 99999 88888", UserRoles.Admin, true,  150 },
                 new object[] { "Arjun Sharma",   "arjun.sharma@example.com", "+91 98765 43210", UserRoles.User,  true,  75 },
                 new object[] { "Priya Kapur",    "p.kapur@pgfinder.com",     "+91 91234 56789", UserRoles.Admin, true,  120 },
                 new object[] { "Rohan Verma",    "rohan.verma@domain.in",    "+91 99887 76655", UserRoles.User,  false, 62 },

@@ -2,7 +2,7 @@
     CodeBehind="Confirmation.aspx.cs" Inherits="pg_findar.Pages.Confirmation" %>
 
     <asp:Content ID="headContent" ContentPlaceHolderID="HeadContent" runat="server">
-        <link rel="stylesheet" href="<%= ResolveUrl(" ~/css/booking.css?v=3") %>" />
+        <link rel="stylesheet" href="<%= ResolveUrl("~/css/confirmation.css?v=1") %>" />
     </asp:Content>
 
     <asp:Content ID="mainContent" ContentPlaceHolderID="MainContent" runat="server">
@@ -94,12 +94,11 @@
                     </div>
 
                     <div class="confirmation-actions">
-                        <button type="button" class="btn-proceed-pay" onclick="window.location.href='~/Default.aspx';">
+                        <button type="button" class="btn-proceed-pay" onclick="window.location.href='../Default.aspx';">
                             <i class="bi bi-house-door"></i>
                             <span>Go to Home</span>
                         </button>
-                        <button type="button" class="btn-secondary-link"
-                            onclick="window.location.href='~/Pages/PGs.aspx';">
+                        <button type="button" class="btn-secondary-link" onclick="window.location.href='PGs.aspx';">
                             <i class="bi bi-search"></i>
                             <span>Explore More PGs</span>
                         </button>

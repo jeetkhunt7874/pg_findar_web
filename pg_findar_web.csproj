@@ -70,11 +70,11 @@
     <Content Include="css\about.css" />
     <Content Include="css\blog.css" />
     <Content Include="css\booking.css" />
+    <Content Include="css\confirmation.css" />
     <Content Include="css\contact.css" />
     <Content Include="css\faq.css" />
     <Content Include="css\forgot-password.css" />
     <Content Include="css\home.css" />
-    <Content Include="css\login.css" />
     <Content Include="css\my-bookings.css" />
     <Content Include="css\pg-details.css" />
     <Content Include="css\pgs.css" />
@@ -358,9 +358,7 @@
       <DependentUpon>Web.config</DependentUpon>
     </None>
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="images\" />
-  </ItemGroup>
+  <ItemGroup />
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>

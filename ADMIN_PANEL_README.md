@@ -4,13 +4,12 @@
 1. Open `pg_findar_web.slnx` in Visual Studio and press **F5** (needs SQL Server LocalDB, which ships with Visual Studio).
 2. On the first admin request the app creates the `pg_findar_db` database, the 4 tables and demo data
    (same schema as `Database/pg_findar_db.sql`).
-3. Go to `/Pages/Login.aspx` and sign in as the admin:
-
-   | e-mail | password |
+   | Admin ID / Email | Password |
    |---|---|
-   | p.kapur@pgfinder.com | Admin@123 |
+   | `admin` or `admin@pgfinder.com` | `Admin@123` (or `admin123`) |
+   | `p.kapur@pgfinder.com` | `Admin@123` |
 
-   You are taken to `/Pages/Admin/Dashboard.aspx`. Normal users still sign in exactly as before.
+   You are taken to `/Pages/Admin/Dashboard.aspx`. Normal users still sign in with their user credentials.
 
 ## Pages (match the Figma wireframes)
 | Wireframe | Page |

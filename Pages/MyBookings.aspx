@@ -2,7 +2,7 @@
     CodeBehind="MyBookings.aspx.cs" Inherits="pg_findar.Pages.MyBookings" %>
 
     <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
-        <link rel="stylesheet" href="<%= ResolveUrl("~/css/my-bookings.css?v=1") %>" />
+        <link rel="stylesheet" href="<%= ResolveUrl(" ~/css/my-bookings.css?v=1") %>" />
     </asp:Content>
 
     <asp:Content ID="Content2" ContentPlaceHolderID="UserContent" runat="server">
@@ -18,7 +18,7 @@
             <!-- BOOKING CARD 1: GREEN NEST PG (CONFIRMED) -->
             <div class="booking-card">
                 <div class="booking-card-media">
-                    <img src="<%= ResolveUrl("~/images/Green Nest PG.png") %>" alt="Green Nest PG" />
+                    <img src="<%= ResolveUrl(" ~/images/Green Nest PG.png") %>" alt="Green Nest PG" />
                 </div>
                 <div class="booking-card-body">
                     <div class="booking-card-header">
@@ -55,7 +55,8 @@
                     </div>
 
                     <div class="booking-actions">
-                        <button type="button" class="btn-action-primary" onclick="location.href='PGDetails.aspx';">
+                        <button type="button" class="btn-action-primary"
+                            onclick="location.href='~/Pages/PGDetails.aspx';">
                             <i class="bi bi-eye"></i> View Details
                         </button>
                         <button type="button" class="btn-action-outline"
@@ -73,7 +74,7 @@
             <!-- BOOKING CARD 2: COMFORT LIVING PG (PENDING) -->
             <asp:Panel ID="pnlBookingPending" runat="server" CssClass="booking-card">
                 <div class="booking-card-media">
-                    <img src="<%= ResolveUrl("~/images/Comfort Living PG.png") %>" alt="Comfort Living PG" />
+                    <img src="<%= ResolveUrl(" ~/images/Comfort Living PG.png") %>" alt="Comfort Living PG" />
                 </div>
                 <div class="booking-card-body">
                     <div class="booking-card-header">
@@ -134,7 +135,7 @@
                 Explore other high-quality PGs in your preferred locations with premium amenities and secure
                 environments.
             </p>
-            <a href="PGs.aspx" class="btn-explore-pgs">Explore Available PGs</a>
+            <a href="<%= ResolveUrl(" ~/Pages/PGs.aspx") %>" class="btn-explore-pgs">Explore Available PGs</a>
         </div>
 
         <!-- WRITE A REVIEW MODAL POPUP (WITH BLURRED BACKGROUND) -->
